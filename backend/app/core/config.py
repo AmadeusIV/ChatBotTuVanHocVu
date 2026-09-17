@@ -1,0 +1,80 @@
+from functools import lru_cache
+from pathlib import Path
+from typing import Literal
+
+from fastapi import Request
+from pydantic import Field, model_validator
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+
+class Settings(BaseSettings):
+    """Centralized application configuration loaded from environment variables."""
+
+    model_config = SettingsConfigDict(
+        env_file=".env",
+        env_file_encoding="utf-8",
+        case_sensitive=False,
+        extra="ignore",
+    )
+
+    app_name: str = "VLU Software Engineering Academic Advising Chatbot"
+    app_version: str = "0.1.0"
+    app_env: Literal["development", "test", "production"] = "development"
+    app_host: str = "127.0.0.1"
+    app_port: int = Field(default=8000, ge=1, le=65535)
+    log_level: Literal["DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL"] = "INFO"
+    cors_origins: list[str] = Field(
+        default_factory=lambda: [
+            "http://127.0.0.1:5173",
+            "http://localhost:5173",
+        ]
+    )
+
+    ollama_base_url: str = "http://127.0.0.1:11434"
+    llm_model: str = "qwen3:4b"
+    embedding_model: str = "qwen3-embedding:0.6b"
+
+    chroma_persist_directory: Path = Path("data/vector_store")
+    chroma_collection_name: str = "vlu_software_engineering"
+    raw_documents_directory: Path = Path("data/raw/software-engineering")
+    processed_documents_directory: Path = Path("data/processed")
+    evaluation_dataset_path: Path = Path("data/evaluation/questions.jsonl")
+
+    institution_name: str = "Van Lang University"
+    faculty_name: str = "Faculty of Mechanical, Electrical and Computer Engineering"
+    program_name: str = "Software Engineering"
+
+    chunk_size: int = Field(default=800, gt=0)
+    chunk_overlap: int = Field(default=100, ge=0)
+    retrieval_top_k: int = Field(default=5, gt=0)
+    retrieval_score_threshold: float | None = Field(default=None, ge=0.0)
+    max_context_tokens: int = Field(default=4000, gt=0)
+
+    llm_temperature: float = Field(default=0.1, ge=0.0, le=2.0)
+    llm_max_output_tokens: int = Field(default=512, gt=0)
+    llm_request_timeout_seconds: int = Field(default=120, gt=0)
+    embedding_batch_size: int = Field(default=8, gt=0)
+    ollama_request_timeout_seconds: int = Field(default=120, gt=0)
+
+    allowed_document_extensions: list[str] = Field(
+        default_factory=lambda: [".pdf", ".docx", ".txt"]
+    )
+    max_document_size_mb: int = Field(default=25, gt=0)
+
+    @model_validator(mode="after")
+    def validate_chunking_settings(self) -> "Settings":
+        if self.chunk_overlap >= self.chunk_size:
+            raise ValueError("chunk_overlap must be smaller than chunk_size")
+        return self
+
+
+@lru_cache
+def load_settings() -> Settings:
+    """Load and cache process-wide settings."""
+    return Settings()
+
+
+def get_settings(request: Request) -> Settings:
+    """Resolve the settings instance attached to the current FastAPI app."""
+    return request.app.state.settings
+
