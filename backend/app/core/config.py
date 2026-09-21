@@ -32,8 +32,10 @@ class Settings(BaseSettings):
 
     ollama_base_url: str = "http://127.0.0.1:11434"
     llm_model: str = "qwen3:4b"
+    embedding_provider: Literal["ollama"] = "ollama"
     embedding_model: str = "qwen3-embedding:0.6b"
 
+    vector_db: Literal["chroma"] = "chroma"
     chroma_persist_directory: Path = Path("data/vector_store")
     chroma_collection_name: str = "vlu_software_engineering"
     raw_documents_directory: Path = Path("data/raw/software-engineering")
@@ -77,4 +79,3 @@ def load_settings() -> Settings:
 def get_settings(request: Request) -> Settings:
     """Resolve the settings instance attached to the current FastAPI app."""
     return request.app.state.settings
-

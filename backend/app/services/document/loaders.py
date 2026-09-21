@@ -1,4 +1,3 @@
-import hashlib
 import re
 from pathlib import Path
 from typing import Callable
@@ -15,11 +14,13 @@ from app.services.document.errors import (
     EmptyDocumentError,
     UnsupportedFileTypeError,
 )
+from app.services.document.hashing import compute_file_sha256
 from app.services.document.models import (
     DocumentMetadata,
     DocumentSection,
     FileType,
     LoadedDocument,
+    TrustedDocumentMetadata,
 )
 
 
@@ -36,6 +37,7 @@ def load_document(
     *,
     source: str | None = None,
     document_id: str | None = None,
+    trusted_metadata: TrustedDocumentMetadata | None = None,
     allowed_extensions: tuple[str, ...] = (".pdf", ".docx", ".txt"),
     max_size_bytes: int | None = None,
 ) -> LoadedDocument:
@@ -59,13 +61,21 @@ def load_document(
     if file_size == 0:
         raise EmptyDocumentError(f"Document '{path.name}' is empty.")
 
-    resolved_document_id = document_id or _calculate_document_id(path)
+    resolved_document_id = (
+        trusted_metadata.document_id
+        if trusted_metadata is not None
+        else document_id or compute_file_sha256(path)
+    )
+    resolved_source = (
+        trusted_metadata.source_url if trusted_metadata is not None else source
+    )
     file_type = SUPPORTED_FILE_TYPES[extension]
     metadata_factory = _metadata_factory(
         document_id=resolved_document_id,
         document_name=path.name,
-        source=source,
+        source=resolved_source,
         file_type=file_type,
+        trusted_metadata=trusted_metadata,
     )
 
     loader: Callable[[Path, Callable[..., DocumentMetadata]], list[DocumentSection]]
@@ -90,9 +100,10 @@ def load_document(
     return LoadedDocument(
         document_id=resolved_document_id,
         document_name=path.name,
-        source=source,
+        source=resolved_source,
         file_type=file_type,
         sections=tuple(sections),
+        **_semantic_metadata(trusted_metadata),
     )
 
 
@@ -102,6 +113,7 @@ def _metadata_factory(
     document_name: str,
     source: str | None,
     file_type: FileType,
+    trusted_metadata: TrustedDocumentMetadata | None,
 ) -> Callable[..., DocumentMetadata]:
     def create_metadata(
         *,
@@ -115,17 +127,18 @@ def _metadata_factory(
             file_type=file_type,
             page_number=page_number,
             section=section,
+            **_semantic_metadata(trusted_metadata),
         )
 
     return create_metadata
 
 
-def _calculate_document_id(path: Path) -> str:
-    digest = hashlib.sha256()
-    with path.open("rb") as document_file:
-        for block in iter(lambda: document_file.read(64 * 1024), b""):
-            digest.update(block)
-    return digest.hexdigest()
+def _semantic_metadata(
+    trusted_metadata: TrustedDocumentMetadata | None,
+) -> dict[str, str | None]:
+    if trusted_metadata is None:
+        return {}
+    return trusted_metadata.model_dump(exclude={"document_id"})
 
 
 def _load_pdf(
@@ -217,4 +230,3 @@ def _load_txt(
 
     flush_section()
     return sections
-

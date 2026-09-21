@@ -1,0 +1,165 @@
+{
+  "schema_version": 1,
+  "dataset_id": "vlu-software-engineering-k30",
+  "dataset_name": "Van Lang University - Software Engineering K30 Academic Knowledge Base",
+
+  "scope": {
+    "institution": "Trường Đại học Văn Lang",
+    "institution_en": "Van Lang University",
+    "faculty": "Khoa Kỹ thuật Cơ điện và Máy tính",
+    "program": "Kỹ thuật phần mềm",
+    "program_en": "Software Engineering",
+    "cohort": "K30",
+    "language": "vi"
+  },
+
+  "dataset_provenance": {
+    "description": "Dataset collected and structured from information published on official Van Lang University websites and the current K30 Software Engineering curriculum.",
+    "maintainer": "Student project",
+    "primary_source_type": "official_university_websites",
+    "verification_status": "partially_verified"
+  },
+
+  "documents": [
+    {
+      "file": "raw/software-engineering/regulations/quy-che-dao-tao.pdf",
+      "document_id": "vlu-se-k30-training-regulation",
+      "title": "Quy chế đào tạo",
+      "document_type": "academic_regulation",
+
+      "provenance": {
+        "provenance_type": "derived_from_official_web",
+        "source_url": "https://vhub.vlu.edu.vn/quy-che-dao-tao",
+        "source_domain": "vlu.edu.vn",
+        "verified_source": true,
+        "original_official_document_available": false
+      },
+
+      "version": null,
+      "published_date": null,
+      "effective_date": null,
+      "status": "unknown",
+
+      "issuing_authority": "Trường Đại học Văn Lang",
+
+      "applicability": {
+        "institution": "Trường Đại học Văn Lang",
+        "faculty": null,
+        "program": null,
+        "cohort": null
+      },
+
+      "sha256": null,
+
+      "notes": "Tài liệu được tổng hợp từ thông tin công bố trên website chính thức của trường. Cần thay thế hoặc đối chiếu với văn bản gốc khi có."
+    },
+
+    {
+      "file": "raw/software-engineering/regulations/quy-dinh-diem-gpa.pdf",
+      "document_id": "vlu-se-k30-gpa-regulation",
+      "title": "Quy định điểm và GPA",
+      "document_type": "grading_regulation",
+
+      "provenance": {
+        "provenance_type": "derived_from_official_web",
+        "source_url": null,
+        "source_domain": "vlu.edu.vn",
+        "verified_source": true,
+        "original_official_document_available": false
+      },
+
+      "version": null,
+      "published_date": null,
+      "effective_date": null,
+      "status": "unknown",
+
+      "issuing_authority": "Trường Đại học Văn Lang",
+
+      "applicability": {
+        "institution": "Trường Đại học Văn Lang",
+        "faculty": null,
+        "program": null,
+        "cohort": null
+      },
+
+      "sha256": null,
+
+      "notes": "Tài liệu tổng hợp từ nguồn website chính thức. Nếu có bảng quy đổi điểm riêng cần bổ sung vào dataset."
+    },
+
+    {
+      "file": "raw/software-engineering/regulations/dieu-kien-tot-nghiep.pdf",
+      "document_id": "vlu-se-k30-graduation-requirements",
+      "title": "Điều kiện tốt nghiệp",
+      "document_type": "graduation_requirement",
+
+      "provenance": {
+        "provenance_type": "derived_from_official_web",
+        "source_url": null,
+        "source_domain": "vlu.edu.vn",
+        "verified_source": true,
+        "original_official_document_available": false
+      },
+
+      "version": null,
+      "published_date": null,
+      "effective_date": null,
+      "status": "unknown",
+
+      "issuing_authority": "Trường Đại học Văn Lang",
+
+      "applicability": {
+        "institution": "Trường Đại học Văn Lang",
+        "faculty": null,
+        "program": "Kỹ thuật phần mềm",
+        "cohort": "K30"
+      },
+
+      "sha256": null,
+
+      "notes": "Cần xác minh phạm vi áp dụng chính xác khi tìm được văn bản chính thức."
+    },
+
+    {
+      "file": "raw/software-engineering/curriculum/ctdt-ky-thuat-phan-mem-k30.csv",
+      "document_id": "vlu-se-k30-curriculum",
+      "title": "Chương trình đào tạo K30 - Kỹ thuật phần mềm",
+      "document_type": "curriculum",
+
+      "provenance": {
+        "provenance_type": "derived_from_official_web",
+        "source_url": null,
+        "source_domain": "vlu.edu.vn",
+        "verified_source": true,
+        "original_official_document_available": false
+      },
+
+      "version": "K30",
+      "published_date": null,
+      "effective_date": null,
+      "status": "active_for_cohort",
+
+      "issuing_authority": "Trường Đại học Văn Lang",
+
+      "applicability": {
+        "institution": "Trường Đại học Văn Lang",
+        "faculty": "Khoa Kỹ thuật Cơ điện và Máy tính",
+        "program": "Kỹ thuật phần mềm",
+        "cohort": "K30"
+      },
+
+      "sha256": null,
+
+      "structured_data": {
+        "format": "csv",
+        "primary_key": "course_code",
+        "contains_prerequisites": true,
+        "contains_prior_courses": true,
+        "contains_semester": true,
+        "contains_credit_information": true
+      },
+
+      "notes": "Chương trình đào tạo hiện tại của sinh viên K30. Dùng làm nguồn dữ liệu có cấu trúc cho course lookup và prerequisite lookup."
+    }
+  ]
+}

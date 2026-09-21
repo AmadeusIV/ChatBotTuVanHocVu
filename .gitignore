@@ -3,6 +3,7 @@
 __pycache__/
 *.py[cod]
 .pytest_cache/
+.pytest_tmp*/
 .coverage
 htmlcov/
 *.log
@@ -19,4 +20,3 @@ data/vector_store/*
 !data/vector_store/.gitkeep
 data/evaluation/results/*
 !data/evaluation/results/.gitkeep
-

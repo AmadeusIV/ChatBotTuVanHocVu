@@ -59,9 +59,34 @@ def _split_text(text: str, *, chunk_size: int, overlap: int) -> list[str]:
         if end >= text_length:
             break
 
-        start = max(end - overlap, start + 1)
+        desired_start = max(end - overlap, start + 1)
+        start = _align_overlap_to_word_boundary(
+            text,
+            desired_start=desired_start,
+            previous_start=start,
+        )
 
     return pieces
+
+
+def _align_overlap_to_word_boundary(
+    text: str,
+    *,
+    desired_start: int,
+    previous_start: int,
+) -> int:
+    """Move an overlap start backward so a chunk does not begin mid-word."""
+    aligned_start = desired_start
+    while (
+        aligned_start > previous_start
+        and text[aligned_start - 1].isalnum()
+        and text[aligned_start].isalnum()
+    ):
+        aligned_start -= 1
+
+    # A single token may be longer than the chunk size. In that case, keep the
+    # configured character overlap so the loop always makes progress.
+    return aligned_start if aligned_start > previous_start else desired_start
 
 
 def _find_break_position(text: str, *, start: int, maximum_end: int) -> int:
@@ -82,4 +107,3 @@ def _create_chunk_id(
 ) -> str:
     value = f"{document_id}:{section_index}:{local_index}:{text}".encode("utf-8")
     return hashlib.sha256(value).hexdigest()
-

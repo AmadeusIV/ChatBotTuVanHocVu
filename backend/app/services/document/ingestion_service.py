@@ -6,7 +6,11 @@ from app.services.document.chunker import chunk_document
 from app.services.document.cleaner import clean_document
 from app.services.document.errors import EmptyDocumentError
 from app.services.document.loaders import load_document
-from app.services.document.models import IngestionResult
+from app.services.document.manifest import (
+    LoadedDatasetManifest,
+    trusted_metadata_from_manifest,
+)
+from app.services.document.models import IngestionResult, TrustedDocumentMetadata
 
 
 logger = logging.getLogger(__name__)
@@ -24,11 +28,13 @@ class DocumentIngestionService:
         *,
         source: str | None = None,
         document_id: str | None = None,
+        trusted_metadata: TrustedDocumentMetadata | None = None,
     ) -> IngestionResult:
         loaded_document = load_document(
             file_path,
             source=source,
             document_id=document_id,
+            trusted_metadata=trusted_metadata,
             allowed_extensions=tuple(self._settings.allowed_document_extensions),
             max_size_bytes=self._settings.max_document_size_mb * 1024 * 1024,
         )
@@ -51,3 +57,18 @@ class DocumentIngestionService:
         )
         return IngestionResult(document=cleaned_document, chunks=chunks)
 
+    def ingest_manifest_document(
+        self,
+        loaded_manifest: LoadedDatasetManifest,
+        document_id: str,
+    ) -> IngestionResult:
+        """Ingest a document with trusted manifest metadata.
+
+        Manifest semantic and provenance fields take precedence. Technical fields
+        such as file name, file type, page number, and section remain parser-derived.
+        """
+        entry = loaded_manifest.document(document_id)
+        return self.ingest(
+            loaded_manifest.resolve_document_path(entry),
+            trusted_metadata=trusted_metadata_from_manifest(entry),
+        )

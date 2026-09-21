@@ -47,6 +47,20 @@ def test_chunk_overlap_behavior() -> None:
     assert chunks[1].text == "789ABCDEFG"
 
 
+def test_chunk_overlap_does_not_start_in_the_middle_of_a_word() -> None:
+    chunks = chunk_document(
+        _document("Quy định học vụ dành cho sinh viên toàn trường."),
+        chunk_size=24,
+        chunk_overlap=5,
+    )
+
+    assert [chunk.text for chunk in chunks] == [
+        "Quy định học vụ dành",
+        "dành cho sinh viên toàn",
+        "toàn trường.",
+    ]
+
+
 def test_chunk_metadata_is_preserved() -> None:
     source_document = _document("Quy định về số tín chỉ tối thiểu.")
 
@@ -58,10 +72,18 @@ def test_chunk_metadata_is_preserved() -> None:
     assert len(chunks[0].chunk_id) == 64
 
 
+def test_chunk_ids_are_deterministic() -> None:
+    source_document = _document("Quy định về số tín chỉ tối thiểu.")
+
+    first = chunk_document(source_document, chunk_size=100, chunk_overlap=10)
+    second = chunk_document(source_document, chunk_size=100, chunk_overlap=10)
+
+    assert [chunk.chunk_id for chunk in first] == [chunk.chunk_id for chunk in second]
+
+
 def test_cleaning_preserves_vietnamese_unicode() -> None:
     decomposed_text = "Quy định   học vụ\r\n\r\n\r\nSinh viên"
 
     cleaned = clean_text(decomposed_text)
 
     assert cleaned == "Quy định học vụ\n\nSinh viên"
-

@@ -6,12 +6,30 @@ from pydantic import BaseModel, ConfigDict, Field
 FileType = Literal["pdf", "docx", "txt"]
 
 
-class DocumentMetadata(BaseModel):
-    """Source metadata shared by extracted sections and chunks."""
+class TrustedDocumentMetadata(BaseModel):
+    """Semantic and provenance metadata supplied by a trusted manifest."""
 
     model_config = ConfigDict(frozen=True)
 
     document_id: str
+    document_type: str | None = None
+    title: str | None = None
+    source_url: str | None = None
+    provenance_type: str | None = None
+    version: str | None = None
+    published_date: str | None = None
+    effective_date: str | None = None
+    status: str | None = None
+    issuing_authority: str | None = None
+    institution: str | None = None
+    faculty: str | None = None
+    program: str | None = None
+    cohort: str | None = None
+
+
+class DocumentMetadata(TrustedDocumentMetadata):
+    """Metadata shared by one extracted section and its chunks."""
+
     document_name: str
     source: str | None = None
     file_type: FileType
@@ -28,12 +46,9 @@ class DocumentSection(BaseModel):
     metadata: DocumentMetadata
 
 
-class LoadedDocument(BaseModel):
+class LoadedDocument(TrustedDocumentMetadata):
     """A parsed document before or after cleaning."""
 
-    model_config = ConfigDict(frozen=True)
-
-    document_id: str
     document_name: str
     source: str | None = None
     file_type: FileType
@@ -58,4 +73,3 @@ class IngestionResult(BaseModel):
 
     document: LoadedDocument
     chunks: tuple[DocumentChunk, ...]
-
