@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "name": "Phase 4.8 focused local LLM generation benchmark",
+  "description": "Twelve answerable RAG cases covering Phase 4.7 successes and empty-final failures, short and complex regulations, numeric facts, citations, graduation, GPA, credits, registration, retake, and prerequisite questions.",
+  "questions": [
+    {"id": "ans-rag-01", "selection": "phase47_empty_complex_graduation"},
+    {"id": "ans-rag-02", "selection": "phase47_success_numeric_gpa"},
+    {"id": "ans-rag-03", "selection": "phase47_empty_graduation"},
+    {"id": "ans-rag-04", "selection": "phase47_empty_complex_graduation"},
+    {"id": "ans-rag-05", "selection": "phase47_empty_numeric_gpa"},
+    {"id": "ans-rag-07", "selection": "phase47_empty_numeric_warning"},
+    {"id": "ans-rag-09", "selection": "phase47_success_numeric_credits"},
+    {"id": "ans-rag-10", "selection": "phase47_success_numeric_credits"},
+    {"id": "ans-rag-11", "selection": "phase47_success_numeric_registration"},
+    {"id": "ans-rag-13", "selection": "phase47_empty_complex_retake"},
+    {"id": "ans-rag-15", "selection": "phase47_success_prerequisite_definition"},
+    {"id": "ans-rag-16", "selection": "phase47_success_prerequisite_comparison"}
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "name": "Phase 4.6 unseen routing paraphrases",
+  "description": "Các cách hỏi mới, ngắn và khẩu ngữ để kiểm tra khả năng khái quát của deterministic router.",
+  "questions": [
+    {"id": "p46-curr-01", "question": "71SEDE40064, học kỳ mấy?", "expected_route": "STRUCTURED_CURRICULUM"},
+    {"id": "p46-curr-02", "question": "KIẾN TRÚC VÀ THIẾT KẾ PHẦN MỀM mấy tín chỉ?", "expected_route": "STRUCTURED_CURRICULUM"},
+    {"id": "p46-curr-03", "question": "Cho mình mã môn Cầu lông?", "expected_route": "STRUCTURED_CURRICULUM"},
+    {"id": "p46-curr-04", "question": "Môn Kỹ thuật lập trình bắt buộc hay tự chọn?", "expected_route": "STRUCTURED_CURRICULUM"},
+    {"id": "p46-curr-05", "question": "Lộ trình học K30 gồm gì?", "expected_route": "STRUCTURED_CURRICULUM"},
+    {"id": "p46-scope-01", "question": "Môn Kiến trúc và thiết kế phần mềm của K29 mấy tín chỉ?", "expected_route": "STRUCTURED_CURRICULUM"},
+    {"id": "p46-scope-02", "question": "K31 học môn Kiến trúc và thiết kế phần mềm ở kỳ nào?", "expected_route": "STRUCTURED_CURRICULUM"},
+
+    {"id": "p46-grade-01", "question": "8,0 thì ra điểm chữ gì?", "expected_route": "STRUCTURED_GRADING"},
+    {"id": "p46-grade-02", "question": "Đổi 6.5 sang GPA giúp mình.", "expected_route": "STRUCTURED_GRADING"},
+    {"id": "p46-grade-03", "question": "BẢNG QUY ĐỔI ĐIỂM?", "expected_route": "STRUCTURED_GRADING"},
+    {"id": "p46-grade-04", "question": "Điểm chữ B+ từ bao nhiêu?", "expected_route": "STRUCTURED_GRADING"},
+    {"id": "p46-grade-05", "question": "7,5 tương ứng điểm chữ nào", "expected_route": "STRUCTURED_GRADING"},
+
+    {"id": "p46-rag-01", "question": "Bao nhiêu điểm thì được coi là qua môn?", "expected_route": "RAG_REGULATION"},
+    {"id": "p46-rag-02", "question": "Một tín chỉ tính mấy giờ học?", "expected_route": "RAG_REGULATION"},
+    {"id": "p46-rag-03", "question": "Xếp loại tốt nghiệp có bị hạ không?", "expected_route": "RAG_REGULATION"},
+    {"id": "p46-rag-04", "question": "Học trước và tiên quyết khác gì?", "expected_route": "RAG_REGULATION"},
+    {"id": "p46-rag-05", "question": "HỌC KỲ THÔNG THƯỜNG PHẢI HỌC BAO NHIÊU?", "expected_route": "RAG_REGULATION"},
+    {"id": "p46-rag-06", "question": "GDQP-AN học khi nào?", "expected_route": "RAG_REGULATION"},
+
+    {"id": "p46-unknown-01", "question": "Mai mưa không?", "expected_route": "UNKNOWN"},
+    {"id": "p46-unknown-02", "question": "Tài khoản mình còn nợ học phí chứ?", "expected_route": "UNKNOWN"},
+    {"id": "p46-unknown-03", "question": "Phòng học chiều nay?", "expected_route": "UNKNOWN"},
+    {"id": "p46-unknown-04", "question": "Mở nhạc đi", "expected_route": "UNKNOWN"},
+    {"id": "p46-unknown-05", "question": "Điểm cá nhân của tôi?", "expected_route": "UNKNOWN"}
+  ]
+}

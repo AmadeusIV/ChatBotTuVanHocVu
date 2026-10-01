@@ -1,4 +1,6 @@
 .env
+.agents/
+AGENTS.md
 .venv/
 __pycache__/
 *.py[cod]
@@ -20,3 +22,20 @@ data/vector_store/*
 !data/vector_store/.gitkeep
 data/evaluation/results/*
 !data/evaluation/results/.gitkeep
+!data/evaluation/results/baseline_retrieval_results.json
+!data/evaluation/results/baseline_routing_results.json
+!data/evaluation/results/baseline_answer_results.json
+!data/evaluation/results/retrieval_regression_phase45.json
+!data/evaluation/results/phase46_routing_original_results.json
+!data/evaluation/results/phase46_routing_paraphrase_results.json
+!data/evaluation/results/phase46_answer_results.json
+!data/evaluation/results/retrieval_regression_phase46.json
+!data/evaluation/results/phase47_generation_budget_experiment.json
+!data/evaluation/results/phase47_answer_results.json
+!data/evaluation/results/phase47_routing_regression.json
+!data/evaluation/results/retrieval_regression_phase47.json
+!data/evaluation/results/phase48_generation_benchmark.json
+!data/evaluation/results/phase48_answer_results.json
+!data/evaluation/results/phase48_qwen3_8b_answer_results.json
+!data/evaluation/results/phase48_routing_regression.json
+!data/evaluation/results/retrieval_regression_phase48.json

@@ -16,6 +16,7 @@ SHA256_PATTERN = re.compile(r"^[0-9a-f]{64}$")
 DocumentType = Literal[
     "academic_regulation",
     "grading_regulation",
+    "grade_conversion_table",
     "graduation_requirement",
     "curriculum",
     "course_registration_regulation",

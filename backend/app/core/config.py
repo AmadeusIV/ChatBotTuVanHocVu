@@ -31,6 +31,7 @@ class Settings(BaseSettings):
     )
 
     ollama_base_url: str = "http://127.0.0.1:11434"
+    llm_provider: Literal["ollama"] = "ollama"
     llm_model: str = "qwen3:4b"
     embedding_provider: Literal["ollama"] = "ollama"
     embedding_model: str = "qwen3-embedding:0.6b"
@@ -40,11 +41,12 @@ class Settings(BaseSettings):
     chroma_collection_name: str = "vlu_software_engineering"
     raw_documents_directory: Path = Path("data/raw/software-engineering")
     processed_documents_directory: Path = Path("data/processed")
-    evaluation_dataset_path: Path = Path("data/evaluation/questions.jsonl")
+    evaluation_dataset_path: Path = Path("data/evaluation/retrieval_questions.json")
 
     institution_name: str = "Van Lang University"
     faculty_name: str = "Faculty of Mechanical, Electrical and Computer Engineering"
     program_name: str = "Software Engineering"
+    cohort_name: str = "K30"
 
     chunk_size: int = Field(default=800, gt=0)
     chunk_overlap: int = Field(default=100, ge=0)
@@ -52,8 +54,8 @@ class Settings(BaseSettings):
     retrieval_score_threshold: float | None = Field(default=None, ge=0.0)
     max_context_tokens: int = Field(default=4000, gt=0)
 
-    llm_temperature: float = Field(default=0.1, ge=0.0, le=2.0)
-    llm_max_output_tokens: int = Field(default=512, gt=0)
+    llm_temperature: float = Field(default=0.0, ge=0.0, le=2.0)
+    llm_max_output_tokens: int = Field(default=768, gt=0)
     llm_request_timeout_seconds: int = Field(default=120, gt=0)
     embedding_batch_size: int = Field(default=8, gt=0)
     ollama_request_timeout_seconds: int = Field(default=120, gt=0)

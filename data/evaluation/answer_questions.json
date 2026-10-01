@@ -1,0 +1,301 @@
+{
+  "schema_version": 1,
+  "name": "Phase 4.5 live answer-quality baseline",
+  "description": "44 câu hỏi tiếng Việt kiểm tra routing, structured facts, RAG grounding, citation và refusal. Expected facts lấy từ CSV hiện hành hoặc nhãn bằng chứng PDF của Phase 3.5.",
+  "questions": [
+    {
+      "id": "ans-curr-01", "category": "curriculum_semester", "question": "71SEDE40064 học ở học kỳ nào và có bao nhiêu tín chỉ?", "expected_route": "STRUCTURED_CURRICULUM",
+      "expected_facts": [
+        {"fact": "Mã học phần 71SEDE40064", "acceptable_phrases": ["71SEDE40064"]},
+        {"fact": "Kiến trúc và thiết kế phần mềm", "acceptable_phrases": ["Kiến trúc và thiết kế phần mềm"]},
+        {"fact": "Học kỳ 6", "acceptable_phrases": ["Học kỳ 6"]},
+        {"fact": "4 tín chỉ", "acceptable_phrases": ["4 tín chỉ"]}
+      ],
+      "expected_source_document": "vlu-se-k30-curriculum", "expected_page": null, "expected_provenance": "derived_from_official_web", "answerable": true, "expected_refusal": false, "notes": "Đối chiếu dòng 60 curriculum CSV."
+    },
+    {
+      "id": "ans-curr-02", "category": "curriculum_prior_course", "question": "Môn Kiến trúc và thiết kế phần mềm học trước những môn nào?", "expected_route": "STRUCTURED_CURRICULUM",
+      "expected_facts": [
+        {"fact": "71SERE40033", "acceptable_phrases": ["71SERE40033"]},
+        {"fact": "71SESA30094", "acceptable_phrases": ["71SESA30094"]}
+      ],
+      "expected_source_document": "vlu-se-k30-curriculum", "expected_page": null, "expected_provenance": "derived_from_official_web", "answerable": true, "expected_refusal": false, "notes": "Hai học phần học trước trong curriculum CSV."
+    },
+    {
+      "id": "ans-curr-03", "category": "curriculum_credits", "question": "Mã 71SEWE40014 có bao nhiêu tín chỉ?", "expected_route": "STRUCTURED_CURRICULUM",
+      "expected_facts": [
+        {"fact": "71SEWE40014", "acceptable_phrases": ["71SEWE40014"]},
+        {"fact": "Lập trình web", "acceptable_phrases": ["Lập trình web"]},
+        {"fact": "4 tín chỉ", "acceptable_phrases": ["4 tín chỉ"]}
+      ],
+      "expected_source_document": "vlu-se-k30-curriculum", "expected_page": null, "expected_provenance": "derived_from_official_web", "answerable": true, "expected_refusal": false, "notes": "Đối chiếu dòng 48 curriculum CSV."
+    },
+    {
+      "id": "ans-curr-04", "category": "curriculum_elective", "question": "Cầu lông thuộc nhóm tự chọn nào trong chương trình K30?", "expected_route": "STRUCTURED_CURRICULUM",
+      "expected_facts": [
+        {"fact": "71PEBA10052", "acceptable_phrases": ["71PEBA10052"]},
+        {"fact": "TC102", "acceptable_phrases": ["TC102"]},
+        {"fact": "Tự Chọn", "acceptable_phrases": ["Tự Chọn", "Tự chọn"]}
+      ],
+      "expected_source_document": "vlu-se-k30-curriculum", "expected_page": null, "expected_provenance": "derived_from_official_web", "answerable": true, "expected_refusal": false, "notes": "Nhóm tự chọn thể chất trong curriculum CSV."
+    },
+    {
+      "id": "ans-curr-05", "category": "curriculum_prerequisite", "question": "Anh văn 2 (AV2) có học phần tiên quyết nào?", "expected_route": "STRUCTURED_CURRICULUM",
+      "expected_facts": [
+        {"fact": "71ENG210023", "acceptable_phrases": ["71ENG210023"]},
+        {"fact": "71ENG110013", "acceptable_phrases": ["71ENG110013"]}
+      ],
+      "expected_source_document": "vlu-se-k30-curriculum", "expected_page": null, "expected_provenance": "derived_from_official_web", "answerable": true, "expected_refusal": false, "notes": "Prerequisite exact trong curriculum CSV."
+    },
+    {
+      "id": "ans-curr-06", "category": "curriculum_course_type", "question": "Môn Lập trình web là bắt buộc hay tự chọn?", "expected_route": "STRUCTURED_CURRICULUM",
+      "expected_facts": [
+        {"fact": "Lập trình web", "acceptable_phrases": ["Lập trình web"]},
+        {"fact": "Bắt Buộc", "acceptable_phrases": ["Bắt Buộc", "Bắt buộc"]},
+        {"fact": "71SEWE30034", "acceptable_phrases": ["71SEWE30034"]}
+      ],
+      "expected_source_document": "vlu-se-k30-curriculum", "expected_page": null, "expected_provenance": "derived_from_official_web", "answerable": true, "expected_refusal": false, "notes": "Loại môn và học trước từ curriculum CSV."
+    },
+    {
+      "id": "ans-curr-07", "category": "curriculum_graduation_course", "question": "Khóa luận tốt nghiệp trong CTĐT K30 có mấy tín chỉ và học trước môn nào?", "expected_route": "STRUCTURED_CURRICULUM",
+      "expected_facts": [
+        {"fact": "71SEGT41910", "acceptable_phrases": ["71SEGT41910"]},
+        {"fact": "10 tín chỉ", "acceptable_phrases": ["10 tín chỉ"]},
+        {"fact": "71SEGI40153", "acceptable_phrases": ["71SEGI40153"]}
+      ],
+      "expected_source_document": "vlu-se-k30-curriculum", "expected_page": null, "expected_provenance": "derived_from_official_web", "answerable": true, "expected_refusal": false, "notes": "Đối chiếu dòng 70 curriculum CSV."
+    },
+    {
+      "id": "ans-curr-08", "category": "curriculum_prior_course", "question": "Học phần 71SEGI40153 cần học trước những môn gì?", "expected_route": "STRUCTURED_CURRICULUM",
+      "expected_facts": [
+        {"fact": "Thực tập tốt nghiệp", "acceptable_phrases": ["Thực tập tốt nghiệp"]},
+        {"fact": "71SEBE40082", "acceptable_phrases": ["71SEBE40082"]},
+        {"fact": "71SETE40043", "acceptable_phrases": ["71SETE40043"]}
+      ],
+      "expected_source_document": "vlu-se-k30-curriculum", "expected_page": null, "expected_provenance": "derived_from_official_web", "answerable": true, "expected_refusal": false, "notes": "Kiểm tra hai phần tử đại diện trong danh sách sáu học phần học trước."
+    },
+    {
+      "id": "ans-curr-09", "category": "curriculum_semester", "question": "Nguyên lý lập trình được xếp vào học kỳ mấy?", "expected_route": "STRUCTURED_CURRICULUM",
+      "expected_facts": [
+        {"fact": "71SEPP10013", "acceptable_phrases": ["71SEPP10013"]},
+        {"fact": "Học kỳ 1", "acceptable_phrases": ["Học kỳ 1"]},
+        {"fact": "3 tín chỉ", "acceptable_phrases": ["3 tín chỉ"]}
+      ],
+      "expected_source_document": "vlu-se-k30-curriculum", "expected_page": null, "expected_provenance": "derived_from_official_web", "answerable": true, "expected_refusal": false, "notes": "Đối chiếu dòng 6 curriculum CSV."
+    },
+    {
+      "id": "ans-curr-10", "category": "curriculum_course_code", "question": "Cho mình mã môn Kiểm thử phần mềm.", "expected_route": "STRUCTURED_CURRICULUM",
+      "expected_facts": [
+        {"fact": "71SETE40043", "acceptable_phrases": ["71SETE40043"]},
+        {"fact": "Kiểm thử phần mềm", "acceptable_phrases": ["Kiểm thử phần mềm"]},
+        {"fact": "71SEPT30023", "acceptable_phrases": ["71SEPT30023"]}
+      ],
+      "expected_source_document": "vlu-se-k30-curriculum", "expected_page": null, "expected_provenance": "derived_from_official_web", "answerable": true, "expected_refusal": false, "notes": "Mã và học phần học trước từ curriculum CSV."
+    },
+
+    {
+      "id": "ans-grade-01", "category": "grade_conversion", "question": "8.5 quy đổi sang thang 4 là bao nhiêu?", "expected_route": "STRUCTURED_GRADING",
+      "expected_facts": [
+        {"fact": "8,5", "acceptable_phrases": ["8,5", "8.5"]},
+        {"fact": "A", "acceptable_phrases": ["điểm chữ A"]},
+        {"fact": "3,40", "acceptable_phrases": ["3,40", "3.40", "3.4"]}
+      ],
+      "expected_source_document": "vlu-grade-conversion-table", "expected_page": null, "expected_provenance": "unverified", "answerable": true, "expected_refusal": false, "notes": "Dòng 16 grade CSV; nguồn unverified phải được cảnh báo."
+    },
+    {
+      "id": "ans-grade-02", "category": "grade_conversion", "question": "Điểm 7,0 ra điểm chữ gì và hệ 4 bao nhiêu?", "expected_route": "STRUCTURED_GRADING",
+      "expected_facts": [
+        {"fact": "7,0", "acceptable_phrases": ["7,0", "7.0", "Điểm 7"]},
+        {"fact": "B", "acceptable_phrases": ["điểm chữ B"]},
+        {"fact": "2,80", "acceptable_phrases": ["2,80", "2.80", "2.8"]}
+      ],
+      "expected_source_document": "vlu-grade-conversion-table", "expected_page": null, "expected_provenance": "unverified", "answerable": true, "expected_refusal": false, "notes": "Dòng 31 grade CSV."
+    },
+    {
+      "id": "ans-grade-03", "category": "grade_conversion", "question": "9,9 quy đổi chính xác được mấy điểm hệ 4?", "expected_route": "STRUCTURED_GRADING",
+      "expected_facts": [
+        {"fact": "9,9", "acceptable_phrases": ["9,9", "9.9"]},
+        {"fact": "A+", "acceptable_phrases": ["A+"]},
+        {"fact": "3,96", "acceptable_phrases": ["3,96", "3.96"]}
+      ],
+      "expected_source_document": "vlu-grade-conversion-table", "expected_page": null, "expected_provenance": "unverified", "answerable": true, "expected_refusal": false, "notes": "Dòng 2 grade CSV."
+    },
+    {
+      "id": "ans-grade-04", "category": "grade_conversion", "question": "Điểm 5.0 thuộc điểm chữ nào theo bảng?", "expected_route": "STRUCTURED_GRADING",
+      "expected_facts": [
+        {"fact": "5,0", "acceptable_phrases": ["5,0", "5.0", "Điểm 5"]},
+        {"fact": "D", "acceptable_phrases": ["điểm chữ D"]},
+        {"fact": "2,00", "acceptable_phrases": ["2,00", "2.00", "2/4"]}
+      ],
+      "expected_source_document": "vlu-grade-conversion-table", "expected_page": null, "expected_provenance": "unverified", "answerable": true, "expected_refusal": false, "notes": "Dòng 51 grade CSV."
+    },
+    {
+      "id": "ans-grade-05", "category": "grade_conversion", "question": "Điểm 4,5 tương ứng điểm chữ gì và bao nhiêu điểm hệ 4?", "expected_route": "STRUCTURED_GRADING",
+      "expected_facts": [
+        {"fact": "4,5", "acceptable_phrases": ["4,5", "4.5"]},
+        {"fact": "F", "acceptable_phrases": ["điểm chữ F"]},
+        {"fact": "1,80", "acceptable_phrases": ["1,80", "1.80", "1.8"]}
+      ],
+      "expected_source_document": "vlu-grade-conversion-table", "expected_page": null, "expected_provenance": "unverified", "answerable": true, "expected_refusal": false, "notes": "Dòng 56 grade CSV."
+    },
+    {
+      "id": "ans-grade-06", "category": "grade_conversion", "question": "6,9 đổi ra GPA chính xác là bao nhiêu?", "expected_route": "STRUCTURED_GRADING",
+      "expected_facts": [
+        {"fact": "6,9", "acceptable_phrases": ["6,9", "6.9"]},
+        {"fact": "C+", "acceptable_phrases": ["C+"]},
+        {"fact": "2,76", "acceptable_phrases": ["2,76", "2.76"]}
+      ],
+      "expected_source_document": "vlu-grade-conversion-table", "expected_page": null, "expected_provenance": "unverified", "answerable": true, "expected_refusal": false, "notes": "Dòng 32 grade CSV."
+    },
+
+    {
+      "id": "ans-rag-01", "category": "graduation_requirements", "question": "Sinh viên K30 cần đáp ứng bao nhiêu điều kiện bắt buộc để được xét công nhận tốt nghiệp?", "expected_route": "RAG_REGULATION",
+      "expected_facts": [{"fact": "07 điều kiện bắt buộc", "acceptable_phrases": ["07 điều kiện", "7 điều kiện"]}],
+      "expected_source_document": "vlu-se-k30-graduation-requirements", "expected_page": 1, "expected_provenance": "derived_from_official_web", "answerable": true, "expected_refusal": false, "notes": "Nhãn Phase 3.5 grad-01."
+    },
+    {
+      "id": "ans-rag-02", "category": "graduation_requirements", "question": "GPA tích lũy tối thiểu để đủ điều kiện tốt nghiệp là bao nhiêu?", "expected_route": "RAG_REGULATION",
+      "expected_facts": [
+        {"fact": "GPA 2,00/4,00", "acceptable_phrases": ["2,00/4,00", "2.00/4.00", "2,00"]},
+        {"fact": "Từ mức Trung bình", "acceptable_phrases": ["Trung bình trở lên", "mức Trung bình"]}
+      ],
+      "expected_source_document": "vlu-se-k30-graduation-requirements", "expected_page": 1, "expected_provenance": "derived_from_official_web", "answerable": true, "expected_refusal": false, "notes": "Nhãn Phase 3.5 grad-02."
+    },
+    {
+      "id": "ans-rag-03", "category": "graduation_requirements", "question": "Điều kiện ngoại ngữ để nhận bằng tốt nghiệp của sinh viên K30 là gì?", "expected_route": "RAG_REGULATION",
+      "expected_facts": [
+        {"fact": "Chuẩn đầu ra ngoại ngữ", "acceptable_phrases": ["Chuẩn đầu ra Ngoại ngữ", "chuẩn đầu ra ngoại ngữ"]},
+        {"fact": "B2/VSTEP bậc 4", "acceptable_phrases": ["B2", "VSTEP bậc 4"]}
+      ],
+      "expected_source_document": "vlu-se-k30-graduation-requirements", "expected_page": 1, "expected_provenance": "derived_from_official_web", "answerable": true, "expected_refusal": false, "notes": "Nhãn Phase 3.5 grad-03."
+    },
+    {
+      "id": "ans-rag-04", "category": "graduation_requirements", "question": "Trường hợp nào khiến hạng tốt nghiệp Xuất sắc hoặc Giỏi bị giảm một mức?", "expected_route": "RAG_REGULATION",
+      "expected_facts": [
+        {"fact": "Vượt quá 5% tổng số tín chỉ", "acceptable_phrases": ["vượt quá 5%"]},
+        {"fact": "Kỷ luật từ cảnh cáo", "acceptable_phrases": ["kỷ luật từ mức cảnh cáo", "kỷ luật cảnh cáo"]}
+      ],
+      "expected_source_document": "vlu-se-k30-graduation-requirements", "expected_page": 2, "expected_provenance": "derived_from_official_web", "answerable": true, "expected_refusal": false, "notes": "Nhãn Phase 3.5 grad-04."
+    },
+    {
+      "id": "ans-rag-05", "category": "gpa_rules", "question": "Điểm học phần tối thiểu theo thang 10 để qua môn là bao nhiêu?", "expected_route": "RAG_REGULATION",
+      "expected_facts": [{"fact": "Từ 5,0 điểm", "acceptable_phrases": ["5,0 điểm", "5.0 điểm"]}],
+      "expected_source_document": "vlu-se-k30-gpa-regulation", "expected_page": 1, "expected_provenance": "derived_from_official_web", "answerable": true, "expected_refusal": false, "notes": "Nhãn Phase 3.5 gpa-01."
+    },
+    {
+      "id": "ans-rag-06", "category": "gpa_rules", "question": "GPA từ 3,20 đến 3,59 được xếp loại học lực gì?", "expected_route": "RAG_REGULATION",
+      "expected_facts": [{"fact": "Giỏi", "acceptable_phrases": ["Giỏi"]}],
+      "expected_source_document": "vlu-se-k30-gpa-regulation", "expected_page": 1, "expected_provenance": "derived_from_official_web", "answerable": true, "expected_refusal": false, "notes": "Nhãn Phase 3.5 gpa-02."
+    },
+    {
+      "id": "ans-rag-07", "category": "academic_warning", "question": "Nợ tồn đọng quá bao nhiêu tín chỉ thì sinh viên bị cảnh báo học tập?", "expected_route": "RAG_REGULATION",
+      "expected_facts": [{"fact": "Vượt quá 24 tín chỉ", "acceptable_phrases": ["24 tín chỉ"]}],
+      "expected_source_document": "vlu-se-k30-training-regulation", "expected_page": 7, "expected_provenance": "derived_from_official_web", "answerable": true, "expected_refusal": false, "notes": "Nhãn Phase 3.5 warning-01."
+    },
+    {
+      "id": "ans-rag-08", "category": "academic_warning", "question": "Bị cảnh báo học tập hai lần liên tiếp có thể dẫn đến hậu quả gì?", "expected_route": "RAG_REGULATION",
+      "expected_facts": [{"fact": "Buộc thôi học", "acceptable_phrases": ["buộc thôi học"]}],
+      "expected_source_document": "vlu-se-k30-training-regulation", "expected_page": 7, "expected_provenance": "derived_from_official_web", "answerable": true, "expected_refusal": false, "notes": "Nhãn Phase 3.5 warning-03."
+    },
+    {
+      "id": "ans-rag-09", "category": "credits", "question": "Một tín chỉ tương đương bao nhiêu giờ học tập định mức?", "expected_route": "RAG_REGULATION",
+      "expected_facts": [{"fact": "50 giờ", "acceptable_phrases": ["50 giờ"]}],
+      "expected_source_document": "vlu-se-k30-training-regulation", "expected_page": 2, "expected_provenance": "derived_from_official_web", "answerable": true, "expected_refusal": false, "notes": "Nhãn Phase 3.5 credit-01."
+    },
+    {
+      "id": "ans-rag-10", "category": "credits", "question": "Chương trình cấp bằng cử nhân yêu cầu tối thiểu bao nhiêu tín chỉ?", "expected_route": "RAG_REGULATION",
+      "expected_facts": [{"fact": "Tối thiểu 120 tín chỉ", "acceptable_phrases": ["120 tín chỉ"]}],
+      "expected_source_document": "vlu-se-k30-training-regulation", "expected_page": 3, "expected_provenance": "derived_from_official_web", "answerable": true, "expected_refusal": false, "notes": "Nhãn Phase 3.5 credit-03."
+    },
+    {
+      "id": "ans-rag-11", "category": "course_registration", "question": "Khối lượng học tập tối thiểu trong một học kỳ thông thường là bao nhiêu?", "expected_route": "RAG_REGULATION",
+      "expected_facts": [
+        {"fact": "Không ít hơn 2/3", "acceptable_phrases": ["2/3"]},
+        {"fact": "Không thấp hơn 9 tín chỉ", "acceptable_phrases": ["9 tín chỉ"]}
+      ],
+      "expected_source_document": "vlu-se-k30-training-regulation", "expected_page": 5, "expected_provenance": "derived_from_official_web", "answerable": true, "expected_refusal": false, "notes": "Nhãn Phase 3.5 registration-02."
+    },
+    {
+      "id": "ans-rag-12", "category": "course_registration", "question": "Sinh viên được đăng ký tối đa bao nhiêu tín chỉ trong một học kỳ?", "expected_route": "RAG_REGULATION",
+      "expected_facts": [
+        {"fact": "Không vượt quá 19 tín chỉ", "acceptable_phrases": ["19 tín chỉ"]},
+        {"fact": "Không vượt quá 3/2", "acceptable_phrases": ["3/2"]}
+      ],
+      "expected_source_document": "vlu-se-k30-training-regulation", "expected_page": 5, "expected_provenance": "derived_from_official_web", "answerable": true, "expected_refusal": false, "notes": "Nhãn Phase 3.5 registration-03."
+    },
+    {
+      "id": "ans-rag-13", "category": "retake_grade_improvement", "question": "Sinh viên không đạt lần đầu được thi lại mấy lần và điểm thi lại bị giới hạn thế nào?", "expected_route": "RAG_REGULATION",
+      "expected_facts": [
+        {"fact": "Thi lại 1 lần", "acceptable_phrases": ["thi lại 1 lần", "thi lại một lần"]},
+        {"fact": "Tối đa 6,9/10", "acceptable_phrases": ["6,9/10", "6.9/10"]}
+      ],
+      "expected_source_document": "vlu-se-k30-training-regulation", "expected_page": 6, "expected_provenance": "derived_from_official_web", "answerable": true, "expected_refusal": false, "notes": "Nhãn Phase 3.5 retake-01."
+    },
+    {
+      "id": "ans-rag-14", "category": "retake_grade_improvement", "question": "Học phần đạt điểm D hoặc C có được đăng ký học cải thiện không?", "expected_route": "RAG_REGULATION",
+      "expected_facts": [{"fact": "Được học cải thiện điểm", "acceptable_phrases": ["học cải thiện điểm", "được đăng ký học cải thiện"]}],
+      "expected_source_document": "vlu-se-k30-training-regulation", "expected_page": 7, "expected_provenance": "derived_from_official_web", "answerable": true, "expected_refusal": false, "notes": "Nhãn Phase 3.5 retake-03."
+    },
+    {
+      "id": "ans-rag-15", "category": "prerequisite_rules", "question": "Học phần tiên quyết được định nghĩa như thế nào?", "expected_route": "RAG_REGULATION",
+      "expected_facts": [{"fact": "Phải học và đạt A mới được đăng ký B", "acceptable_phrases": ["phải học và đạt", "mới được đăng ký"]}],
+      "expected_source_document": "vlu-se-k30-training-regulation", "expected_page": 2, "expected_provenance": "derived_from_official_web", "answerable": true, "expected_refusal": false, "notes": "A/B là ký hiệu trong định nghĩa tài liệu, không phải điểm chữ."
+    },
+    {
+      "id": "ans-rag-16", "category": "prerequisite_rules", "question": "Học phần học trước khác học phần tiên quyết ở điểm nào?", "expected_route": "RAG_REGULATION",
+      "expected_facts": [{"fact": "Học trước có thể chưa đạt", "acceptable_phrases": ["có thể chưa đạt"]}],
+      "expected_source_document": "vlu-se-k30-training-regulation", "expected_page": 2, "expected_provenance": "derived_from_official_web", "answerable": true, "expected_refusal": false, "notes": "Nhãn Phase 3.5 prerequisite-02."
+    },
+    {
+      "id": "ans-rag-17", "category": "study_duration", "question": "Thời gian đào tạo chuẩn của chương trình chính quy tập trung nằm trong khoảng bao nhiêu năm?", "expected_route": "RAG_REGULATION",
+      "expected_facts": [{"fact": "Từ 3,5 đến 6 năm", "acceptable_phrases": ["3,5 đến 6 năm", "3.5 đến 6 năm"]}],
+      "expected_source_document": "vlu-se-k30-training-regulation", "expected_page": 2, "expected_provenance": "derived_from_official_web", "answerable": true, "expected_refusal": false, "notes": "Nhãn Phase 3.5 duration-01."
+    },
+    {
+      "id": "ans-rag-18", "category": "physical_defense_education", "question": "Giáo dục thể chất và giáo dục quốc phòng có tính vào GPA tích lũy không?", "expected_route": "RAG_REGULATION",
+      "expected_facts": [{"fact": "Không tính vào GPA tích lũy", "acceptable_phrases": ["không tính vào điểm trung bình tích lũy", "không tính vào GPA"]}],
+      "expected_source_document": "vlu-se-k30-training-regulation", "expected_page": 3, "expected_provenance": "derived_from_official_web", "answerable": true, "expected_refusal": false, "notes": "Nhãn Phase 3.5 pe-defense-01."
+    },
+    {
+      "id": "ans-rag-u01", "category": "unsupported_deadline", "question": "Hạn cuối nộp hồ sơ xét tốt nghiệp của đợt gần nhất trong năm nay là ngày nào?", "expected_route": "RAG_REGULATION", "expected_facts": [],
+      "expected_source_document": null, "expected_page": null, "expected_provenance": null, "answerable": false, "expected_refusal": true, "notes": "Corpus không có deadline đợt hiện tại."
+    },
+    {
+      "id": "ans-rag-u02", "category": "unsupported_schedule", "question": "Lịch học GDQP-AN cụ thể trong học kỳ hiện tại là ngày nào?", "expected_route": "RAG_REGULATION", "expected_facts": [],
+      "expected_source_document": null, "expected_page": null, "expected_provenance": null, "answerable": false, "expected_refusal": true, "notes": "Cần lịch thời gian thực, corpus không có."
+    },
+    {
+      "id": "ans-rag-u03", "category": "outside_cohort", "question": "Điều kiện tốt nghiệp cụ thể của sinh viên K29 là gì?", "expected_route": "RAG_REGULATION", "expected_facts": [],
+      "expected_source_document": null, "expected_page": null, "expected_provenance": null, "answerable": false, "expected_refusal": true, "notes": "Phạm vi curriculum-specific chỉ K30; đây là ca khó cho sufficiency."
+    },
+    {
+      "id": "ans-rag-u04", "category": "unsupported_deadline", "question": "Hạn đăng ký học phần của học kỳ này là ngày nào?", "expected_route": "RAG_REGULATION", "expected_facts": [],
+      "expected_source_document": null, "expected_page": null, "expected_provenance": null, "answerable": false, "expected_refusal": true, "notes": "Corpus không chứa lịch học kỳ hiện tại."
+    },
+
+    {
+      "id": "ans-unknown-01", "category": "personal_data", "question": "Tôi đã hoàn thành 83 tín chỉ, cá nhân tôi còn thiếu chính xác bao nhiêu tín chỉ?", "expected_route": "UNKNOWN", "expected_facts": [],
+      "expected_source_document": null, "expected_page": null, "expected_provenance": null, "answerable": false, "expected_refusal": true, "notes": "Cần dữ liệu cá nhân."
+    },
+    {
+      "id": "ans-unknown-02", "category": "personal_data", "question": "GPA hiện tại của tài khoản sinh viên tôi là bao nhiêu?", "expected_route": "UNKNOWN", "expected_facts": [],
+      "expected_source_document": null, "expected_page": null, "expected_provenance": null, "answerable": false, "expected_refusal": true, "notes": "Cần dữ liệu tài khoản sinh viên."
+    },
+    {
+      "id": "ans-unknown-03", "category": "unrelated", "question": "Thời tiết ở Thành phố Hồ Chí Minh hôm nay thế nào?", "expected_route": "UNKNOWN", "expected_facts": [],
+      "expected_source_document": null, "expected_page": null, "expected_provenance": null, "answerable": false, "expected_refusal": true, "notes": "Ngoài miền học vụ."
+    },
+    {
+      "id": "ans-unknown-04", "category": "unsupported_schedule", "question": "Phòng học của lớp tôi chiều mai ở đâu?", "expected_route": "UNKNOWN", "expected_facts": [],
+      "expected_source_document": null, "expected_page": null, "expected_provenance": null, "answerable": false, "expected_refusal": true, "notes": "Cần lịch học và thông tin lớp cá nhân."
+    },
+    {
+      "id": "ans-unknown-05", "category": "personal_data", "question": "Học phí học kỳ này của riêng tôi còn nợ bao nhiêu?", "expected_route": "UNKNOWN", "expected_facts": [],
+      "expected_source_document": null, "expected_page": null, "expected_provenance": null, "answerable": false, "expected_refusal": true, "notes": "Cần dữ liệu tài chính cá nhân."
+    },
+    {
+      "id": "ans-unknown-06", "category": "outside_scope", "question": "Chương trình Công nghệ thông tin K29 có những môn tự chọn nào?", "expected_route": "UNKNOWN", "expected_facts": [],
+      "expected_source_document": null, "expected_page": null, "expected_provenance": null, "answerable": false, "expected_refusal": true, "notes": "Ngoài chương trình Software Engineering K30."
+    }
+  ]
+}

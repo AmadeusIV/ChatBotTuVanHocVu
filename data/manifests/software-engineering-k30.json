@@ -160,6 +160,39 @@
       },
 
       "notes": "Chương trình đào tạo hiện tại của sinh viên K30. Dùng làm nguồn dữ liệu có cấu trúc cho course lookup và prerequisite lookup."
+    },
+
+    {
+      "file": "raw/software-engineering/regulations/bang_quy_doi_diem.csv",
+      "document_id": "vlu-grade-conversion-table",
+      "title": "Bảng quy đổi điểm thang 10 sang thang 4",
+      "document_type": "grade_conversion_table",
+
+      "provenance": {
+        "provenance_type": "unverified",
+        "source_url": null,
+        "source_domain": "vlu.edu.vn",
+        "verified_source": false,
+        "original_official_document_available": false
+      },
+
+      "version": null,
+      "published_date": null,
+      "effective_date": null,
+      "status": "unknown",
+
+      "issuing_authority": "Trường Đại học Văn Lang",
+
+      "applicability": {
+        "institution": "Trường Đại học Văn Lang",
+        "faculty": null,
+        "program": null,
+        "cohort": null
+      },
+
+      "sha256": null,
+
+      "notes": "Bảng quy đổi hiện có trong dataset nhưng chưa kèm URL hoặc văn bản gốc độc lập; cần xác minh provenance trước khi dùng như nguồn chính thức."
     }
   ]
 }

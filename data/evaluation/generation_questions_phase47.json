@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "name": "Phase 4.7 focused Qwen3 generation experiment",
+  "description": "Eight answerable RAG cases selected from the unchanged 44-question dataset; three succeeded and five returned safe fallbacks in Phase 4.6.",
+  "questions": [
+    {"id": "ans-rag-01", "selection": "phase46_empty_complex"},
+    {"id": "ans-rag-02", "selection": "phase46_empty_short"},
+    {"id": "ans-rag-04", "selection": "phase46_empty_complex"},
+    {"id": "ans-rag-09", "selection": "phase46_success_short"},
+    {"id": "ans-rag-10", "selection": "phase46_success_short"},
+    {"id": "ans-rag-11", "selection": "phase46_empty_complex"},
+    {"id": "ans-rag-15", "selection": "phase46_success_definition"},
+    {"id": "ans-rag-16", "selection": "phase46_empty_comparison"}
+  ]
+}

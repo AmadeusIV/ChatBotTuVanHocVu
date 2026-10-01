@@ -20,6 +20,10 @@ from app.services.document.manifest import (  # noqa: E402
     ManifestValidationError,
     load_dataset_manifest,
 )
+from app.services.grading.loader import (  # noqa: E402
+    GradeConversionValidationError,
+    load_grade_conversion_csv,
+)
 
 
 def validate_dataset(manifest_path: Path) -> int:
@@ -53,6 +57,17 @@ def validate_dataset(manifest_path: Path) -> int:
                 )
                 continue
 
+            if entry.document_type == "grade_conversion_table":
+                records = load_grade_conversion_csv(
+                    file_path,
+                    source_document_id=entry.document_id,
+                )
+                print(
+                    f"OK grade conversion {entry.document_id}: "
+                    f"records={len(records)} file={entry.file}"
+                )
+                continue
+
             result = service.ingest_manifest_document(
                 loaded_manifest,
                 entry.document_id,
@@ -71,6 +86,7 @@ def validate_dataset(manifest_path: Path) -> int:
     except (
         CurriculumValidationError,
         DocumentIngestionError,
+        GradeConversionValidationError,
         ManifestValidationError,
     ) as exc:
         print(f"VALIDATION FAILED: {exc}", file=sys.stderr)

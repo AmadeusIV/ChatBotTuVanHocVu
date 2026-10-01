@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "name": "Phase 4A deterministic routing evaluation",
+  "description": "Câu hỏi tiếng Việt thực tế để phân biệt tra cứu CTĐT, quy đổi điểm, PDF quy chế và câu ngoài phạm vi.",
+  "questions": [
+    {"id": "curr-01", "question": "71SEDE40064 học ở học kỳ nào?", "expected_route": "STRUCTURED_CURRICULUM"},
+    {"id": "curr-02", "question": "Môn Kiến trúc và thiết kế phần mềm học trước môn nào?", "expected_route": "STRUCTURED_CURRICULUM"},
+    {"id": "curr-03", "question": "Mã 71SEWE40014 có bao nhiêu tín chỉ vậy?", "expected_route": "STRUCTURED_CURRICULUM"},
+    {"id": "curr-04", "question": "Cầu lông thuộc nhóm tự chọn nào trong chương trình K30?", "expected_route": "STRUCTURED_CURRICULUM"},
+    {"id": "curr-05", "question": "Anh văn 2 có học phần tiên quyết không?", "expected_route": "STRUCTURED_CURRICULUM"},
+    {"id": "curr-06", "question": "Môn Lập trình web là bắt buộc hay tự chọn?", "expected_route": "STRUCTURED_CURRICULUM"},
+    {"id": "curr-07", "question": "Khóa luận tốt nghiệp trong CTĐT K30 có mấy tín chỉ?", "expected_route": "STRUCTURED_CURRICULUM"},
+    {"id": "curr-08", "question": "Học phần 71SEGI40153 cần học trước những môn gì?", "expected_route": "STRUCTURED_CURRICULUM"},
+    {"id": "curr-09", "question": "Nguyên lý lập trình được xếp vào học kỳ mấy?", "expected_route": "STRUCTURED_CURRICULUM"},
+    {"id": "curr-10", "question": "Cho mình mã môn Kiểm thử phần mềm.", "expected_route": "STRUCTURED_CURRICULUM"},
+    {"id": "curr-11", "question": "Chương trình đào tạo K30 gồm những môn nào ở học kỳ 6?", "expected_route": "STRUCTURED_CURRICULUM"},
+    {"id": "curr-12", "question": "Môn An toàn ứng dụng có bao nhiêu tín chỉ?", "expected_route": "STRUCTURED_CURRICULUM"},
+
+    {"id": "grade-01", "question": "8.5 quy đổi sang thang 4 là bao nhiêu?", "expected_route": "STRUCTURED_GRADING"},
+    {"id": "grade-02", "question": "Điểm 7,0 ra điểm chữ gì?", "expected_route": "STRUCTURED_GRADING"},
+    {"id": "grade-03", "question": "9,9 quy đổi chính xác được mấy điểm hệ 4?", "expected_route": "STRUCTURED_GRADING"},
+    {"id": "grade-04", "question": "Điểm 5.0 thuộc điểm chữ nào theo bảng?", "expected_route": "STRUCTURED_GRADING"},
+    {"id": "grade-05", "question": "Cho mình xem bảng quy đổi điểm thang 10 sang thang 4.", "expected_route": "STRUCTURED_GRADING"},
+    {"id": "grade-06", "question": "Tra cứu điểm chữ B+ trong bảng quy đổi.", "expected_route": "STRUCTURED_GRADING"},
+    {"id": "grade-07", "question": "6,9 đổi ra GPA chính xác là bao nhiêu?", "expected_route": "STRUCTURED_GRADING"},
+    {"id": "grade-08", "question": "Điểm 4,5 tương ứng điểm chữ gì?", "expected_route": "STRUCTURED_GRADING"},
+
+    {"id": "rag-01", "question": "Điều kiện công nhận tốt nghiệp là gì?", "expected_route": "RAG_REGULATION"},
+    {"id": "rag-02", "question": "Khi nào sinh viên bị cảnh báo học tập?", "expected_route": "RAG_REGULATION"},
+    {"id": "rag-03", "question": "Một học kỳ được đăng ký tối thiểu bao nhiêu tín chỉ?", "expected_route": "RAG_REGULATION"},
+    {"id": "rag-04", "question": "Thi lại lần hai bị giới hạn điểm như thế nào?", "expected_route": "RAG_REGULATION"},
+    {"id": "rag-05", "question": "Nghỉ học tạm thời vì lý do cá nhân tối đa mấy học kỳ?", "expected_route": "RAG_REGULATION"},
+    {"id": "rag-06", "question": "GDQP và giáo dục thể chất có tính vào GPA không?", "expected_route": "RAG_REGULATION"},
+    {"id": "rag-07", "question": "Theo quy chế, một tín chỉ tương đương bao nhiêu giờ học?", "expected_route": "RAG_REGULATION"},
+    {"id": "rag-08", "question": "GPA 3,3 được xếp loại học lực gì?", "expected_route": "RAG_REGULATION"},
+    {"id": "rag-09", "question": "Học phần tiên quyết được định nghĩa như thế nào?", "expected_route": "RAG_REGULATION"},
+    {"id": "rag-10", "question": "Quy định công nhận và chuyển đổi tín chỉ ra sao?", "expected_route": "RAG_REGULATION"},
+
+    {"id": "unknown-01", "question": "Thời tiết ở Thành phố Hồ Chí Minh hôm nay thế nào?", "expected_route": "UNKNOWN"},
+    {"id": "unknown-02", "question": "Học phí học kỳ này của riêng tôi còn nợ bao nhiêu?", "expected_route": "UNKNOWN"},
+    {"id": "unknown-03", "question": "Thư viện cơ sở 3 hôm nay mở cửa đến mấy giờ?", "expected_route": "UNKNOWN"},
+    {"id": "unknown-04", "question": "GPA hiện tại của tài khoản sinh viên tôi là bao nhiêu?", "expected_route": "UNKNOWN"},
+    {"id": "unknown-05", "question": "Phòng học của lớp tôi chiều mai ở đâu?", "expected_route": "UNKNOWN"},
+    {"id": "unknown-06", "question": "Điểm của môn này sao?", "expected_route": "UNKNOWN"}
+  ]
+}

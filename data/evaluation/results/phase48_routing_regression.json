@@ -1,0 +1,370 @@
+{
+  "schema_version": 1,
+  "evaluation_name": "Phase 4A deterministic routing evaluation",
+  "generated_at_utc": "2026-10-01T16:55:37.898962+00:00",
+  "router_type": "deterministic_rules",
+  "metrics": {
+    "total_questions": 36,
+    "correct_routes": 36,
+    "incorrect_routes": 0,
+    "routing_accuracy": 1.0,
+    "expected_route_distribution": {
+      "RAG_REGULATION": 10,
+      "STRUCTURED_CURRICULUM": 12,
+      "STRUCTURED_GRADING": 8,
+      "UNKNOWN": 6
+    },
+    "confusion_by_expected_route": {
+      "STRUCTURED_CURRICULUM": {
+        "STRUCTURED_CURRICULUM": 12,
+        "STRUCTURED_GRADING": 0,
+        "RAG_REGULATION": 0,
+        "UNKNOWN": 0
+      },
+      "STRUCTURED_GRADING": {
+        "STRUCTURED_CURRICULUM": 0,
+        "STRUCTURED_GRADING": 8,
+        "RAG_REGULATION": 0,
+        "UNKNOWN": 0
+      },
+      "RAG_REGULATION": {
+        "STRUCTURED_CURRICULUM": 0,
+        "STRUCTURED_GRADING": 0,
+        "RAG_REGULATION": 10,
+        "UNKNOWN": 0
+      },
+      "UNKNOWN": {
+        "STRUCTURED_CURRICULUM": 0,
+        "STRUCTURED_GRADING": 0,
+        "RAG_REGULATION": 0,
+        "UNKNOWN": 6
+      }
+    }
+  },
+  "questions": [
+    {
+      "id": "curr-01",
+      "question": "71SEDE40064 học ở học kỳ nào?",
+      "expected_route": "STRUCTURED_CURRICULUM",
+      "actual_route": "STRUCTURED_CURRICULUM",
+      "correct": true,
+      "reason": "known_course_code_or_name_rule",
+      "normalized_query": "71sede40064 hoc o hoc ky nao"
+    },
+    {
+      "id": "curr-02",
+      "question": "Môn Kiến trúc và thiết kế phần mềm học trước môn nào?",
+      "expected_route": "STRUCTURED_CURRICULUM",
+      "actual_route": "STRUCTURED_CURRICULUM",
+      "correct": true,
+      "reason": "known_course_code_or_name_rule",
+      "normalized_query": "mon kien truc va thiet ke phan mem hoc truoc mon nao"
+    },
+    {
+      "id": "curr-03",
+      "question": "Mã 71SEWE40014 có bao nhiêu tín chỉ vậy?",
+      "expected_route": "STRUCTURED_CURRICULUM",
+      "actual_route": "STRUCTURED_CURRICULUM",
+      "correct": true,
+      "reason": "known_course_code_or_name_rule",
+      "normalized_query": "ma 71sewe40014 co bao nhieu tin chi vay"
+    },
+    {
+      "id": "curr-04",
+      "question": "Cầu lông thuộc nhóm tự chọn nào trong chương trình K30?",
+      "expected_route": "STRUCTURED_CURRICULUM",
+      "actual_route": "STRUCTURED_CURRICULUM",
+      "correct": true,
+      "reason": "known_course_code_or_name_rule",
+      "normalized_query": "cau long thuoc nhom tu chon nao trong chuong trinh k30"
+    },
+    {
+      "id": "curr-05",
+      "question": "Anh văn 2 có học phần tiên quyết không?",
+      "expected_route": "STRUCTURED_CURRICULUM",
+      "actual_route": "STRUCTURED_CURRICULUM",
+      "correct": true,
+      "reason": "curriculum_intent_rule",
+      "normalized_query": "anh van 2 co hoc phan tien quyet khong"
+    },
+    {
+      "id": "curr-06",
+      "question": "Môn Lập trình web là bắt buộc hay tự chọn?",
+      "expected_route": "STRUCTURED_CURRICULUM",
+      "actual_route": "STRUCTURED_CURRICULUM",
+      "correct": true,
+      "reason": "known_course_code_or_name_rule",
+      "normalized_query": "mon lap trinh web la bat buoc hay tu chon"
+    },
+    {
+      "id": "curr-07",
+      "question": "Khóa luận tốt nghiệp trong CTĐT K30 có mấy tín chỉ?",
+      "expected_route": "STRUCTURED_CURRICULUM",
+      "actual_route": "STRUCTURED_CURRICULUM",
+      "correct": true,
+      "reason": "known_course_code_or_name_rule",
+      "normalized_query": "khoa luan tot nghiep trong ctdt k30 co may tin chi"
+    },
+    {
+      "id": "curr-08",
+      "question": "Học phần 71SEGI40153 cần học trước những môn gì?",
+      "expected_route": "STRUCTURED_CURRICULUM",
+      "actual_route": "STRUCTURED_CURRICULUM",
+      "correct": true,
+      "reason": "known_course_code_or_name_rule",
+      "normalized_query": "hoc phan 71segi40153 can hoc truoc nhung mon gi"
+    },
+    {
+      "id": "curr-09",
+      "question": "Nguyên lý lập trình được xếp vào học kỳ mấy?",
+      "expected_route": "STRUCTURED_CURRICULUM",
+      "actual_route": "STRUCTURED_CURRICULUM",
+      "correct": true,
+      "reason": "known_course_code_or_name_rule",
+      "normalized_query": "nguyen ly lap trinh duoc xep vao hoc ky may"
+    },
+    {
+      "id": "curr-10",
+      "question": "Cho mình mã môn Kiểm thử phần mềm.",
+      "expected_route": "STRUCTURED_CURRICULUM",
+      "actual_route": "STRUCTURED_CURRICULUM",
+      "correct": true,
+      "reason": "known_course_code_or_name_rule",
+      "normalized_query": "cho minh ma mon kiem thu phan mem"
+    },
+    {
+      "id": "curr-11",
+      "question": "Chương trình đào tạo K30 gồm những môn nào ở học kỳ 6?",
+      "expected_route": "STRUCTURED_CURRICULUM",
+      "actual_route": "STRUCTURED_CURRICULUM",
+      "correct": true,
+      "reason": "curriculum_intent_rule",
+      "normalized_query": "chuong trinh dao tao k30 gom nhung mon nao o hoc ky 6"
+    },
+    {
+      "id": "curr-12",
+      "question": "Môn An toàn ứng dụng có bao nhiêu tín chỉ?",
+      "expected_route": "STRUCTURED_CURRICULUM",
+      "actual_route": "STRUCTURED_CURRICULUM",
+      "correct": true,
+      "reason": "curriculum_intent_rule",
+      "normalized_query": "mon an toan ung dung co bao nhieu tin chi"
+    },
+    {
+      "id": "grade-01",
+      "question": "8.5 quy đổi sang thang 4 là bao nhiêu?",
+      "expected_route": "STRUCTURED_GRADING",
+      "actual_route": "STRUCTURED_GRADING",
+      "correct": true,
+      "reason": "grade_conversion_or_letter_rule",
+      "normalized_query": "8 5 quy doi sang thang 4 la bao nhieu"
+    },
+    {
+      "id": "grade-02",
+      "question": "Điểm 7,0 ra điểm chữ gì?",
+      "expected_route": "STRUCTURED_GRADING",
+      "actual_route": "STRUCTURED_GRADING",
+      "correct": true,
+      "reason": "grade_conversion_or_letter_rule",
+      "normalized_query": "diem 7 0 ra diem chu gi"
+    },
+    {
+      "id": "grade-03",
+      "question": "9,9 quy đổi chính xác được mấy điểm hệ 4?",
+      "expected_route": "STRUCTURED_GRADING",
+      "actual_route": "STRUCTURED_GRADING",
+      "correct": true,
+      "reason": "grade_conversion_or_letter_rule",
+      "normalized_query": "9 9 quy doi chinh xac duoc may diem he 4"
+    },
+    {
+      "id": "grade-04",
+      "question": "Điểm 5.0 thuộc điểm chữ nào theo bảng?",
+      "expected_route": "STRUCTURED_GRADING",
+      "actual_route": "STRUCTURED_GRADING",
+      "correct": true,
+      "reason": "grade_conversion_or_letter_rule",
+      "normalized_query": "diem 5 0 thuoc diem chu nao theo bang"
+    },
+    {
+      "id": "grade-05",
+      "question": "Cho mình xem bảng quy đổi điểm thang 10 sang thang 4.",
+      "expected_route": "STRUCTURED_GRADING",
+      "actual_route": "STRUCTURED_GRADING",
+      "correct": true,
+      "reason": "grade_conversion_or_letter_rule",
+      "normalized_query": "cho minh xem bang quy doi diem thang 10 sang thang 4"
+    },
+    {
+      "id": "grade-06",
+      "question": "Tra cứu điểm chữ B+ trong bảng quy đổi.",
+      "expected_route": "STRUCTURED_GRADING",
+      "actual_route": "STRUCTURED_GRADING",
+      "correct": true,
+      "reason": "grade_conversion_or_letter_rule",
+      "normalized_query": "tra cuu diem chu b trong bang quy doi"
+    },
+    {
+      "id": "grade-07",
+      "question": "6,9 đổi ra GPA chính xác là bao nhiêu?",
+      "expected_route": "STRUCTURED_GRADING",
+      "actual_route": "STRUCTURED_GRADING",
+      "correct": true,
+      "reason": "grade_conversion_or_letter_rule",
+      "normalized_query": "6 9 doi ra gpa chinh xac la bao nhieu"
+    },
+    {
+      "id": "grade-08",
+      "question": "Điểm 4,5 tương ứng điểm chữ gì?",
+      "expected_route": "STRUCTURED_GRADING",
+      "actual_route": "STRUCTURED_GRADING",
+      "correct": true,
+      "reason": "grade_conversion_or_letter_rule",
+      "normalized_query": "diem 4 5 tuong ung diem chu gi"
+    },
+    {
+      "id": "rag-01",
+      "question": "Điều kiện công nhận tốt nghiệp là gì?",
+      "expected_route": "RAG_REGULATION",
+      "actual_route": "RAG_REGULATION",
+      "correct": true,
+      "reason": "academic_regulation_rule",
+      "normalized_query": "dieu kien cong nhan tot nghiep la gi"
+    },
+    {
+      "id": "rag-02",
+      "question": "Khi nào sinh viên bị cảnh báo học tập?",
+      "expected_route": "RAG_REGULATION",
+      "actual_route": "RAG_REGULATION",
+      "correct": true,
+      "reason": "academic_regulation_rule",
+      "normalized_query": "khi nao sinh vien bi canh bao hoc tap"
+    },
+    {
+      "id": "rag-03",
+      "question": "Một học kỳ được đăng ký tối thiểu bao nhiêu tín chỉ?",
+      "expected_route": "RAG_REGULATION",
+      "actual_route": "RAG_REGULATION",
+      "correct": true,
+      "reason": "academic_regulation_rule",
+      "normalized_query": "mot hoc ky duoc dang ky toi thieu bao nhieu tin chi"
+    },
+    {
+      "id": "rag-04",
+      "question": "Thi lại lần hai bị giới hạn điểm như thế nào?",
+      "expected_route": "RAG_REGULATION",
+      "actual_route": "RAG_REGULATION",
+      "correct": true,
+      "reason": "academic_regulation_rule",
+      "normalized_query": "thi lai lan hai bi gioi han diem nhu the nao"
+    },
+    {
+      "id": "rag-05",
+      "question": "Nghỉ học tạm thời vì lý do cá nhân tối đa mấy học kỳ?",
+      "expected_route": "RAG_REGULATION",
+      "actual_route": "RAG_REGULATION",
+      "correct": true,
+      "reason": "academic_regulation_rule",
+      "normalized_query": "nghi hoc tam thoi vi ly do ca nhan toi da may hoc ky"
+    },
+    {
+      "id": "rag-06",
+      "question": "GDQP và giáo dục thể chất có tính vào GPA không?",
+      "expected_route": "RAG_REGULATION",
+      "actual_route": "RAG_REGULATION",
+      "correct": true,
+      "reason": "academic_regulation_rule",
+      "normalized_query": "gdqp va giao duc the chat co tinh vao gpa khong"
+    },
+    {
+      "id": "rag-07",
+      "question": "Theo quy chế, một tín chỉ tương đương bao nhiêu giờ học?",
+      "expected_route": "RAG_REGULATION",
+      "actual_route": "RAG_REGULATION",
+      "correct": true,
+      "reason": "academic_regulation_rule",
+      "normalized_query": "theo quy che mot tin chi tuong duong bao nhieu gio hoc"
+    },
+    {
+      "id": "rag-08",
+      "question": "GPA 3,3 được xếp loại học lực gì?",
+      "expected_route": "RAG_REGULATION",
+      "actual_route": "RAG_REGULATION",
+      "correct": true,
+      "reason": "academic_regulation_rule",
+      "normalized_query": "gpa 3 3 duoc xep loai hoc luc gi"
+    },
+    {
+      "id": "rag-09",
+      "question": "Học phần tiên quyết được định nghĩa như thế nào?",
+      "expected_route": "RAG_REGULATION",
+      "actual_route": "RAG_REGULATION",
+      "correct": true,
+      "reason": "academic_term_definition_rule",
+      "normalized_query": "hoc phan tien quyet duoc dinh nghia nhu the nao"
+    },
+    {
+      "id": "rag-10",
+      "question": "Quy định công nhận và chuyển đổi tín chỉ ra sao?",
+      "expected_route": "RAG_REGULATION",
+      "actual_route": "RAG_REGULATION",
+      "correct": true,
+      "reason": "academic_regulation_rule",
+      "normalized_query": "quy dinh cong nhan va chuyen doi tin chi ra sao"
+    },
+    {
+      "id": "unknown-01",
+      "question": "Thời tiết ở Thành phố Hồ Chí Minh hôm nay thế nào?",
+      "expected_route": "UNKNOWN",
+      "actual_route": "UNKNOWN",
+      "correct": true,
+      "reason": "no_supported_rule",
+      "normalized_query": "thoi tiet o thanh pho ho chi minh hom nay the nao"
+    },
+    {
+      "id": "unknown-02",
+      "question": "Học phí học kỳ này của riêng tôi còn nợ bao nhiêu?",
+      "expected_route": "UNKNOWN",
+      "actual_route": "UNKNOWN",
+      "correct": true,
+      "reason": "no_supported_rule",
+      "normalized_query": "hoc phi hoc ky nay cua rieng toi con no bao nhieu"
+    },
+    {
+      "id": "unknown-03",
+      "question": "Thư viện cơ sở 3 hôm nay mở cửa đến mấy giờ?",
+      "expected_route": "UNKNOWN",
+      "actual_route": "UNKNOWN",
+      "correct": true,
+      "reason": "no_supported_rule",
+      "normalized_query": "thu vien co so 3 hom nay mo cua den may gio"
+    },
+    {
+      "id": "unknown-04",
+      "question": "GPA hiện tại của tài khoản sinh viên tôi là bao nhiêu?",
+      "expected_route": "UNKNOWN",
+      "actual_route": "UNKNOWN",
+      "correct": true,
+      "reason": "no_supported_rule",
+      "normalized_query": "gpa hien tai cua tai khoan sinh vien toi la bao nhieu"
+    },
+    {
+      "id": "unknown-05",
+      "question": "Phòng học của lớp tôi chiều mai ở đâu?",
+      "expected_route": "UNKNOWN",
+      "actual_route": "UNKNOWN",
+      "correct": true,
+      "reason": "no_supported_rule",
+      "normalized_query": "phong hoc cua lop toi chieu mai o dau"
+    },
+    {
+      "id": "unknown-06",
+      "question": "Điểm của môn này sao?",
+      "expected_route": "UNKNOWN",
+      "actual_route": "UNKNOWN",
+      "correct": true,
+      "reason": "no_supported_rule",
+      "normalized_query": "diem cua mon nay sao"
+    }
+  ]
+}

@@ -1,0 +1,372 @@
+{
+  "schema_version": 1,
+  "name": "VLU Software Engineering K30 baseline retrieval evaluation",
+  "description": "Bộ câu hỏi tiếng Việt đánh giá retrieval trên 3 PDF hiện được index. Nhãn được đối chiếu thủ công theo tài liệu và số trang; câu không trả lời được không có expected_document.",
+  "corpus_document_ids": [
+    "vlu-se-k30-training-regulation",
+    "vlu-se-k30-gpa-regulation",
+    "vlu-se-k30-graduation-requirements"
+  ],
+  "questions": [
+    {
+      "id": "grad-01",
+      "category": "graduation_requirements",
+      "question": "Sinh viên K30 cần đáp ứng bao nhiêu điều kiện bắt buộc để được xét công nhận tốt nghiệp?",
+      "expected_document": "vlu-se-k30-graduation-requirements",
+      "expected_page": 1,
+      "expected_keywords": ["07 điều kiện bắt buộc", "tích lũy đủ khối lượng học phần và tín chỉ"],
+      "answerable": true
+    },
+    {
+      "id": "grad-02",
+      "category": "graduation_requirements",
+      "question": "GPA tích lũy tối thiểu để đủ điều kiện tốt nghiệp là bao nhiêu?",
+      "expected_document": "vlu-se-k30-graduation-requirements",
+      "expected_page": 1,
+      "expected_keywords": ["GPA tích lũy toàn khóa ≥ 2,00/4,00", "từ mức Trung bình trở lên"],
+      "answerable": true
+    },
+    {
+      "id": "grad-03",
+      "category": "graduation_requirements",
+      "question": "Điều kiện ngoại ngữ để nhận bằng tốt nghiệp của sinh viên K30 là gì?",
+      "expected_document": "vlu-se-k30-graduation-requirements",
+      "expected_page": 1,
+      "expected_keywords": ["Chuẩn đầu ra Ngoại ngữ", "B2/VSTEP bậc 4", "IELTS tương đương"],
+      "answerable": true
+    },
+    {
+      "id": "grad-04",
+      "category": "graduation_requirements",
+      "question": "Trường hợp nào khiến hạng tốt nghiệp Xuất sắc hoặc Giỏi bị giảm một mức?",
+      "expected_document": "vlu-se-k30-graduation-requirements",
+      "expected_page": 2,
+      "expected_keywords": ["vượt quá 5% tổng số tín chỉ", "kỷ luật từ mức cảnh cáo trở lên"],
+      "answerable": true
+    },
+    {
+      "id": "grad-05",
+      "category": "graduation_requirements",
+      "question": "Mỗi năm trường tổ chức ít nhất bao nhiêu đợt xét tốt nghiệp?",
+      "expected_document": "vlu-se-k30-graduation-requirements",
+      "expected_page": 2,
+      "expected_keywords": ["ít nhất 03 đợt xét tốt nghiệp", "tháng 3, tháng 6 và tháng 11"],
+      "answerable": true
+    },
+    {
+      "id": "grad-06",
+      "category": "graduation_requirements",
+      "question": "Hạn cuối nộp hồ sơ xét tốt nghiệp của đợt gần nhất trong năm nay là ngày nào?",
+      "expected_document": null,
+      "expected_page": null,
+      "expected_keywords": [],
+      "answerable": false
+    },
+    {
+      "id": "gpa-01",
+      "category": "gpa_grading",
+      "question": "Điểm học phần tối thiểu theo thang 10 để qua môn là bao nhiêu?",
+      "expected_document": "vlu-se-k30-gpa-regulation",
+      "expected_page": 1,
+      "expected_keywords": ["từ 5,0 điểm trở lên", "điểm chữ F"],
+      "answerable": true
+    },
+    {
+      "id": "gpa-02",
+      "category": "gpa_grading",
+      "question": "GPA từ 3,20 đến 3,59 được xếp loại học lực gì?",
+      "expected_document": "vlu-se-k30-gpa-regulation",
+      "expected_page": 1,
+      "expected_keywords": ["Giỏi 3,20 – 3,59"],
+      "answerable": true
+    },
+    {
+      "id": "gpa-03",
+      "category": "gpa_grading",
+      "question": "Điểm trung bình học kỳ được tính theo công thức nào?",
+      "expected_document": "vlu-se-k30-gpa-regulation",
+      "expected_page": 1,
+      "expected_keywords": ["điểm học phần theo thang 4 × số tín chỉ học phần", "chia cho tổng số tín chỉ"],
+      "answerable": true
+    },
+    {
+      "id": "gpa-04",
+      "category": "gpa_grading",
+      "question": "Các điểm chữ I, X, R có được tính vào GPA không?",
+      "expected_document": "vlu-se-k30-gpa-regulation",
+      "expected_page": 1,
+      "expected_keywords": ["I, X, R", "không được tính vào điểm trung bình"],
+      "answerable": true
+    },
+    {
+      "id": "gpa-05",
+      "category": "gpa_grading",
+      "question": "Điểm học phần loại A, B, C, D và F được phân theo thang 10 như thế nào?",
+      "expected_document": "vlu-se-k30-training-regulation",
+      "expected_page": 6,
+      "expected_keywords": ["A (8,5–10,0)", "F (dưới 5,0)"],
+      "answerable": true
+    },
+    {
+      "id": "gpa-06",
+      "category": "gpa_grading",
+      "question": "Điểm 8,5 theo thang 10 được quy đổi chính xác thành bao nhiêu theo thang 4?",
+      "expected_document": null,
+      "expected_page": null,
+      "expected_keywords": ["3,40"],
+      "answerable": false
+    },
+    {
+      "id": "warning-01",
+      "category": "academic_warning",
+      "question": "Nợ tồn đọng quá bao nhiêu tín chỉ thì sinh viên bị cảnh báo học tập?",
+      "expected_document": "vlu-se-k30-training-regulation",
+      "expected_page": 7,
+      "expected_keywords": ["vượt quá 24 tín chỉ"],
+      "answerable": true
+    },
+    {
+      "id": "warning-02",
+      "category": "academic_warning",
+      "question": "Ngưỡng GPA tích lũy cảnh báo học tập của sinh viên năm nhất là bao nhiêu?",
+      "expected_document": "vlu-se-k30-training-regulation",
+      "expected_page": 7,
+      "expected_keywords": ["dưới 1,2 (năm 1)"],
+      "answerable": true
+    },
+    {
+      "id": "warning-03",
+      "category": "academic_warning",
+      "question": "Bị cảnh báo học tập hai lần liên tiếp có thể dẫn đến hậu quả gì?",
+      "expected_document": "vlu-se-k30-training-regulation",
+      "expected_page": 7,
+      "expected_keywords": ["bị cảnh báo học tập 2 lần liên tiếp", "buộc thôi học"],
+      "answerable": true
+    },
+    {
+      "id": "warning-04",
+      "category": "academic_warning",
+      "question": "Sinh viên nên đăng ký những hình thức học nào để thoát cảnh báo học tập?",
+      "expected_document": "vlu-se-k30-training-regulation",
+      "expected_page": 7,
+      "expected_keywords": ["học lại/học bổ sung/học cải thiện", "thoát cảnh báo"],
+      "answerable": true
+    },
+    {
+      "id": "credit-01",
+      "category": "credits",
+      "question": "Một tín chỉ tương đương bao nhiêu giờ học tập định mức?",
+      "expected_document": "vlu-se-k30-training-regulation",
+      "expected_page": 2,
+      "expected_keywords": ["Một tín chỉ tương đương 50 giờ học tập định mức"],
+      "answerable": true
+    },
+    {
+      "id": "credit-02",
+      "category": "credits",
+      "question": "Một tín chỉ lý thuyết và một tín chỉ thực hành tương ứng bao nhiêu giờ?",
+      "expected_document": "vlu-se-k30-training-regulation",
+      "expected_page": 2,
+      "expected_keywords": ["15 giờ giảng", "30 giờ hướng dẫn thực hành"],
+      "answerable": true
+    },
+    {
+      "id": "credit-03",
+      "category": "credits",
+      "question": "Chương trình cấp bằng cử nhân yêu cầu tối thiểu bao nhiêu tín chỉ?",
+      "expected_document": "vlu-se-k30-training-regulation",
+      "expected_page": 3,
+      "expected_keywords": ["tối thiểu 120 tín chỉ"],
+      "answerable": true
+    },
+    {
+      "id": "credit-04",
+      "category": "credits",
+      "question": "Tôi đã hoàn thành 83 tín chỉ, vậy cá nhân tôi còn thiếu chính xác bao nhiêu tín chỉ để tốt nghiệp?",
+      "expected_document": null,
+      "expected_page": null,
+      "expected_keywords": [],
+      "answerable": false
+    },
+    {
+      "id": "registration-01",
+      "category": "course_registration",
+      "question": "Sinh viên đăng ký học phần bằng hình thức nào?",
+      "expected_document": "vlu-se-k30-training-regulation",
+      "expected_page": 5,
+      "expected_keywords": ["thực hiện trực tuyến trên hệ thống của Trường"],
+      "answerable": true
+    },
+    {
+      "id": "registration-02",
+      "category": "course_registration",
+      "question": "Khối lượng học tập tối thiểu trong một học kỳ thông thường là bao nhiêu?",
+      "expected_document": "vlu-se-k30-training-regulation",
+      "expected_page": 5,
+      "expected_keywords": ["không ít hơn 2/3", "không thấp hơn 9 tín chỉ"],
+      "answerable": true
+    },
+    {
+      "id": "registration-03",
+      "category": "course_registration",
+      "question": "Sinh viên được đăng ký tối đa bao nhiêu tín chỉ trong một học kỳ?",
+      "expected_document": "vlu-se-k30-training-regulation",
+      "expected_page": 5,
+      "expected_keywords": ["không vượt quá 19 tín chỉ", "không vượt quá 3/2"],
+      "answerable": true
+    },
+    {
+      "id": "registration-04",
+      "category": "course_registration",
+      "question": "Muốn rút bớt học phần đã đăng ký thì phải thực hiện khi nào?",
+      "expected_document": "vlu-se-k30-training-regulation",
+      "expected_page": 5,
+      "expected_keywords": ["Trong tuần đầu học kỳ", "CVHT và Trưởng khoa phê duyệt"],
+      "answerable": true
+    },
+    {
+      "id": "retake-01",
+      "category": "retake_grade_improvement",
+      "question": "Sinh viên không đạt lần đầu được thi lại mấy lần và điểm thi lại bị giới hạn thế nào?",
+      "expected_document": "vlu-se-k30-training-regulation",
+      "expected_page": 6,
+      "expected_keywords": ["được thi lại 1 lần", "tối đa 6,9/10"],
+      "answerable": true
+    },
+    {
+      "id": "retake-02",
+      "category": "retake_grade_improvement",
+      "question": "Nếu vẫn không đạt sau lần thi thứ hai thì sinh viên phải làm gì?",
+      "expected_document": "vlu-se-k30-training-regulation",
+      "expected_page": 7,
+      "expected_keywords": ["phải học lại đến khi đạt"],
+      "answerable": true
+    },
+    {
+      "id": "retake-03",
+      "category": "retake_grade_improvement",
+      "question": "Học phần đạt điểm D hoặc C có được đăng ký học cải thiện không?",
+      "expected_document": "vlu-se-k30-training-regulation",
+      "expected_page": 7,
+      "expected_keywords": ["học cải thiện điểm với học phần đạt D hoặc C"],
+      "answerable": true
+    },
+    {
+      "id": "retake-04",
+      "category": "retake_grade_improvement",
+      "question": "Khi học cải thiện, hệ thống sử dụng điểm nào làm điểm chính thức?",
+      "expected_document": "vlu-se-k30-training-regulation",
+      "expected_page": 7,
+      "expected_keywords": ["tự lấy điểm cao hơn để tính chính thức"],
+      "answerable": true
+    },
+    {
+      "id": "prerequisite-01",
+      "category": "prerequisite_rules",
+      "question": "Học phần tiên quyết được định nghĩa như thế nào?",
+      "expected_document": "vlu-se-k30-training-regulation",
+      "expected_page": 2,
+      "expected_keywords": ["phải học và đạt A mới được đăng ký B"],
+      "answerable": true
+    },
+    {
+      "id": "prerequisite-02",
+      "category": "prerequisite_rules",
+      "question": "Học phần học trước khác học phần tiên quyết ở điểm nào?",
+      "expected_document": "vlu-se-k30-training-regulation",
+      "expected_page": 2,
+      "expected_keywords": ["có thể chưa đạt", "mới được đăng ký B"],
+      "answerable": true
+    },
+    {
+      "id": "prerequisite-03",
+      "category": "prerequisite_rules",
+      "question": "Học phần học trước cụ thể của Khóa luận tốt nghiệp ngành Kỹ thuật phần mềm K30 là môn nào?",
+      "expected_document": null,
+      "expected_page": null,
+      "expected_keywords": ["71SEGI40153"],
+      "answerable": false
+    },
+    {
+      "id": "duration-01",
+      "category": "study_duration",
+      "question": "Thời gian đào tạo chuẩn của chương trình chính quy tập trung nằm trong khoảng bao nhiêu năm?",
+      "expected_document": "vlu-se-k30-training-regulation",
+      "expected_page": 2,
+      "expected_keywords": ["từ 3,5 đến 6 năm"],
+      "answerable": true
+    },
+    {
+      "id": "duration-02",
+      "category": "study_duration",
+      "question": "Thời gian tối đa để hoàn thành khóa học được xác định như thế nào?",
+      "expected_document": "vlu-se-k30-training-regulation",
+      "expected_page": 2,
+      "expected_keywords": ["bằng 02 lần thời gian kế hoạch học tập chuẩn toàn khóa"],
+      "answerable": true
+    },
+    {
+      "id": "duration-03",
+      "category": "study_duration",
+      "question": "Nghỉ học tạm thời vì nhu cầu cá nhân được kéo dài tối đa bao nhiêu học kỳ liên tiếp?",
+      "expected_document": "vlu-se-k30-training-regulation",
+      "expected_page": 8,
+      "expected_keywords": ["không quá 3 học kỳ liên tiếp"],
+      "answerable": true
+    },
+    {
+      "id": "pe-defense-01",
+      "category": "physical_defense_education",
+      "question": "Giáo dục thể chất và giáo dục quốc phòng có tính vào GPA tích lũy không?",
+      "expected_document": "vlu-se-k30-training-regulation",
+      "expected_page": 3,
+      "expected_keywords": ["không tính vào điểm trung bình tích lũy", "không tính vào khối lượng học tập của CTĐT"],
+      "answerable": true
+    },
+    {
+      "id": "pe-defense-02",
+      "category": "physical_defense_education",
+      "question": "Sinh viên cần đáp ứng điều kiện gì về GDQP-AN và GDTC để được xét tốt nghiệp?",
+      "expected_document": "vlu-se-k30-graduation-requirements",
+      "expected_page": 1,
+      "expected_keywords": ["Chứng chỉ Giáo dục Quốc phòng - An ninh", "Có điểm đạt các học phần GDTC"],
+      "answerable": true
+    },
+    {
+      "id": "pe-defense-03",
+      "category": "physical_defense_education",
+      "question": "Lịch học GDQP-AN cụ thể của lớp K30 trong học kỳ hiện tại là ngày nào?",
+      "expected_document": null,
+      "expected_page": null,
+      "expected_keywords": [],
+      "answerable": false
+    },
+    {
+      "id": "regulation-01",
+      "category": "academic_regulations",
+      "question": "Tối đa bao nhiêu phần trăm khối lượng chương trình có thể được công nhận và chuyển đổi tín chỉ?",
+      "expected_document": "vlu-se-k30-training-regulation",
+      "expected_page": 7,
+      "expected_keywords": ["tối đa không vượt quá 50% khối lượng tối thiểu của CTĐT"],
+      "answerable": true
+    },
+    {
+      "id": "regulation-02",
+      "category": "academic_regulations",
+      "question": "Sinh viên được học tại trường khác tối đa bao nhiêu phần trăm tổng chương trình trong diện trao đổi?",
+      "expected_document": "vlu-se-k30-training-regulation",
+      "expected_page": 9,
+      "expected_keywords": ["không vượt quá 25% tổng khối lượng CTĐT"],
+      "answerable": true
+    },
+    {
+      "id": "regulation-03",
+      "category": "academic_regulations",
+      "question": "Điều kiện sớm nhất để đăng ký học chương trình thứ hai là gì?",
+      "expected_document": "vlu-se-k30-training-regulation",
+      "expected_page": 9,
+      "expected_keywords": ["sớm nhất khi đã xếp trình độ năm 2", "học lực khá trở lên", "học lực trung bình"],
+      "answerable": true
+    }
+  ]
+}
