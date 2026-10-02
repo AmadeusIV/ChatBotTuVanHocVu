@@ -6,6 +6,22 @@ class AdvisorProviderUnavailableError(AdvisorError):
     """Raised when the configured local LLM cannot be reached or used."""
 
 
+class AdvisorAuthenticationError(AdvisorProviderUnavailableError):
+    """Provider credentials are missing, invalid, or lack permission."""
+
+
+class AdvisorRateLimitError(AdvisorProviderUnavailableError):
+    """Provider-controlled rate or quota limit was reached."""
+
+
+class AdvisorModelUnavailableError(AdvisorProviderUnavailableError):
+    """The explicitly configured model cannot be used; never substitute it."""
+
+
+class AdvisorInvalidRequestError(AdvisorProviderUnavailableError):
+    """Provider rejected a request; raw response details stay private."""
+
+
 class AdvisorTimeoutError(AdvisorError):
     """Raised when local answer generation exceeds its configured timeout."""
 
@@ -20,6 +36,12 @@ class EmptyFinalContentError(MalformedAdvisorResponseError):
     """Raised when Ollama completes without final answer content."""
 
     failure_code = "empty_final_content"
+
+
+class BlockedAdvisorResponseError(MalformedAdvisorResponseError):
+    """Provider safety blocking produced no usable final answer."""
+
+    failure_code = "blocked_response"
 
 
 class ResponseCleanlinessError(MalformedAdvisorResponseError):

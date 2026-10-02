@@ -1,41 +1,68 @@
+# ==========================================
+# 1. Môi trường & Bí mật (Secrets)
+# ==========================================
 .env
-.agents/
-AGENTS.md
+.env.*
+!.env.example
+frontend/.env
+frontend/.env.local
+frontend/.env.*
+!frontend/.env.example
+
+# ==========================================
+# 2. Dependencies & Build Artifacts
+# ==========================================
+node_modules/
+frontend/node_modules/
+frontend/dist/
+dist/
+build/
 .venv/
+venv/
 __pycache__/
 *.py[cod]
+*.log
+.DS_Store
+.idea/
+.vscode/
+
+# ==========================================
+# 3. LOẠI BỎ TOÀN BỘ TESTS & PHÉP ĐO (BENCHMARKS)
+# ==========================================
+# Python test & coverage
+tests/
+test/
+__tests__/
+*.test.*
+*.spec.*
 .pytest_cache/
 .pytest_tmp*/
 .coverage
 htmlcov/
-*.log
 
-frontend/node_modules/
-frontend/dist/
+# Loại bỏ toàn bộ thư mục evaluation & benchmark kết quả
+data/evaluation/
 
-data/raw/**/*.pdf
-data/raw/**/*.docx
-data/raw/**/*.txt
+# ==========================================
+# 4. DỮ LIỆU THÔ VÀ VECTOR STORE
+# ==========================================
+data/raw/
 data/processed/*
 !data/processed/.gitkeep
 data/vector_store/*
 !data/vector_store/.gitkeep
-data/evaluation/results/*
-!data/evaluation/results/.gitkeep
-!data/evaluation/results/baseline_retrieval_results.json
-!data/evaluation/results/baseline_routing_results.json
-!data/evaluation/results/baseline_answer_results.json
-!data/evaluation/results/retrieval_regression_phase45.json
-!data/evaluation/results/phase46_routing_original_results.json
-!data/evaluation/results/phase46_routing_paraphrase_results.json
-!data/evaluation/results/phase46_answer_results.json
-!data/evaluation/results/retrieval_regression_phase46.json
-!data/evaluation/results/phase47_generation_budget_experiment.json
-!data/evaluation/results/phase47_answer_results.json
-!data/evaluation/results/phase47_routing_regression.json
-!data/evaluation/results/retrieval_regression_phase47.json
-!data/evaluation/results/phase48_generation_benchmark.json
-!data/evaluation/results/phase48_answer_results.json
-!data/evaluation/results/phase48_qwen3_8b_answer_results.json
-!data/evaluation/results/phase48_routing_regression.json
-!data/evaluation/results/retrieval_regression_phase48.json
+
+# ==========================================
+# 5. TÀI LIỆU VÀ FILE .MD (CHỈ GIỮ LẠI README.MD)
+# ==========================================
+# Bỏ thư mục agent / docs nội bộ
+.agents/
+AGENTS.md
+docs/
+
+# Bỏ tất cả các file .md ở mọi cấp thư mục
+**/*.md
+*.md
+
+# NGOẠI LỆ: Chỉ giữ lại duy nhất README.md ở thư mục gốc để hướng dẫn chạy
+!README.md

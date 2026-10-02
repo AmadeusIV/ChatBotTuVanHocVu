@@ -34,6 +34,8 @@ class GenerationDiagnostics:
     load_duration_ns: int | None = None
     prompt_eval_duration_ns: int | None = None
     eval_duration_ns: int | None = None
+    prompt_construction_ms: float | None = None
+    provider_round_trip_ms: float | None = None
 
 
 @dataclass(frozen=True)

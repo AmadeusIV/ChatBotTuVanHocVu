@@ -3,7 +3,7 @@ from pathlib import Path
 from typing import Literal
 
 from fastapi import Request
-from pydantic import Field, model_validator
+from pydantic import Field, SecretStr, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -15,6 +15,7 @@ class Settings(BaseSettings):
         env_file_encoding="utf-8",
         case_sensitive=False,
         extra="ignore",
+        hide_input_in_errors=True,
     )
 
     app_name: str = "VLU Software Engineering Academic Advising Chatbot"
@@ -31,8 +32,14 @@ class Settings(BaseSettings):
     )
 
     ollama_base_url: str = "http://127.0.0.1:11434"
-    llm_provider: Literal["ollama"] = "ollama"
+    llm_provider: Literal["ollama", "gemini"] = "ollama"
     llm_model: str = "qwen3:4b"
+    gemini_api_key: SecretStr | None = Field(default=None, repr=False, exclude=True)
+    gemini_model: str = Field(default="gemini-2.5-flash-lite", min_length=1)
+    gemini_timeout_seconds: int = Field(default=60, gt=0)
+    gemini_max_retries: int = Field(default=2, ge=0, le=2)
+    gemini_retry_base_seconds: float = Field(default=1.0, gt=0, le=10, allow_inf_nan=False)
+    gemini_retry_max_delay_seconds: float = Field(default=10.0, gt=0, le=30, allow_inf_nan=False)
     embedding_provider: Literal["ollama"] = "ollama"
     embedding_model: str = "qwen3-embedding:0.6b"
 
@@ -47,6 +54,8 @@ class Settings(BaseSettings):
     faculty_name: str = "Faculty of Mechanical, Electrical and Computer Engineering"
     program_name: str = "Software Engineering"
     cohort_name: str = "K30"
+    chat_max_message_length: int = Field(default=2000, gt=0, le=10000)
+    dataset_manifest_path: Path = Path("data/manifests/software-engineering-k30.json")
 
     chunk_size: int = Field(default=800, gt=0)
     chunk_overlap: int = Field(default=100, ge=0)

@@ -14,14 +14,17 @@ và test infrastructure. Phase 2–2.6 cung cấp pipeline đọc, làm sạch v
 chunk cho PDF, DOCX và TXT; manifest dataset có kiểm tra SHA-256 tùy chọn; và
 loader dữ liệu chương trình đào tạo CSV có cấu trúc. Phase 3 bổ sung local
 embedding qua Ollama, ChromaDB persistence, deterministic indexing và baseline
-similarity search. LLM generation và chat API chưa được triển khai.
+similarity search.
 Phase 3.5 thiết lập bộ đánh giá retrieval chính thức bằng câu hỏi tiếng Việt,
 metric xác định và kết quả baseline có thể kiểm tra lại; chưa sử dụng LLM judge.
 Phase 4A bổ sung deterministic query routing cùng tra cứu curriculum và bảng
 quy đổi điểm ở dạng cấu trúc. Phase 4B bổ sung service-level grounded answer
 orchestration: câu structured được render quyết định, còn câu quy chế dùng
-LangChain và Qwen3 local trên bằng chứng lấy từ Chroma. Chat API vẫn chưa được
-triển khai.
+LangChain và Qwen3 local trên bằng chứng lấy từ Chroma. Phase 4.9–4.9.1 bổ sung
+Gemini generation và bounded retry. Phase 5 cung cấp `POST /api/chat`.
+Phase 6 cung cấp React frontend một trang, hiển thị câu trả lời và nguồn,
+loading, lỗi an toàn và hủy chờ ở browser. Chưa có authentication hoặc
+persistent chat history.
 
 ## Yêu cầu
 
@@ -36,7 +39,7 @@ triển khai.
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
-Copy-Item .env.example .env
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
 ```
 
 Chạy API:
@@ -188,10 +191,108 @@ thành công. Metrics dùng luật deterministic, không dùng LLM-as-judge: rou
 fact coverage, citation, refusal, concrete-value hallucination, response
 cleanliness và latency theo structured/RAG.
 
-Baseline live Phase 4.5 đã chạy đủ 44 câu. Structured fact accuracy đạt 100%,
-nhưng toàn pipeline chưa đủ tin cậy để mở API: routing accuracy 84,09%, RAG
+Baseline lịch sử Phase 4.5 đã chạy đủ 44 câu. Structured fact accuracy đạt 100%,
+nhưng tại thời điểm đó pipeline chưa đủ tin cậy để mở API: routing accuracy 84,09%, RAG
 required-fact coverage 50%, citation accuracy 67,65%, refusal accuracy 84,09%
 và có một câu ngoài phạm vi K29 không bị từ chối. Cả 13 lần gọi Qwen đều phát
 hiện reasoning leakage hoặc reasoning marker; nội dung này được redacted khỏi
 artifact, không được lưu như câu trả lời người dùng. Xem artifact để biết chi
 tiết từng câu và latency.
+
+## Chat API — Phase 5
+
+Chạy từ thư mục gốc, sau khi activate `.venv`:
+
+```powershell
+uvicorn app.main:app --app-dir backend --host 127.0.0.1 --port 8000
+```
+
+Để demo Gemini, tự cấu hình trong `.env` (không commit key):
+
+```dotenv
+LLM_PROVIDER=gemini
+GEMINI_MODEL=gemini-3.1-flash-lite
+GEMINI_API_KEY=<key-local-cua-ban>
+CHAT_MAX_MESSAGE_LENGTH=2000
+```
+
+Ollama vẫn cần chạy cho embeddings, Chroma phải được index trước khi hỏi RAG.
+Nhánh structured không gọi LLM hoặc embeddings. Có thể chọn Ollama thủ công
+bằng `LLM_PROVIDER=ollama`; không có automatic failover. Defaults chưa được đổi.
+
+```http
+POST /api/chat
+Content-Type: application/json
+
+{"message":"Điểm học phần tối thiểu để qua môn là bao nhiêu?"}
+```
+
+Response chứa `answer`, `route`, `sources`, `provider`, `response_time_ms`.
+`provider` là null khi không gọi LLM. Sources đến từ metadata thật; trường chưa
+biết giữ null. Header `X-Request-ID` giúp tra log. OpenAPI: `/docs` và
+`/openapi.json`. Liveness `/health` không gọi model; chưa thêm readiness probe.
+
+Mỗi câu hỏi độc lập, không lưu history/session. Không có debug/raw evidence API.
+Lỗi input trả 422; quota 429; provider/retrieval không khả dụng 503; timeout 504;
+lỗi bất ngờ 500. Validator của advisor có thể trả safe refusal với HTTP 200.
+Xem [API docs](docs/api.md) cho schema, error behavior, timeout và giới hạn demo.
+
+CORS cấu hình bằng `CORS_ORIGINS` dạng JSON list; mặc định chỉ localhost và
+127.0.0.1 cổng 5173, không credentials. Request logging không lưu câu hỏi/prompt.
+Với Gemini, chỉ question, prompt và selected evidence được gửi ngoài; Chroma,
+raw corpus, full dataset, structured CSV và secrets không được upload làm context.
+Key chỉ dùng cho authentication. Không dùng dữ liệu sinh viên cá nhân trong demo.
+
+Smoke test tùy chọn (có gọi provider thật, không nằm trong unit suite):
+
+```powershell
+python scripts/smoke_chat_api.py
+```
+
+Smoke dùng HTTP ASGI TestClient in-process, không kiểm tra TCP/Uvicorn/browser.
+
+## React frontend — Phase 6
+
+Yêu cầu Node.js 20.19+ hoặc 22.12+ (đã kiểm tra với Node 24.12.0).
+Mở terminal thứ hai từ thư mục gốc:
+
+```powershell
+cd frontend
+npm install
+Copy-Item .env.example .env.local
+npm run dev
+```
+
+Mở http://127.0.0.1:5173. FastAPI ở http://127.0.0.1:8000 phải chạy bằng
+lệnh trong phần Chat API ở trên. Ollama và collection Chroma đã index vẫn
+cần cho câu hỏi RAG. Khi dùng Gemini, cấu hình provider ở backend như trên.
+
+Cấu hình công khai của frontend:
+
+```dotenv
+VITE_API_BASE_URL=http://127.0.0.1:8000
+VITE_CHAT_MAX_MESSAGE_LENGTH=2000
+```
+
+Giữ giới hạn frontend bằng `CHAT_MAX_MESSAGE_LENGTH` của backend. Khởi động
+lại Vite sau khi đổi env; production build cần build lại.
+`GEMINI_API_KEY` chỉ được đặt trong `.env` backend ở thư mục gốc.
+Không tạo `VITE_GEMINI_API_KEY` hay bất kỳ client-side secret tương đương.
+Mọi biến `VITE_*` đều công khai trong bundle; browser chỉ gọi FastAPI,
+không gọi Gemini trực tiếp.
+
+Enter gửi câu hỏi; Shift+Enter xuống dòng. Ví dụ điền vào ô nhập, không tự
+gửi. Lịch sử chỉ ở React memory và mất khi tải lại trang; backend xử lý từng
+câu độc lập. “Dừng chờ” chỉ hủy chờ ở browser, không đảm bảo hủy công việc
+provider đồng bộ ở backend. Nguồn thiếu URL không có liên kết giả; dữ liệu
+điểm chưa xác minh được ghi rõ cảnh báo.
+
+```powershell
+npm test
+npm run build
+```
+
+Test client dùng Node test runner với fetch mock, không gọi model. Chưa có
+lint hoặc component-test framework; UI được smoke test thủ công bằng browser
+qua TCP thật. Xem [Frontend docs](docs/frontend.md) cho cấu trúc, bằng chứng
+kiểm thử và giới hạn hiện tại.

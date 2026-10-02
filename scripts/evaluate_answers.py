@@ -1,4 +1,4 @@
-"""Run a live answer evaluation using local Ollama and Chroma."""
+"""Run a live answer evaluation with local retrieval and configured generation."""
 
 import argparse
 import json
@@ -24,12 +24,15 @@ from app.services.advisor.evidence import (  # noqa: E402
 from app.services.advisor.generation import (  # noqa: E402
     AnswerGenerator,
     GenerationDiagnostics,
-    LangChainOllamaAnswerGenerator,
 )
 from app.services.advisor.errors import (  # noqa: E402
     AdvisorError,
+    AdvisorProviderUnavailableError,
+    AdvisorTimeoutError,
     MalformedAdvisorResponseError,
 )
+from app.services.advisor.providers import build_answer_generator  # noqa: E402
+from app.services.advisor.validation import validate_rag_answer  # noqa: E402
 from app.services.advisor.models import EvidenceItem, EvidenceType  # noqa: E402
 from app.services.advisor.service import (  # noqa: E402
     INSUFFICIENT_EVIDENCE_MESSAGE,
@@ -43,6 +46,7 @@ from app.services.evaluation.answers import (  # noqa: E402
     evaluate_answer_case,
     load_answer_evaluation_dataset,
 )
+from app.services.evaluation.gemini import summarize_provider_metrics  # noqa: E402
 from app.services.retrieval.service import SimilaritySearchService  # noqa: E402
 from app.services.routing.models import QueryRoute  # noqa: E402
 from app.services.structured.factory import build_structured_query_service  # noqa: E402
@@ -80,9 +84,12 @@ class RecordingRetrievalService:
     def __init__(self, delegate: SimilaritySearchService) -> None:
         self._delegate = delegate
         self.last_results: tuple[VectorSearchResult, ...] = ()
+        self.last_latency_ms = 0.0
 
     def search(self, query: str) -> tuple[VectorSearchResult, ...]:
+        started = time.perf_counter()
         self.last_results = self._delegate.search(query)
+        self.last_latency_ms = (time.perf_counter() - started) * 1000
         return self.last_results
 
 
@@ -91,10 +98,12 @@ class RecordingAnswerGenerator:
         self._delegate = delegate
         self.called = False
         self.last_diagnostics: GenerationDiagnostics | None = None
+        self.last_provider_metrics: dict[str, Any] | None = None
 
     def generate(self, *, question: str, evidence_context: str) -> str:
         self.called = True
         self.last_diagnostics = None
+        self.last_provider_metrics = None
         try:
             return self._delegate.generate(
                 question=question,
@@ -104,6 +113,7 @@ class RecordingAnswerGenerator:
             self.last_diagnostics = getattr(
                 self._delegate, "last_diagnostics", None
             )
+            self.last_provider_metrics = getattr(self._delegate, "last_provider_metrics", None)
 
 
 def verify_live_stack(settings: Settings, vector_count: int) -> dict[str, Any]:
@@ -125,9 +135,12 @@ def verify_live_stack(settings: Settings, vector_count: int) -> dict[str, Any]:
             f"Ollama is unavailable at {settings.ollama_base_url}; "
             "start Ollama before live evaluation."
         ) from exc
+    required_models = [settings.embedding_model]
+    if settings.llm_provider == "ollama":
+        required_models.append(settings.llm_model)
     missing = [
         model
-        for model in (settings.llm_model, settings.embedding_model)
+        for model in required_models
         if model not in models
     ]
     if missing:
@@ -144,7 +157,9 @@ def verify_live_stack(settings: Settings, vector_count: int) -> dict[str, Any]:
     return {
         "ollama_base_url": settings.ollama_base_url,
         "installed_models": sorted(models),
-        "llm_model": settings.llm_model,
+        "llm_model": (
+            settings.gemini_model if settings.llm_provider == "gemini" else settings.llm_model
+        ),
         "embedding_model": settings.embedding_model,
         "chroma_collection": settings.chroma_collection_name,
         "vector_count": vector_count,
@@ -158,6 +173,7 @@ def run_answer_evaluation(
     output_path: Path,
 ) -> dict[str, Any]:
     settings = Settings()
+    configured_generator = build_answer_generator(settings)
     dataset = load_answer_evaluation_dataset(dataset_path)
     store = ChromaVectorStore.from_settings(settings)
     live_stack = verify_live_stack(settings, store.count())
@@ -174,7 +190,7 @@ def run_answer_evaluation(
         )
     )
     generator = RecordingAnswerGenerator(
-        LangChainOllamaAnswerGenerator.from_settings(settings)
+        configured_generator
     )
     advisor = AcademicAdvisorService(
         structured_query_service=structured,  # type: ignore[arg-type]
@@ -187,13 +203,20 @@ def run_answer_evaluation(
     for index, question in enumerate(dataset.questions, start=1):
         structured.last_result = None
         retrieval.last_results = ()
+        retrieval.last_latency_ms = 0.0
         generator.called = False
         generator.last_diagnostics = None
+        generator.last_provider_metrics = None
         started = time.perf_counter()
         execution_error: str | None = None
         blocked_thinking = False
         try:
             answer = advisor.answer(question.question, include_debug=True)
+        except (AdvisorProviderUnavailableError, AdvisorTimeoutError) as exc:
+            if settings.llm_provider == "gemini":
+                raise RuntimeError(f"{type(exc).__name__}: {exc}") from None
+            answer = None
+            execution_error = f"{type(exc).__name__}: {exc}"
         except AdvisorError as exc:
             answer = None
             execution_error = f"{type(exc).__name__}: {exc}"
@@ -218,6 +241,11 @@ def run_answer_evaluation(
             if answer is not None
             else []
         )
+        revalidation_ms = None
+        if answer is not None and generator.called and answer.sources:
+            validation_started = time.perf_counter()
+            validate_rag_answer(answer.answer, evidence)
+            revalidation_ms = (time.perf_counter() - validation_started) * 1000
         judgment = evaluate_answer_case(
             question,
             actual_route=actual_route,
@@ -265,6 +293,22 @@ def run_answer_evaluation(
                     if generator.last_diagnostics is not None
                     else None
                 ),
+                "provider_metrics": generator.last_provider_metrics,
+                "latency_breakdown_ms": {
+                    "retrieval": round(retrieval.last_latency_ms, 3),
+                    "prompt_construction": (
+                        generator.last_diagnostics.prompt_construction_ms
+                        if generator.last_diagnostics else None
+                    ),
+                    "provider_round_trip": (
+                        generator.last_diagnostics.provider_round_trip_ms
+                        if generator.last_diagnostics else None
+                    ),
+                    "output_validation_remeasurement": (
+                        round(revalidation_ms, 3) if revalidation_ms is not None else None
+                    ),
+                    "total_rag_request": round(latency_ms, 3) if generator.called else None,
+                },
                 "failure_classification": _classify_live_failure(
                     answerable=question.answerable,
                     refused=bool(answer and answer.answer == INSUFFICIENT_EVIDENCE_MESSAGE),
@@ -306,6 +350,15 @@ def run_answer_evaluation(
         "questions": evaluated,
     }
     output_path.parent.mkdir(parents=True, exist_ok=True)
+    if settings.llm_provider == "gemini":
+        artifact["provider_summary"] = summarize_provider_metrics([
+            row["provider_metrics"] for row in evaluated if row.get("provider_metrics")
+        ])
+        artifact["configuration"].update(
+            gemini_max_retries=settings.gemini_max_retries,
+            gemini_retry_base_seconds=settings.gemini_retry_base_seconds,
+            gemini_retry_max_delay_seconds=settings.gemini_retry_max_delay_seconds,
+        )
     output_path.write_text(
         json.dumps(artifact, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",

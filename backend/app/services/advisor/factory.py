@@ -1,5 +1,5 @@
 from app.core.config import Settings
-from app.services.advisor.generation import LangChainOllamaAnswerGenerator
+from app.services.advisor.providers import build_answer_generator
 from app.services.advisor.service import AcademicAdvisorService
 from app.services.advisor.scope import AcademicScopePolicy
 from app.services.retrieval.service import SimilaritySearchService
@@ -16,6 +16,6 @@ def build_advisor_service(
     return AcademicAdvisorService(
         structured_query_service=structured_query_service,
         retrieval_service=retrieval_service,
-        answer_generator=LangChainOllamaAnswerGenerator.from_settings(settings),
+        answer_generator=build_answer_generator(settings),
         scope_policy=AcademicScopePolicy(supported_cohort=settings.cohort_name),
     )
