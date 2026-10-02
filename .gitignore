@@ -78,8 +78,10 @@ tmp/
 # 5. INTERNAL CODEX / AGENT FILES
 # =========================================================
 
-.agents/
-AGENTS.md
+# Project-local agent instructions/skills (keep on disk, not in Git).
+# Covers both .agents/skills/ and any .agents/skill/ directory.
+/.agents/
+/AGENTS.md
 
 
 # =========================================================
