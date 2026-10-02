@@ -1,0 +1,66 @@
+{
+  "transport": "in_process_ASGI_TestClient_not_live_TCP",
+  "formal_quality_evaluation": false,
+  "cases": [
+    {
+      "id": "ans-curr-01",
+      "question": "71SEDE40064 học ở học kỳ nào và có bao nhiêu tín chỉ?",
+      "status": 200,
+      "route": "STRUCTURED_CURRICULUM",
+      "expected_route": "STRUCTURED_CURRICULUM",
+      "provider": null,
+      "latency_ms": 5.913,
+      "source_count": 1,
+      "answer": "Kiến trúc và thiết kế phần mềm (71SEDE40064) thuộc Học kỳ 6, có 4 tín chỉ và là học phần Bắt Buộc. Học phần học trước: 71SERE40033, 71SESA30094. [Nguồn 1]",
+      "error": null
+    },
+    {
+      "id": "ans-grade-01",
+      "question": "8.5 quy đổi sang thang 4 là bao nhiêu?",
+      "status": 200,
+      "route": "STRUCTURED_GRADING",
+      "expected_route": "STRUCTURED_GRADING",
+      "provider": null,
+      "latency_ms": 0.184,
+      "source_count": 1,
+      "answer": "Điểm 8.5 theo thang 10 tương ứng điểm chữ A và 3.4/4. Lưu ý: nguồn bảng quy đổi hiện chưa được xác minh độc lập. [Nguồn 1]",
+      "error": null
+    },
+    {
+      "id": "ans-rag-01",
+      "question": "Sinh viên K30 cần đáp ứng bao nhiêu điều kiện bắt buộc để được xét công nhận tốt nghiệp?",
+      "status": 200,
+      "route": "RAG_REGULATION",
+      "expected_route": "RAG_REGULATION",
+      "provider": "gemini",
+      "latency_ms": 10685.346,
+      "source_count": 3,
+      "answer": "Chào bạn, đối với sinh viên khóa K30, để được xét công nhận tốt nghiệp, bạn cần đáp ứng đầy đủ 07 điều kiện bắt buộc theo quy định của Nhà trường [Nguồn 2].",
+      "error": null
+    },
+    {
+      "id": "ans-rag-05",
+      "question": "Điểm học phần tối thiểu theo thang 10 để qua môn là bao nhiêu?",
+      "status": 200,
+      "route": "RAG_REGULATION",
+      "expected_route": "RAG_REGULATION",
+      "provider": "gemini",
+      "latency_ms": 3305.296,
+      "source_count": 3,
+      "answer": "Chào bạn, theo quy định, điểm học phần tối thiểu để qua môn là từ 5,0 điểm trở lên (theo thang điểm 10) [Nguồn 1] [Nguồn 2].",
+      "error": null
+    },
+    {
+      "id": "ans-unknown-01",
+      "question": "Tôi đã hoàn thành 83 tín chỉ, cá nhân tôi còn thiếu chính xác bao nhiêu tín chỉ?",
+      "status": 200,
+      "route": "UNKNOWN",
+      "expected_route": "UNKNOWN",
+      "provider": null,
+      "latency_ms": 0.201,
+      "source_count": 0,
+      "answer": "Hiện tại tôi chưa tìm thấy đủ thông tin trong dữ liệu học vụ đã được xác minh để trả lời chính xác câu hỏi này.",
+      "error": null
+    }
+  ]
+}

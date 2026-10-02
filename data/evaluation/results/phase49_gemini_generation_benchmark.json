@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "evaluation_name": "Phase 4.9 Gemini identical-evidence focused benchmark",
+  "generated_at_utc": "2026-10-01T18:06:32.789398+00:00",
+  "configuration": {
+    "provider": "gemini",
+    "model": "gemini-2.5-flash-lite",
+    "temperature": 0.0,
+    "output_token_budget": 768,
+    "timeout_seconds": 60,
+    "langchain_google_genai_version": "4.4.0",
+    "google_genai_version": "2.26.0",
+    "prompt_sha256": "099989dc62a2872c7485d731fc1c5203f7faada44f4ffb3d94534ab05c733b30",
+    "dataset_sha256": "e67847bf7a4207b1019ed3bea4fd4e8a53bc4546c04810039629d02830ce4398",
+    "evidence_artifact_sha256": "6c2cc71d417d658a58ee4cf7e774865af49756095781daa4d60353293b8538e7",
+    "question_ids": [
+      "ans-rag-01",
+      "ans-rag-02",
+      "ans-rag-03",
+      "ans-rag-04",
+      "ans-rag-05",
+      "ans-rag-07",
+      "ans-rag-09",
+      "ans-rag-10",
+      "ans-rag-11",
+      "ans-rag-13",
+      "ans-rag-15",
+      "ans-rag-16"
+    ],
+    "retrieval": "exact_saved_phase47_evidence_no_live_retrieval_for_focused",
+    "include_thoughts": false,
+    "request_attempts": 1,
+    "model_substitution": false
+  },
+  "status": "provider_error_stopped",
+  "cases": [
+    {
+      "id": "ans-rag-01",
+      "question": "Sinh viên K30 cần đáp ứng bao nhiêu điều kiện bắt buộc để được xét công nhận tốt nghiệp?",
+      "accepted": false,
+      "answer": null,
+      "answer_redacted_reason": "AdvisorModelUnavailableError",
+      "failure_category": "F",
+      "failure_reason": "AdvisorModelUnavailableError",
+      "provider_error": "AdvisorModelUnavailableError",
+      "generation_diagnostics": null,
+      "generation_ms": 545.273,
+      "fact_coverage": 0.0,
+      "citation_valid": false,
+      "hallucinated": false,
+      "validation_rejected": false,
+      "reasoning_leakage_detected": false,
+      "system_prompt_leakage_detected": false,
+      "raw_context_leakage_detected": false,
+      "latency_breakdown_ms": {
+        "retrieval": null,
+        "prompt_construction": null,
+        "provider_round_trip": null,
+        "output_validation": 0.0,
+        "total_focused_case": 545.434
+      }
+    }
+  ],
+  "summary": null,
+  "selected": false
+}

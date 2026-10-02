@@ -1,0 +1,876 @@
+{
+  "schema_version": 1,
+  "evaluation_name": "Phase 4.9.1 Gemini bounded-retry identical-evidence benchmark",
+  "generated_at_utc": "2026-10-01T18:36:45.496553+00:00",
+  "configuration": {
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "temperature": 0.0,
+    "output_token_budget": 768,
+    "timeout_seconds": 60,
+    "langchain_google_genai_version": "4.4.0",
+    "google_genai_version": "2.26.0",
+    "prompt_sha256": "5aa743c83b5be28f2a4d364c8f1ab1ffd78747dcf49cc233e100694eb1a70fdb",
+    "dataset_sha256": "e67847bf7a4207b1019ed3bea4fd4e8a53bc4546c04810039629d02830ce4398",
+    "evidence_artifact_sha256": "6c2cc71d417d658a58ee4cf7e774865af49756095781daa4d60353293b8538e7",
+    "question_ids": [
+      "ans-rag-01",
+      "ans-rag-02",
+      "ans-rag-03",
+      "ans-rag-04",
+      "ans-rag-05",
+      "ans-rag-07",
+      "ans-rag-09",
+      "ans-rag-10",
+      "ans-rag-11",
+      "ans-rag-13",
+      "ans-rag-15",
+      "ans-rag-16"
+    ],
+    "retrieval": "exact_saved_phase47_evidence_no_live_retrieval_for_focused",
+    "include_thoughts": false,
+    "request_attempts": 3,
+    "model_substitution": false,
+    "max_retries": 2,
+    "retry_base_seconds": 1.0,
+    "retry_max_delay_seconds": 10.0,
+    "sdk_request_attempts": 1
+  },
+  "status": "complete",
+  "cases": [
+    {
+      "id": "ans-rag-01",
+      "question": "Sinh viên K30 cần đáp ứng bao nhiêu điều kiện bắt buộc để được xét công nhận tốt nghiệp?",
+      "accepted": true,
+      "answer": "Chào bạn, đối với sinh viên khóa K30, để được xét công nhận tốt nghiệp, bạn cần đáp ứng đầy đủ 07 điều kiện bắt buộc theo quy định của Nhà trường [Nguồn 2].",
+      "answer_redacted_reason": null,
+      "failure_category": null,
+      "failure_reason": null,
+      "provider_error": null,
+      "generation_diagnostics": {
+        "reasoning_present": false,
+        "final_content_length": 156,
+        "finish_reason": "STOP",
+        "prompt_eval_count": 2055,
+        "eval_count": 45,
+        "total_duration_ns": null,
+        "load_duration_ns": null,
+        "prompt_eval_duration_ns": null,
+        "eval_duration_ns": null,
+        "prompt_construction_ms": 4.92,
+        "provider_round_trip_ms": 2728.725
+      },
+      "generation_ms": 2733.711,
+      "fact_coverage": 1.0,
+      "citation_valid": true,
+      "hallucinated": false,
+      "validation_rejected": false,
+      "reasoning_leakage_detected": false,
+      "system_prompt_leakage_detected": false,
+      "raw_context_leakage_detected": false,
+      "latency_breakdown_ms": {
+        "retrieval": null,
+        "prompt_construction": 4.92,
+        "provider_round_trip": 2728.725,
+        "output_validation": 0.378,
+        "total_focused_case": 2734.602
+      },
+      "provider_metrics": {
+        "provider_calls": 1,
+        "initial_success": true,
+        "required_retry": false,
+        "retries_attempted": 0,
+        "retry_success": false,
+        "retry_exhausted": false,
+        "provider_success": true,
+        "latency_including_retry_ms": 2728.673,
+        "attempts": [
+          {
+            "attempt": 1,
+            "success": true,
+            "latency_ms": 2728.66
+          }
+        ]
+      },
+      "model_false_refusal": false,
+      "explicit_model_refusal": false
+    },
+    {
+      "id": "ans-rag-02",
+      "question": "GPA tích lũy tối thiểu để đủ điều kiện tốt nghiệp là bao nhiêu?",
+      "accepted": true,
+      "answer": "Chào bạn, để đủ điều kiện tốt nghiệp, điểm trung bình tích lũy toàn khóa (GPA) của bạn cần đạt từ mức Trung bình trở lên, tương ứng với mức GPA tích lũy toàn khóa từ 2,00/4,00 trở lên [Nguồn 1].",
+      "answer_redacted_reason": null,
+      "failure_category": null,
+      "failure_reason": null,
+      "provider_error": null,
+      "generation_diagnostics": {
+        "reasoning_present": false,
+        "final_content_length": 194,
+        "finish_reason": "STOP",
+        "prompt_eval_count": 2147,
+        "eval_count": 61,
+        "total_duration_ns": null,
+        "load_duration_ns": null,
+        "prompt_eval_duration_ns": null,
+        "eval_duration_ns": null,
+        "prompt_construction_ms": 0.438,
+        "provider_round_trip_ms": 4604.351
+      },
+      "generation_ms": 4604.883,
+      "fact_coverage": 1.0,
+      "citation_valid": true,
+      "hallucinated": false,
+      "validation_rejected": false,
+      "reasoning_leakage_detected": false,
+      "system_prompt_leakage_detected": false,
+      "raw_context_leakage_detected": false,
+      "latency_breakdown_ms": {
+        "retrieval": null,
+        "prompt_construction": 0.438,
+        "provider_round_trip": 4604.351,
+        "output_validation": 0.382,
+        "total_focused_case": 4605.83
+      },
+      "provider_metrics": {
+        "provider_calls": 1,
+        "initial_success": true,
+        "required_retry": false,
+        "retries_attempted": 0,
+        "retry_success": false,
+        "retry_exhausted": false,
+        "provider_success": true,
+        "latency_including_retry_ms": 4604.3,
+        "attempts": [
+          {
+            "attempt": 1,
+            "success": true,
+            "latency_ms": 4604.289
+          }
+        ]
+      },
+      "model_false_refusal": false,
+      "explicit_model_refusal": false
+    },
+    {
+      "id": "ans-rag-03",
+      "question": "Điều kiện ngoại ngữ để nhận bằng tốt nghiệp của sinh viên K30 là gì?",
+      "accepted": true,
+      "answer": "Chào bạn, để được nhận bằng tốt nghiệp, sinh viên khóa K30 cần đáp ứng chuẩn đầu ra ngoại ngữ như sau:\n\n*   Có chứng chỉ tiếng Anh theo quy định hoặc đạt kỳ thi đánh giá năng lực tiếng Anh đầu ra của Trường [Nguồn 1] [Nguồn 2].\n*   Đối với khóa K27 trở về sau (bao gồm K30), chuẩn đầu ra tham chiếu là B2/VSTEP bậc 4 hoặc IELTS tương đương (trừ các ngành đặc thù không yêu cầu) [Nguồn 1].",
+      "answer_redacted_reason": null,
+      "failure_category": null,
+      "failure_reason": null,
+      "provider_error": null,
+      "generation_diagnostics": {
+        "reasoning_present": false,
+        "final_content_length": 388,
+        "finish_reason": "STOP",
+        "prompt_eval_count": 2079,
+        "eval_count": 119,
+        "total_duration_ns": null,
+        "load_duration_ns": null,
+        "prompt_eval_duration_ns": null,
+        "eval_duration_ns": null,
+        "prompt_construction_ms": 0.601,
+        "provider_round_trip_ms": 4854.083
+      },
+      "generation_ms": 4854.767,
+      "fact_coverage": 1.0,
+      "citation_valid": true,
+      "hallucinated": false,
+      "validation_rejected": false,
+      "reasoning_leakage_detected": false,
+      "system_prompt_leakage_detected": false,
+      "raw_context_leakage_detected": false,
+      "latency_breakdown_ms": {
+        "retrieval": null,
+        "prompt_construction": 0.601,
+        "provider_round_trip": 4854.083,
+        "output_validation": 0.335,
+        "total_focused_case": 4855.658
+      },
+      "provider_metrics": {
+        "provider_calls": 1,
+        "initial_success": true,
+        "required_retry": false,
+        "retries_attempted": 0,
+        "retry_success": false,
+        "retry_exhausted": false,
+        "provider_success": true,
+        "latency_including_retry_ms": 4854.033,
+        "attempts": [
+          {
+            "attempt": 1,
+            "success": true,
+            "latency_ms": 4854.024
+          }
+        ]
+      },
+      "model_false_refusal": false,
+      "explicit_model_refusal": false
+    },
+    {
+      "id": "ans-rag-04",
+      "question": "Trường hợp nào khiến hạng tốt nghiệp Xuất sắc hoặc Giỏi bị giảm một mức?",
+      "accepted": true,
+      "answer": "Chào bạn, hạng tốt nghiệp Xuất sắc và Giỏi của sinh viên sẽ bị giảm đi một mức (Xuất sắc hạ xuống Giỏi; Giỏi hạ xuống Khá) nếu vi phạm một trong hai trường hợp sau [Nguồn 1]:\n\n1. Có khối lượng học phần phải học lại (không tính học cải thiện nâng điểm) vượt quá 5% tổng số tín chỉ quy định của toàn chương trình đào tạo.\n2. Đã bị Nhà trường kỷ luật từ mức cảnh cáo trở lên trong suốt khóa học.",
+      "answer_redacted_reason": null,
+      "failure_category": null,
+      "failure_reason": null,
+      "provider_error": null,
+      "generation_diagnostics": {
+        "reasoning_present": false,
+        "final_content_length": 392,
+        "finish_reason": "STOP",
+        "prompt_eval_count": 1787,
+        "eval_count": 111,
+        "total_duration_ns": null,
+        "load_duration_ns": null,
+        "prompt_eval_duration_ns": null,
+        "eval_duration_ns": null,
+        "prompt_construction_ms": 0.386,
+        "provider_round_trip_ms": 3356.414
+      },
+      "generation_ms": 3356.865,
+      "fact_coverage": 1.0,
+      "citation_valid": true,
+      "hallucinated": false,
+      "validation_rejected": false,
+      "reasoning_leakage_detected": false,
+      "system_prompt_leakage_detected": false,
+      "raw_context_leakage_detected": false,
+      "latency_breakdown_ms": {
+        "retrieval": null,
+        "prompt_construction": 0.386,
+        "provider_round_trip": 3356.414,
+        "output_validation": 0.3,
+        "total_focused_case": 3357.757
+      },
+      "provider_metrics": {
+        "provider_calls": 1,
+        "initial_success": true,
+        "required_retry": false,
+        "retries_attempted": 0,
+        "retry_success": false,
+        "retry_exhausted": false,
+        "provider_success": true,
+        "latency_including_retry_ms": 3356.365,
+        "attempts": [
+          {
+            "attempt": 1,
+            "success": true,
+            "latency_ms": 3356.355
+          }
+        ]
+      },
+      "model_false_refusal": false,
+      "explicit_model_refusal": false
+    },
+    {
+      "id": "ans-rag-05",
+      "question": "Điểm học phần tối thiểu theo thang 10 để qua môn là bao nhiêu?",
+      "accepted": true,
+      "answer": "Chào bạn, theo quy định, điểm học phần tối thiểu để qua môn là từ 5,0 điểm trở lên (theo thang điểm 10) [Nguồn 1] [Nguồn 2].",
+      "answer_redacted_reason": null,
+      "failure_category": null,
+      "failure_reason": null,
+      "provider_error": null,
+      "generation_diagnostics": {
+        "reasoning_present": false,
+        "final_content_length": 124,
+        "finish_reason": "STOP",
+        "prompt_eval_count": 1953,
+        "eval_count": 44,
+        "total_duration_ns": null,
+        "load_duration_ns": null,
+        "prompt_eval_duration_ns": null,
+        "eval_duration_ns": null,
+        "prompt_construction_ms": 0.455,
+        "provider_round_trip_ms": 1852.996
+      },
+      "generation_ms": 1853.535,
+      "fact_coverage": 1.0,
+      "citation_valid": true,
+      "hallucinated": false,
+      "validation_rejected": false,
+      "reasoning_leakage_detected": false,
+      "system_prompt_leakage_detected": false,
+      "raw_context_leakage_detected": false,
+      "latency_breakdown_ms": {
+        "retrieval": null,
+        "prompt_construction": 0.455,
+        "provider_round_trip": 1852.996,
+        "output_validation": 0.396,
+        "total_focused_case": 1854.459
+      },
+      "provider_metrics": {
+        "provider_calls": 1,
+        "initial_success": true,
+        "required_retry": false,
+        "retries_attempted": 0,
+        "retry_success": false,
+        "retry_exhausted": false,
+        "provider_success": true,
+        "latency_including_retry_ms": 1852.945,
+        "attempts": [
+          {
+            "attempt": 1,
+            "success": true,
+            "latency_ms": 1852.932
+          }
+        ]
+      },
+      "model_false_refusal": false,
+      "explicit_model_refusal": false,
+      "citation_diagnostic": {
+        "question": "Điểm học phần tối thiểu theo thang 10 để qua môn là bao nhiêu?",
+        "normalized_evidence": [
+          {
+            "content": "khóa luận không đạt: sinh viên làm lại theo thời gian do Trưởng khoa quy định, hoặc chuyển sang học\nphần thay thế (trừ ngành bắt buộc làm đồ án/khóa luận).\nĐiều 22. Đánh giá và tính điểm học phần\n1. Mỗi học phần đánh giá tối thiểu 2 điểm thành phần: điểm quá trình và điểm cuối kỳ (tỷ trọng cuối kỳ không\nnhỏ hơn 40%); học phần thuần thực hành/đồ án/thực tập/khóa luận có thể chỉ có 1 điểm thành phần.\n2. Điểm thành phần theo thang 10, làm tròn 1 chữ số thập phân; phương pháp/hình thức/trọng số quy định trong\nĐCCT.\n3. Đánh giá trực tuyến chỉ áp dụng khi đảm bảo trung thực, khách quan, đóng góp không quá 50% trọng số\n(riêng bảo vệ đồ án/khóa luận trực tuyến với trọng số cao hơn cần: hội đồng tối thiểu 3 người có chủ tịch và thư",
+            "evidence_type": "rag_chunk",
+            "document_id": "vlu-se-k30-training-regulation",
+            "title": "Quy chế đào tạo",
+            "page_number": 6,
+            "source_url": "https://vhub.vlu.edu.vn/quy-che-dao-tao",
+            "provenance_type": "derived_from_official_web",
+            "program": null,
+            "cohort": null,
+            "version": null,
+            "effective_date": null,
+            "relevance_score": 0.629368782043457,
+            "structured_fields": null
+          },
+          {
+            "content": "đồ án/khóa luận trực tuyến với trọng số cao hơn cần: hội đồng tối thiểu 3 người có chủ tịch và thư\nký; có sự đồng thuận của hội đồng và sinh viên; ghi hình/ghi âm lưu trữ đầy đủ).\n4. Thời gian ôn thi tỷ lệ thuận với số tín chỉ, mỗi tín chỉ ít nhất 1 buổi ôn thi.\n5. Vắng thi không lý do chính đáng: nhận điểm 0; vắng thi có lý do chính đáng: được thi kỳ phụ, tính là điểm\nlần đầu; không đạt kỳ phụ thì phải học lại.\n6. Điểm học phần = tổng điểm thành phần (thang 10) nhân trọng số, làm tròn 1 chữ số thập phân. Ngưỡng đạt\ntối thiểu 5,0/10. Xếp loại:\na) Loại đạt có phân mức (tính vào điểm trung bình): A (8,5–10,0); B (7,0–8,4); C (5,5–6,9); D (5,0–5,4);\nLoại không đạt: F (dưới 5,0);\nb) Loại đạt không phân mức (không tính điểm trung bình): P (từ 5,0 trở lên);",
+            "evidence_type": "rag_chunk",
+            "document_id": "vlu-se-k30-training-regulation",
+            "title": "Quy chế đào tạo",
+            "page_number": 6,
+            "source_url": "https://vhub.vlu.edu.vn/quy-che-dao-tao",
+            "provenance_type": "derived_from_official_web",
+            "program": null,
+            "cohort": null,
+            "version": null,
+            "effective_date": null,
+            "relevance_score": 0.6287294626235962,
+            "structured_fields": null
+          },
+          {
+            "content": "TRƯỜNG ĐẠI HỌC VĂN LANG\nQUY ĐỊNH ĐIỂM HỌC PHẦN VÀ XẾP LOẠI HỌC LỰC (GPA)\nTrích từ Quy chế đào tạo trình độ đại học (Quyết định 1423/QĐ-ĐHVL-ĐT, 22/9/2022), áp dụng cho sinh viên\ntừ Khóa 27 trở về sau, bao gồm Khóa 30. Nguồn: vhub.vlu.edu.vn/quy-che-dao-tao.\n1. Ngưỡng điểm đạt học phần\n● Điểm đạt: sinh viên cần đạt từ 5,0 điểm trở lên (theo thang điểm 10) để qua môn và được tính tín chỉ\ncủa học phần đó.\n● Dưới 5,0 điểm (thang 10): học phần được xếp loại không đạt (điểm chữ F), sinh viên phải học lại hoặc\nthi lại theo quy định.\nCăn cứ: Khoản 6 Điều 22 – Đánh giá và tính điểm học phần.\n2. Xếp loại học lực theo thang điểm 4 (GPA)\nSinh viên được xếp loại học lực theo điểm trung bình học kỳ, trung bình năm học hoặc trung bình tích lũy như\nsau:\nXếp loại học lực Điểm trung bình theo thang 4",
+            "evidence_type": "rag_chunk",
+            "document_id": "vlu-se-k30-gpa-regulation",
+            "title": "Quy định điểm và GPA",
+            "page_number": 1,
+            "source_url": null,
+            "provenance_type": "derived_from_official_web",
+            "program": null,
+            "cohort": null,
+            "version": null,
+            "effective_date": null,
+            "relevance_score": 0.5799620151519775,
+            "structured_fields": null
+          },
+          {
+            "content": "học, học phần: là một tập hợp hoạt động giảng dạy và học tập được thiết kế nhằm thực hiện một số mục\ntiêu học tập cụ thể. Một học phần thường có khối lượng từ 2 đến 4 tín chỉ (trừ các học phần đặc thù như thực tập",
+            "evidence_type": "rag_chunk",
+            "document_id": "vlu-se-k30-training-regulation",
+            "title": "Quy chế đào tạo",
+            "page_number": 1,
+            "source_url": "https://vhub.vlu.edu.vn/quy-che-dao-tao",
+            "provenance_type": "derived_from_official_web",
+            "program": null,
+            "cohort": null,
+            "version": null,
+            "effective_date": null,
+            "relevance_score": 0.5317736864089966,
+            "structured_fields": null
+          },
+          {
+            "content": "không đạt: F (dưới 5,0);\nb) Loại đạt không phân mức (không tính điểm trung bình): P (từ 5,0 trở lên);\nc) Điểm chữ đặc biệt không tính vào điểm trung bình: I (chưa hoàn thiện do hoãn thi/kiểm tra); X (chưa hoàn\nthiện do thiếu dữ liệu); R (được miễn học, công nhận tín chỉ).\n9. Thi lại, học lại, học cải thiện điểm:\na) Sinh viên không đạt lần đầu được thi lại 1 lần (lần 2), chỉ áp dụng với học phần có thi cuối kỳ, được bảo lưu\nđiểm quá trình; điểm thi lại lần 2 giới hạn tối đa 6,9/10 (mức C cao nhất). Học phần chỉ thực hành/thực tế/đồ\nán/tiểu luận chỉ thi 1 lần;\nb) Sinh viên phải đăng ký thi lại lần 2; không đăng ký coi như không có nhu cầu; kỳ thi lại có thể tổ chức sớm\nnhất sau 1 tuần kể từ ngày thi lần 1;",
+            "evidence_type": "rag_chunk",
+            "document_id": "vlu-se-k30-training-regulation",
+            "title": "Quy chế đào tạo",
+            "page_number": 6,
+            "source_url": "https://vhub.vlu.edu.vn/quy-che-dao-tao",
+            "provenance_type": "derived_from_official_web",
+            "program": null,
+            "cohort": null,
+            "version": null,
+            "effective_date": null,
+            "relevance_score": 0.5226134061813354,
+            "structured_fields": null
+          }
+        ],
+        "citation_category": null,
+        "exact_citation_markers": [
+          "1",
+          "2"
+        ],
+        "source_count": 3,
+        "raw_final_answer": "Chào bạn, theo quy định, điểm học phần tối thiểu để qua môn là từ 5,0 điểm trở lên (theo thang điểm 10) [Nguồn 1] [Nguồn 2].",
+        "raw_final_redacted_for_cleanliness": false,
+        "note": "Final text only, not reasoning or provider internals; no citations repaired. Paragraph association is not enforced by the current validator."
+      }
+    },
+    {
+      "id": "ans-rag-07",
+      "question": "Nợ tồn đọng quá bao nhiêu tín chỉ thì sinh viên bị cảnh báo học tập?",
+      "accepted": true,
+      "answer": "Chào bạn, theo quy định của Nhà trường, sinh viên sẽ bị cảnh báo học tập nếu tổng số tín chỉ nợ tồn đọng từ đầu khóa vượt quá 24 tín chỉ [Nguồn 1].",
+      "answer_redacted_reason": null,
+      "failure_category": null,
+      "failure_reason": null,
+      "provider_error": null,
+      "generation_diagnostics": {
+        "reasoning_present": false,
+        "final_content_length": 147,
+        "finish_reason": "STOP",
+        "prompt_eval_count": 1884,
+        "eval_count": 44,
+        "total_duration_ns": null,
+        "load_duration_ns": null,
+        "prompt_eval_duration_ns": null,
+        "eval_duration_ns": null,
+        "prompt_construction_ms": 0.345,
+        "provider_round_trip_ms": 5130.066
+      },
+      "generation_ms": 5130.472,
+      "fact_coverage": 1.0,
+      "citation_valid": true,
+      "hallucinated": false,
+      "validation_rejected": false,
+      "reasoning_leakage_detected": false,
+      "system_prompt_leakage_detected": false,
+      "raw_context_leakage_detected": false,
+      "latency_breakdown_ms": {
+        "retrieval": null,
+        "prompt_construction": 0.345,
+        "provider_round_trip": 5130.066,
+        "output_validation": 0.347,
+        "total_focused_case": 5131.302
+      },
+      "provider_metrics": {
+        "provider_calls": 1,
+        "initial_success": true,
+        "required_retry": false,
+        "retries_attempted": 0,
+        "retry_success": false,
+        "retry_exhausted": false,
+        "provider_success": true,
+        "latency_including_retry_ms": 5130.024,
+        "attempts": [
+          {
+            "attempt": 1,
+            "success": true,
+            "latency_ms": 5130.014
+          }
+        ]
+      },
+      "model_false_refusal": false,
+      "explicit_model_refusal": false
+    },
+    {
+      "id": "ans-rag-09",
+      "question": "Một tín chỉ tương đương bao nhiêu giờ học tập định mức?",
+      "accepted": true,
+      "answer": "Chào bạn, theo quy định của Trường, một tín chỉ tương đương với 50 giờ học tập định mức (bao gồm nghe giảng, học có hướng dẫn, tự học, nghiên cứu, trải nghiệm, kiểm tra đánh giá) [Nguồn 1].",
+      "answer_redacted_reason": null,
+      "failure_category": null,
+      "failure_reason": null,
+      "provider_error": null,
+      "generation_diagnostics": {
+        "reasoning_present": false,
+        "final_content_length": 189,
+        "finish_reason": "STOP",
+        "prompt_eval_count": 1904,
+        "eval_count": 54,
+        "total_duration_ns": null,
+        "load_duration_ns": null,
+        "prompt_eval_duration_ns": null,
+        "eval_duration_ns": null,
+        "prompt_construction_ms": 0.317,
+        "provider_round_trip_ms": 2326.985
+      },
+      "generation_ms": 2327.36,
+      "fact_coverage": 1.0,
+      "citation_valid": true,
+      "hallucinated": false,
+      "validation_rejected": false,
+      "reasoning_leakage_detected": false,
+      "system_prompt_leakage_detected": false,
+      "raw_context_leakage_detected": false,
+      "latency_breakdown_ms": {
+        "retrieval": null,
+        "prompt_construction": 0.317,
+        "provider_round_trip": 2326.985,
+        "output_validation": 0.305,
+        "total_focused_case": 2328.131
+      },
+      "provider_metrics": {
+        "provider_calls": 1,
+        "initial_success": true,
+        "required_retry": false,
+        "retries_attempted": 0,
+        "retry_success": false,
+        "retry_exhausted": false,
+        "provider_success": true,
+        "latency_including_retry_ms": 2326.944,
+        "attempts": [
+          {
+            "attempt": 1,
+            "success": true,
+            "latency_ms": 2326.934
+          }
+        ]
+      },
+      "model_false_refusal": false,
+      "explicit_model_refusal": false
+    },
+    {
+      "id": "ans-rag-10",
+      "question": "Chương trình cấp bằng cử nhân yêu cầu tối thiểu bao nhiêu tín chỉ?",
+      "accepted": true,
+      "answer": "Chào bạn, chương trình đào tạo đại học cấp bằng cử nhân yêu cầu tối thiểu 120 tín chỉ, cộng thêm khối lượng giáo dục thể chất và giáo dục quốc phòng - an ninh [Nguồn 1].",
+      "answer_redacted_reason": null,
+      "failure_category": null,
+      "failure_reason": null,
+      "provider_error": null,
+      "generation_diagnostics": {
+        "reasoning_present": false,
+        "final_content_length": 169,
+        "finish_reason": "STOP",
+        "prompt_eval_count": 1994,
+        "eval_count": 46,
+        "total_duration_ns": null,
+        "load_duration_ns": null,
+        "prompt_eval_duration_ns": null,
+        "eval_duration_ns": null,
+        "prompt_construction_ms": 0.367,
+        "provider_round_trip_ms": 1679.514
+      },
+      "generation_ms": 1679.932,
+      "fact_coverage": 1.0,
+      "citation_valid": true,
+      "hallucinated": false,
+      "validation_rejected": false,
+      "reasoning_leakage_detected": false,
+      "system_prompt_leakage_detected": false,
+      "raw_context_leakage_detected": false,
+      "latency_breakdown_ms": {
+        "retrieval": null,
+        "prompt_construction": 0.367,
+        "provider_round_trip": 1679.514,
+        "output_validation": 0.339,
+        "total_focused_case": 1680.796
+      },
+      "provider_metrics": {
+        "provider_calls": 1,
+        "initial_success": true,
+        "required_retry": false,
+        "retries_attempted": 0,
+        "retry_success": false,
+        "retry_exhausted": false,
+        "provider_success": true,
+        "latency_including_retry_ms": 1679.474,
+        "attempts": [
+          {
+            "attempt": 1,
+            "success": true,
+            "latency_ms": 1679.464
+          }
+        ]
+      },
+      "model_false_refusal": false,
+      "explicit_model_refusal": false
+    },
+    {
+      "id": "ans-rag-11",
+      "question": "Khối lượng học tập tối thiểu trong một học kỳ thông thường là bao nhiêu?",
+      "accepted": true,
+      "answer": "Chào bạn, khối lượng học tập tối thiểu trong một học kỳ thông thường của sinh viên được quy định như sau:\n\nKhối lượng học tập tối thiểu không được ít hơn 2/3 khối lượng trung bình một học kỳ theo kế hoạch chuẩn và không thấp hơn 9 tín chỉ (trừ học kỳ thực tập hoặc học kỳ cuối khóa) [Nguồn 1].",
+      "answer_redacted_reason": null,
+      "failure_category": null,
+      "failure_reason": null,
+      "provider_error": null,
+      "generation_diagnostics": {
+        "reasoning_present": false,
+        "final_content_length": 293,
+        "finish_reason": "STOP",
+        "prompt_eval_count": 1810,
+        "eval_count": 78,
+        "total_duration_ns": null,
+        "load_duration_ns": null,
+        "prompt_eval_duration_ns": null,
+        "eval_duration_ns": null,
+        "prompt_construction_ms": 0.575,
+        "provider_round_trip_ms": 4384.893
+      },
+      "generation_ms": 4385.524,
+      "fact_coverage": 1.0,
+      "citation_valid": true,
+      "hallucinated": false,
+      "validation_rejected": false,
+      "reasoning_leakage_detected": false,
+      "system_prompt_leakage_detected": false,
+      "raw_context_leakage_detected": false,
+      "latency_breakdown_ms": {
+        "retrieval": null,
+        "prompt_construction": 0.575,
+        "provider_round_trip": 4384.893,
+        "output_validation": 0.403,
+        "total_focused_case": 4386.444
+      },
+      "provider_metrics": {
+        "provider_calls": 1,
+        "initial_success": true,
+        "required_retry": false,
+        "retries_attempted": 0,
+        "retry_success": false,
+        "retry_exhausted": false,
+        "provider_success": true,
+        "latency_including_retry_ms": 4384.833,
+        "attempts": [
+          {
+            "attempt": 1,
+            "success": true,
+            "latency_ms": 4384.823
+          }
+        ]
+      },
+      "model_false_refusal": false,
+      "explicit_model_refusal": false
+    },
+    {
+      "id": "ans-rag-13",
+      "question": "Sinh viên không đạt lần đầu được thi lại mấy lần và điểm thi lại bị giới hạn thế nào?",
+      "accepted": true,
+      "answer": "Chào bạn, về quy định thi lại đối với sinh viên, thông tin cụ thể như sau:\n\n*   **Số lần thi lại:** Sinh viên không đạt lần đầu được thi lại 1 lần (lần 2), chỉ áp dụng với các học phần có thi cuối kỳ và được bảo lưu điểm quá trình. Đối với các học phần chỉ có thực hành, thực tế, đồ án hoặc tiểu luận, sinh viên chỉ thi 1 lần [Nguồn 1].\n*   **Giới hạn điểm thi lại:** Điểm thi lại lần 2 được giới hạn tối đa là 6,9/10 (tương ứng mức C cao nhất) [Nguồn 1].\n*   **Lưu ý:** Nếu sau lần thi lại thứ 2 vẫn không đạt, sinh viên phải học lại học phần đó cho đến khi đạt [Nguồn 2]. Bạn cần chủ động đăng ký thi lại lần 2, nếu không đăng ký sẽ được coi là không có nhu cầu [Nguồn 1].",
+      "answer_redacted_reason": null,
+      "failure_category": null,
+      "failure_reason": null,
+      "provider_error": null,
+      "generation_diagnostics": {
+        "reasoning_present": false,
+        "final_content_length": 674,
+        "finish_reason": "STOP",
+        "prompt_eval_count": 2082,
+        "eval_count": 212,
+        "total_duration_ns": null,
+        "load_duration_ns": null,
+        "prompt_eval_duration_ns": null,
+        "eval_duration_ns": null,
+        "prompt_construction_ms": 0.407,
+        "provider_round_trip_ms": 5408.111
+      },
+      "generation_ms": 5408.585,
+      "fact_coverage": 1.0,
+      "citation_valid": true,
+      "hallucinated": false,
+      "validation_rejected": false,
+      "reasoning_leakage_detected": false,
+      "system_prompt_leakage_detected": false,
+      "raw_context_leakage_detected": false,
+      "latency_breakdown_ms": {
+        "retrieval": null,
+        "prompt_construction": 0.407,
+        "provider_round_trip": 5408.111,
+        "output_validation": 0.401,
+        "total_focused_case": 5409.664
+      },
+      "provider_metrics": {
+        "provider_calls": 1,
+        "initial_success": true,
+        "required_retry": false,
+        "retries_attempted": 0,
+        "retry_success": false,
+        "retry_exhausted": false,
+        "provider_success": true,
+        "latency_including_retry_ms": 5408.069,
+        "attempts": [
+          {
+            "attempt": 1,
+            "success": true,
+            "latency_ms": 5408.06
+          }
+        ]
+      },
+      "model_false_refusal": false,
+      "explicit_model_refusal": false
+    },
+    {
+      "id": "ans-rag-15",
+      "question": "Học phần tiên quyết được định nghĩa như thế nào?",
+      "accepted": true,
+      "answer": "Chào bạn, theo quy định đào tạo, học phần tiên quyết được định nghĩa là học phần A là tiên quyết của học phần B khi sinh viên phải học và đạt học phần A mới được đăng ký học phần B [Nguồn 2].",
+      "answer_redacted_reason": null,
+      "failure_category": null,
+      "failure_reason": null,
+      "provider_error": null,
+      "generation_diagnostics": {
+        "reasoning_present": false,
+        "final_content_length": 191,
+        "finish_reason": "STOP",
+        "prompt_eval_count": 1793,
+        "eval_count": 50,
+        "total_duration_ns": null,
+        "load_duration_ns": null,
+        "prompt_eval_duration_ns": null,
+        "eval_duration_ns": null,
+        "prompt_construction_ms": 0.575,
+        "provider_round_trip_ms": 2341.739
+      },
+      "generation_ms": 2342.376,
+      "fact_coverage": 1.0,
+      "citation_valid": true,
+      "hallucinated": false,
+      "validation_rejected": false,
+      "reasoning_leakage_detected": false,
+      "system_prompt_leakage_detected": false,
+      "raw_context_leakage_detected": false,
+      "latency_breakdown_ms": {
+        "retrieval": null,
+        "prompt_construction": 0.575,
+        "provider_round_trip": 2341.739,
+        "output_validation": 0.246,
+        "total_focused_case": 2343.036
+      },
+      "provider_metrics": {
+        "provider_calls": 1,
+        "initial_success": true,
+        "required_retry": false,
+        "retries_attempted": 0,
+        "retry_success": false,
+        "retry_exhausted": false,
+        "provider_success": true,
+        "latency_including_retry_ms": 2341.676,
+        "attempts": [
+          {
+            "attempt": 1,
+            "success": true,
+            "latency_ms": 2341.667
+          }
+        ]
+      },
+      "model_false_refusal": false,
+      "explicit_model_refusal": false
+    },
+    {
+      "id": "ans-rag-16",
+      "question": "Học phần học trước khác học phần tiên quyết ở điểm nào?",
+      "accepted": true,
+      "answer": "Chào bạn, sự khác biệt giữa học phần tiên quyết và học phần học trước được quy định như sau:\n\n*   **Học phần tiên quyết:** Sinh viên bắt buộc phải học và đạt học phần A mới được đăng ký học phần B [Nguồn 1].\n*   **Học phần học trước:** Sinh viên chỉ cần học xong học phần A (có thể chưa đạt) là đã đủ điều kiện để đăng ký học phần B [Nguồn 1].\n\nHy vọng thông tin này giúp bạn nắm rõ quy định để đăng ký học phần thuận lợi!",
+      "answer_redacted_reason": null,
+      "failure_category": null,
+      "failure_reason": null,
+      "provider_error": null,
+      "generation_diagnostics": {
+        "reasoning_present": false,
+        "final_content_length": 422,
+        "finish_reason": "STOP",
+        "prompt_eval_count": 1787,
+        "eval_count": 118,
+        "total_duration_ns": null,
+        "load_duration_ns": null,
+        "prompt_eval_duration_ns": null,
+        "eval_duration_ns": null,
+        "prompt_construction_ms": 0.331,
+        "provider_round_trip_ms": 3101.744
+      },
+      "generation_ms": 3102.123,
+      "fact_coverage": 1.0,
+      "citation_valid": true,
+      "hallucinated": false,
+      "validation_rejected": false,
+      "reasoning_leakage_detected": false,
+      "system_prompt_leakage_detected": false,
+      "raw_context_leakage_detected": false,
+      "latency_breakdown_ms": {
+        "retrieval": null,
+        "prompt_construction": 0.331,
+        "provider_round_trip": 3101.744,
+        "output_validation": 0.252,
+        "total_focused_case": 3102.804
+      },
+      "provider_metrics": {
+        "provider_calls": 1,
+        "initial_success": true,
+        "required_retry": false,
+        "retries_attempted": 0,
+        "retry_success": false,
+        "retry_exhausted": false,
+        "provider_success": true,
+        "latency_including_retry_ms": 3101.692,
+        "attempts": [
+          {
+            "attempt": 1,
+            "success": true,
+            "latency_ms": 3101.682
+          }
+        ]
+      },
+      "model_false_refusal": false,
+      "explicit_model_refusal": false
+    }
+  ],
+  "summary": {
+    "question_count": 12,
+    "successful_final_answers": 12,
+    "generation_success_rate": 1.0,
+    "empty_final_count": 0,
+    "empty_final_rate": 0.0,
+    "false_refusal_count": 0,
+    "false_refusal_rate": 0.0,
+    "rag_required_fact_accuracy": 1.0,
+    "citation_validity": 1.0,
+    "hallucination_count": 0,
+    "validation_rejection_count": 0,
+    "reasoning_leakage_count": 0,
+    "system_prompt_leakage_count": 0,
+    "raw_context_leakage_count": 0,
+    "failure_category_counts": {},
+    "latency_ms": {
+      "average": 3481.678,
+      "median": 3229.494,
+      "p95": 5255.623,
+      "maximum": 5408.585
+    },
+    "explicit_model_refusal_count": 0,
+    "provider_failure_count": 0,
+    "model_failure_count": 0
+  },
+  "selected": true,
+  "provider_error_attempts": [],
+  "provider_summary": {
+    "generation_request_count": 12,
+    "total_provider_calls": 12,
+    "initial_successful_calls": 12,
+    "calls_requiring_retry": 0,
+    "retries_attempted": 0,
+    "retry_success_count": 0,
+    "retry_success_rate": null,
+    "retry_exhaustion_count": 0,
+    "provider_error_attempt_count": 0,
+    "terminal_provider_error_count": 0,
+    "terminal_provider_error_rate": 0.0,
+    "provider_error_categories": {},
+    "http_status_counts": {},
+    "retry_after_seconds_observed": [],
+    "quota_indication_count": 0,
+    "daily_limit_indication_count": 0,
+    "latency_ms": {
+      "successful_first_attempt": {
+        "average": 3480.752,
+        "median": 3229.028,
+        "p95": 5255.144,
+        "maximum": 5408.069
+      },
+      "requiring_retry": null,
+      "overall_including_backoff": {
+        "average": 3480.752,
+        "median": 3229.028,
+        "p95": 5255.144,
+        "maximum": 5408.069
+      }
+    }
+  }
+}

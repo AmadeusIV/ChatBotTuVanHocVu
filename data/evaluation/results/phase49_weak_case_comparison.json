@@ -1,0 +1,508 @@
+{
+  "schema_version": 1,
+  "expected_labels_changed": false,
+  "review_scope": "Reasoned comparison against saved evidence, not official document re-verification.",
+  "questions": [
+    {
+      "id": "ans-rag-03",
+      "question": "Điều kiện ngoại ngữ để nhận bằng tốt nghiệp của sinh viên K30 là gì?",
+      "expected_facts": [
+        {
+          "fact": "Chuẩn đầu ra ngoại ngữ",
+          "acceptable_phrases": [
+            "Chuẩn đầu ra Ngoại ngữ",
+            "chuẩn đầu ra ngoại ngữ"
+          ]
+        },
+        {
+          "fact": "B2/VSTEP bậc 4",
+          "acceptable_phrases": [
+            "B2",
+            "VSTEP bậc 4"
+          ]
+        }
+      ],
+      "retrieved_evidence": [
+        {
+          "content": "cứu trách nhiệm hình sự hoặc không đang trong\nthời gian bị kỷ luật từ mức đình chỉ học tập trở lên.\n 7. Hồ sơ sinh viên: Hoàn thiện đầy đủ hồ sơ sinh viên, hồ sơ tốt nghiệp theo đúng quy định của\nNhà trường.\nII. ĐIỀU KIỆN CẤP VÀ NHẬN BẰNG TỐT NGHIỆP (Điều 27, Khoản 5, 6)\nĐể được nhận bằng tốt nghiệp chính thức, sinh viên cần đáp ứng bổ sung các điều kiện:\n Thỏa mãn toàn bộ 07 điều kiện xét công nhận tốt nghiệp quy định tại Mục I.\n Chuẩn đầu ra Ngoại ngữ: Có chứng chỉ tiếng Anh theo quy định hoặc đạt kỳ thi đánh giá năng\nlực tiếng Anh đầu ra của Trường (đối với khóa K27+ tham chiếu chuẩn B2/VSTEP bậc 4 hoặc\nIELTS tương đương; trừ các ngành đặc thù không yêu cầu).\n Nghĩa vụ tài chính và tài sản: Không nợ học phí, lệ phí và hoàn tất việc trả sách mượn thư viện,",
+          "evidence_type": "rag_chunk",
+          "document_id": "vlu-se-k30-graduation-requirements",
+          "title": "Điều kiện tốt nghiệp",
+          "page_number": 1,
+          "source_url": null,
+          "provenance_type": "derived_from_official_web",
+          "program": "Kỹ thuật phần mềm",
+          "cohort": "K30",
+          "version": null,
+          "effective_date": null,
+          "relevance_score": 0.585020124912262,
+          "structured_fields": null
+        },
+        {
+          "content": ").\n4. Hội đồng xét tốt nghiệp cấp trường do Hiệu trưởng quyết định thành lập theo quy định Bộ GDĐT.\n5. Điều kiện nhận bằng tốt nghiệp: thỏa các điều kiện khoản 2; có chứng chỉ tiếng Anh theo quy định hoặc đạt\nkỳ thi đánh giá năng lực tiếng Anh đầu ra (trừ ngành đặc thù không yêu cầu); không nợ học phí và tài sản khác\ncủa Trường.\n6. Sinh viên đủ điều kiện được Hiệu trưởng ra quyết định công nhận và cấp bằng trong 30 ngày kể từ ngày quyết\nđịnh.\n7. Hạng tốt nghiệp xác định theo điểm trung bình tích lũy (khoản 4 Điều 23); hạng Xuất sắc/Giỏi bị giảm 1 mức\nnếu: khối lượng học lại (không tính học cải thiện) vượt quá 5% tổng tín chỉ CTĐT; hoặc đã bị kỷ luật từ mức\ncảnh cáo trở lên.\n8. Hết thời gian học tối đa mà chưa đủ điều kiện tốt nghiệp: bị xóa tên khỏi danh sách sinh viên (trường hợp đặc",
+          "evidence_type": "rag_chunk",
+          "document_id": "vlu-se-k30-training-regulation",
+          "title": "Quy chế đào tạo",
+          "page_number": 8,
+          "source_url": "https://vhub.vlu.edu.vn/quy-che-dao-tao",
+          "provenance_type": "derived_from_official_web",
+          "program": null,
+          "cohort": null,
+          "version": null,
+          "effective_date": null,
+          "relevance_score": 0.5602468252182007,
+          "structured_fields": null
+        },
+        {
+          "content": "TRƯỜNG ĐẠI HỌC VĂN LANG\nQUY ĐỊNH ĐIỀU KIỆN TỐT NGHIỆP TRÌNH ĐỘ ĐẠI HỌC\nÁp dụng đối với sinh viên hệ chính quy từ Khóa 27 trở về sau (bao gồm Khóa 30)\n(Căn cứ Quy chế đào tạo ban hành theo Quyết định số 1423/QĐ-ĐHVL-ĐT)\nI. ĐIỀU KIỆN XÉT CÔNG NHẬN TỐT NGHIỆP (Điều 27, Khoản 2)\nSinh viên được xét công nhận tốt nghiệp khi đáp ứng đầy đủ 07 điều kiện bắt buộc sau đây:\n 1. Tích lũy đủ khối lượng học phần và tín chỉ theo CTĐT: Hoàn thành toàn bộ các học phần\nbắt buộc và các học phần tự chọn theo cấu trúc Chương trình đào tạo của ngành theo học (khối\nlượng tối thiểu 120 tín chỉ đối với cử nhân, 150 tín chỉ đối với kỹ sư/kiến trúc sư/dược sĩ/bác sĩ -\nkhông tính GDTC và GDQP-AN).\n 2. Điểm trung bình tích lũy toàn khóa (GPA): Đạt từ mức Trung bình trở lên theo thang điểm 4",
+          "evidence_type": "rag_chunk",
+          "document_id": "vlu-se-k30-graduation-requirements",
+          "title": "Điều kiện tốt nghiệp",
+          "page_number": 1,
+          "source_url": null,
+          "provenance_type": "derived_from_official_web",
+          "program": "Kỹ thuật phần mềm",
+          "cohort": "K30",
+          "version": null,
+          "effective_date": null,
+          "relevance_score": 0.5485253930091858,
+          "structured_fields": null
+        },
+        {
+          "content": "1. Mỗi năm có ít nhất 3 đợt xét tốt nghiệp (khoảng tháng 3, 6, 11); các đợt khác do Hiệu trưởng quyết định.\n2. Điều kiện được xét công nhận tốt nghiệp:\na) Tích lũy đủ học phần, tín chỉ theo CTĐT;\nb) Điểm trung bình tích lũy toàn khóa đạt từ trung bình trở lên;\nc) Có chứng chỉ Giáo dục quốc phòng - an ninh;\nd) Có điểm đạt môn Giáo dục thể chất;\ne) Đạt chuẩn đầu ra CTĐT;\nf) Không bị truy cứu trách nhiệm hình sự hoặc không trong thời gian bị kỷ luật đình chỉ học tập;\ng) Có đủ hồ sơ sinh viên theo quy định.\n3. Trường tự động xét tốt nghiệp đúng hạn; sinh viên có thể xin xét sớm (nếu đủ điều kiện) hoặc hoãn xét (để\nhọc cải thiện nâng hạng).\n4. Hội đồng xét tốt nghiệp cấp trường do Hiệu trưởng quyết định thành lập theo quy định Bộ GDĐT.",
+          "evidence_type": "rag_chunk",
+          "document_id": "vlu-se-k30-training-regulation",
+          "title": "Quy chế đào tạo",
+          "page_number": 8,
+          "source_url": "https://vhub.vlu.edu.vn/quy-che-dao-tao",
+          "provenance_type": "derived_from_official_web",
+          "program": null,
+          "cohort": null,
+          "version": null,
+          "effective_date": null,
+          "relevance_score": 0.49972498416900635,
+          "structured_fields": null
+        },
+        {
+          "content": " Nghĩa vụ tài chính và tài sản: Không nợ học phí, lệ phí và hoàn tất việc trả sách mượn thư viện,\ntài sản khác của Nhà trường.\n Thời hạn cấp bằng: Sinh viên đủ điều kiện sẽ được Hiệu trưởng ra quyết định công nhận và cấp\nbằng tốt nghiệp trong thời hạn 30 ngày kể từ ngày ký quyết định.\nIII. QUY ĐỊNH XẾP HẠNG TỐT NGHIỆP VÀ QUY TẮC HẠ HẠNG (Điều 27, Khoản\n7 & Điều 23, Khoản 4)\nHạng tốt nghiệp Điểm trung bình tích lũy (GPA thang\n4)\nGhi chú phân mức\nXuất sắc 3,60 – 4,00 Xuất sắc\nGiỏi 3,20 – cận 3,60 (3,20 – 3,59) Giỏi\nKhá 2,50 – cận 3,20 (2,50 – 3,19) Khá",
+          "evidence_type": "rag_chunk",
+          "document_id": "vlu-se-k30-graduation-requirements",
+          "title": "Điều kiện tốt nghiệp",
+          "page_number": 1,
+          "source_url": null,
+          "provenance_type": "derived_from_official_web",
+          "program": "Kỹ thuật phần mềm",
+          "cohort": "K30",
+          "version": null,
+          "effective_date": null,
+          "relevance_score": 0.4432632327079773,
+          "structured_fields": null
+        }
+      ],
+      "qwen3_8b_answer": "Điều kiện ngoại ngữ để nhận bằng tốt nghiệp của sinh viên K30 là: **Có chứng chỉ tiếng Anh theo quy định của Trường hoặc đạt kỳ thi đánh giá năng lực tiếng Anh đầu ra** (áp dụng cho khóa K27+ tham chiếu chuẩn B2/VSTEP bậc 4 hoặc IELTS tương đương; trừ các ngành đặc thù không yêu cầu). [Nguồn 1] [Nguồn 2]",
+      "qwen_primary_cause": "A",
+      "qwen_manual_review": "Answer conveys the English exit-standard condition and B2/VSTEP but lacks the literal phrase 'chuẩn đầu ra ngoại ngữ'.",
+      "gemini_answer": "Chào bạn, để nhận bằng tốt nghiệp, sinh viên khóa K30 cần đáp ứng chuẩn đầu ra ngoại ngữ như sau:\n\n*   Có chứng chỉ tiếng Anh theo quy định hoặc đạt kỳ thi đánh giá năng lực tiếng Anh đầu ra của Trường [Nguồn 1], [Nguồn 2].\n*   Đối với khóa K27 trở về sau (bao gồm K30), chuẩn đầu ra tham chiếu là B2/VSTEP bậc 4 hoặc IELTS tương đương (trừ các ngành đặc thù không yêu cầu) [Nguồn 1].",
+      "gemini_fact_coverage": 1.0,
+      "gemini_comparison_status": "available_for_manual_review",
+      "gemini_manual_review": "Gemini explicitly includes 'chuẩn đầu ra ngoại ngữ' and B2/VSTEP; both answers convey the key condition, but Gemini matches unchanged labels."
+    },
+    {
+      "id": "ans-rag-05",
+      "question": "Điểm học phần tối thiểu theo thang 10 để qua môn là bao nhiêu?",
+      "expected_facts": [
+        {
+          "fact": "Từ 5,0 điểm",
+          "acceptable_phrases": [
+            "5,0 điểm",
+            "5.0 điểm"
+          ]
+        }
+      ],
+      "retrieved_evidence": [
+        {
+          "content": "khóa luận không đạt: sinh viên làm lại theo thời gian do Trưởng khoa quy định, hoặc chuyển sang học\nphần thay thế (trừ ngành bắt buộc làm đồ án/khóa luận).\nĐiều 22. Đánh giá và tính điểm học phần\n1. Mỗi học phần đánh giá tối thiểu 2 điểm thành phần: điểm quá trình và điểm cuối kỳ (tỷ trọng cuối kỳ không\nnhỏ hơn 40%); học phần thuần thực hành/đồ án/thực tập/khóa luận có thể chỉ có 1 điểm thành phần.\n2. Điểm thành phần theo thang 10, làm tròn 1 chữ số thập phân; phương pháp/hình thức/trọng số quy định trong\nĐCCT.\n3. Đánh giá trực tuyến chỉ áp dụng khi đảm bảo trung thực, khách quan, đóng góp không quá 50% trọng số\n(riêng bảo vệ đồ án/khóa luận trực tuyến với trọng số cao hơn cần: hội đồng tối thiểu 3 người có chủ tịch và thư",
+          "evidence_type": "rag_chunk",
+          "document_id": "vlu-se-k30-training-regulation",
+          "title": "Quy chế đào tạo",
+          "page_number": 6,
+          "source_url": "https://vhub.vlu.edu.vn/quy-che-dao-tao",
+          "provenance_type": "derived_from_official_web",
+          "program": null,
+          "cohort": null,
+          "version": null,
+          "effective_date": null,
+          "relevance_score": 0.629368782043457,
+          "structured_fields": null
+        },
+        {
+          "content": "đồ án/khóa luận trực tuyến với trọng số cao hơn cần: hội đồng tối thiểu 3 người có chủ tịch và thư\nký; có sự đồng thuận của hội đồng và sinh viên; ghi hình/ghi âm lưu trữ đầy đủ).\n4. Thời gian ôn thi tỷ lệ thuận với số tín chỉ, mỗi tín chỉ ít nhất 1 buổi ôn thi.\n5. Vắng thi không lý do chính đáng: nhận điểm 0; vắng thi có lý do chính đáng: được thi kỳ phụ, tính là điểm\nlần đầu; không đạt kỳ phụ thì phải học lại.\n6. Điểm học phần = tổng điểm thành phần (thang 10) nhân trọng số, làm tròn 1 chữ số thập phân. Ngưỡng đạt\ntối thiểu 5,0/10. Xếp loại:\na) Loại đạt có phân mức (tính vào điểm trung bình): A (8,5–10,0); B (7,0–8,4); C (5,5–6,9); D (5,0–5,4);\nLoại không đạt: F (dưới 5,0);\nb) Loại đạt không phân mức (không tính điểm trung bình): P (từ 5,0 trở lên);",
+          "evidence_type": "rag_chunk",
+          "document_id": "vlu-se-k30-training-regulation",
+          "title": "Quy chế đào tạo",
+          "page_number": 6,
+          "source_url": "https://vhub.vlu.edu.vn/quy-che-dao-tao",
+          "provenance_type": "derived_from_official_web",
+          "program": null,
+          "cohort": null,
+          "version": null,
+          "effective_date": null,
+          "relevance_score": 0.6287294626235962,
+          "structured_fields": null
+        },
+        {
+          "content": "TRƯỜNG ĐẠI HỌC VĂN LANG\nQUY ĐỊNH ĐIỂM HỌC PHẦN VÀ XẾP LOẠI HỌC LỰC (GPA)\nTrích từ Quy chế đào tạo trình độ đại học (Quyết định 1423/QĐ-ĐHVL-ĐT, 22/9/2022), áp dụng cho sinh viên\ntừ Khóa 27 trở về sau, bao gồm Khóa 30. Nguồn: vhub.vlu.edu.vn/quy-che-dao-tao.\n1. Ngưỡng điểm đạt học phần\n● Điểm đạt: sinh viên cần đạt từ 5,0 điểm trở lên (theo thang điểm 10) để qua môn và được tính tín chỉ\ncủa học phần đó.\n● Dưới 5,0 điểm (thang 10): học phần được xếp loại không đạt (điểm chữ F), sinh viên phải học lại hoặc\nthi lại theo quy định.\nCăn cứ: Khoản 6 Điều 22 – Đánh giá và tính điểm học phần.\n2. Xếp loại học lực theo thang điểm 4 (GPA)\nSinh viên được xếp loại học lực theo điểm trung bình học kỳ, trung bình năm học hoặc trung bình tích lũy như\nsau:\nXếp loại học lực Điểm trung bình theo thang 4",
+          "evidence_type": "rag_chunk",
+          "document_id": "vlu-se-k30-gpa-regulation",
+          "title": "Quy định điểm và GPA",
+          "page_number": 1,
+          "source_url": null,
+          "provenance_type": "derived_from_official_web",
+          "program": null,
+          "cohort": null,
+          "version": null,
+          "effective_date": null,
+          "relevance_score": 0.5799620151519775,
+          "structured_fields": null
+        },
+        {
+          "content": "học, học phần: là một tập hợp hoạt động giảng dạy và học tập được thiết kế nhằm thực hiện một số mục\ntiêu học tập cụ thể. Một học phần thường có khối lượng từ 2 đến 4 tín chỉ (trừ các học phần đặc thù như thực tập",
+          "evidence_type": "rag_chunk",
+          "document_id": "vlu-se-k30-training-regulation",
+          "title": "Quy chế đào tạo",
+          "page_number": 1,
+          "source_url": "https://vhub.vlu.edu.vn/quy-che-dao-tao",
+          "provenance_type": "derived_from_official_web",
+          "program": null,
+          "cohort": null,
+          "version": null,
+          "effective_date": null,
+          "relevance_score": 0.5317736864089966,
+          "structured_fields": null
+        },
+        {
+          "content": "không đạt: F (dưới 5,0);\nb) Loại đạt không phân mức (không tính điểm trung bình): P (từ 5,0 trở lên);\nc) Điểm chữ đặc biệt không tính vào điểm trung bình: I (chưa hoàn thiện do hoãn thi/kiểm tra); X (chưa hoàn\nthiện do thiếu dữ liệu); R (được miễn học, công nhận tín chỉ).\n9. Thi lại, học lại, học cải thiện điểm:\na) Sinh viên không đạt lần đầu được thi lại 1 lần (lần 2), chỉ áp dụng với học phần có thi cuối kỳ, được bảo lưu\nđiểm quá trình; điểm thi lại lần 2 giới hạn tối đa 6,9/10 (mức C cao nhất). Học phần chỉ thực hành/thực tế/đồ\nán/tiểu luận chỉ thi 1 lần;\nb) Sinh viên phải đăng ký thi lại lần 2; không đăng ký coi như không có nhu cầu; kỳ thi lại có thể tổ chức sớm\nnhất sau 1 tuần kể từ ngày thi lần 1;",
+          "evidence_type": "rag_chunk",
+          "document_id": "vlu-se-k30-training-regulation",
+          "title": "Quy chế đào tạo",
+          "page_number": 6,
+          "source_url": "https://vhub.vlu.edu.vn/quy-che-dao-tao",
+          "provenance_type": "derived_from_official_web",
+          "program": null,
+          "cohort": null,
+          "version": null,
+          "effective_date": null,
+          "relevance_score": 0.5226134061813354,
+          "structured_fields": null
+        }
+      ],
+      "qwen3_8b_answer": "Điểm học phần tối thiểu theo thang 10 để qua môn là **5,0/10**. Sinh viên đạt từ 5,0 trở lên được xếp loại \"đạt\" (P), còn dưới 5,0 sẽ bị xếp loại \"không đạt\" (F) và phải học lại hoặc thi lại theo quy định. [Nguồn 1] [Nguồn 2]",
+      "qwen_primary_cause": "A",
+      "qwen_manual_review": "Core 5,0/10 threshold matches evidence but not the expected literal '5,0 điểm'. Additional claim that all passing scores are P conflates graded A/B/C/D with ungraded P: secondary category C.",
+      "gemini_answer": null,
+      "gemini_fact_coverage": 0.0,
+      "gemini_comparison_status": "not_available_no_accepted_gemini_answer",
+      "gemini_manual_review": "Output rejected by citation validation; no approved final answer to compare."
+    },
+    {
+      "id": "ans-rag-11",
+      "question": "Khối lượng học tập tối thiểu trong một học kỳ thông thường là bao nhiêu?",
+      "expected_facts": [
+        {
+          "fact": "Không ít hơn 2/3",
+          "acceptable_phrases": [
+            "2/3"
+          ]
+        },
+        {
+          "fact": "Không thấp hơn 9 tín chỉ",
+          "acceptable_phrases": [
+            "9 tín chỉ"
+          ]
+        }
+      ],
+      "retrieved_evidence": [
+        {
+          "content": "4. Thời khóa biểu bố trí đều trong tuần, có thể xếp 5 giờ/buổi với học phần thực hành; lịch học cuốn chiếu\nkhông vượt quá 15 giờ/tuần và 4 giờ/ngày.\nĐiều 16. Tổ chức đăng ký học tập và tổ chức lớp học phần\n1. Đăng ký học phần thực hiện trực tuyến trên hệ thống của Trường, do Phòng Đào tạo hướng dẫn.\n2. Sinh viên đăng ký các học phần mới, học phần chưa đạt (học lại), học phần đã đạt (học cải thiện) theo kế\nhoạch học kỳ.\n3. Khối lượng học tập từng học kỳ:\na) Tối thiểu không ít hơn 2/3 khối lượng trung bình một học kỳ theo kế hoạch chuẩn, không thấp hơn 9 tín chỉ\n(trừ học kỳ thực tập hoặc học kỳ cuối khóa);\nb) Tối đa không vượt quá 3/2 khối lượng trung bình một học kỳ, không vượt quá 19 tín chỉ;\nc) Trường hợp đặc biệt do khoa/CVHT xác nhận, Phòng Đào tạo xem xét trình Hiệu trưởng quyết định.",
+          "evidence_type": "rag_chunk",
+          "document_id": "vlu-se-k30-training-regulation",
+          "title": "Quy chế đào tạo",
+          "page_number": 5,
+          "source_url": "https://vhub.vlu.edu.vn/quy-che-dao-tao",
+          "provenance_type": "derived_from_official_web",
+          "program": null,
+          "cohort": null,
+          "version": null,
+          "effective_date": null,
+          "relevance_score": 0.6087954044342041,
+          "structured_fields": null
+        },
+        {
+          "content": "học, học phần: là một tập hợp hoạt động giảng dạy và học tập được thiết kế nhằm thực hiện một số mục\ntiêu học tập cụ thể. Một học phần thường có khối lượng từ 2 đến 4 tín chỉ (trừ các học phần đặc thù như thực tập",
+          "evidence_type": "rag_chunk",
+          "document_id": "vlu-se-k30-training-regulation",
+          "title": "Quy chế đào tạo",
+          "page_number": 1,
+          "source_url": "https://vhub.vlu.edu.vn/quy-che-dao-tao",
+          "provenance_type": "derived_from_official_web",
+          "program": null,
+          "cohort": null,
+          "version": null,
+          "effective_date": null,
+          "relevance_score": 0.5419611930847168,
+          "structured_fields": null
+        },
+        {
+          "content": "dạy;\nb) Sinh viên không đạt học phần tự chọn phải học lại hoặc chọn học phần tự chọn khác cùng nhóm.\nĐiều 15. Kế hoạch giảng dạy và học tập\n1. Kế hoạch giảng dạy/học tập triển khai CTĐT theo năm học, học kỳ.\n2. Kế hoạch năm học (khung): một năm học ~52 tuần, chia 3 học kỳ, tối thiểu 30 tuần lên lớp; công bố trước ít\nnhất 3 tháng.\n3. Kế hoạch học kỳ (chi tiết): gồm học phần giảng dạy, kế hoạch mở lớp, hình thức dạy/học, thời khóa biểu, lịch\nthi; do khoa chủ trì lập, phối hợp Phòng Đào tạo.",
+          "evidence_type": "rag_chunk",
+          "document_id": "vlu-se-k30-training-regulation",
+          "title": "Quy chế đào tạo",
+          "page_number": 4,
+          "source_url": "https://vhub.vlu.edu.vn/quy-che-dao-tao",
+          "provenance_type": "derived_from_official_web",
+          "program": null,
+          "cohort": null,
+          "version": null,
+          "effective_date": null,
+          "relevance_score": 0.5359202027320862,
+          "structured_fields": null
+        },
+        {
+          "content": "độ năm học xác định theo số tín chỉ tích lũy (N) so với số tín chỉ trung bình một năm học chuẩn (M =\ntổng tín chỉ CTĐT / số năm chuẩn toàn khóa, làm tròn số nguyên): năm 1 (N1<M); năm 2 (M≤N2<2M); năm 3\n(2M≤N3<3M); năm 4 trở lên theo công thức tương tự tùy thời gian đào tạo 4/5/6 năm.\n2. Học bổng học tập xét theo tiến độ chuẩn và tín chỉ tích lũy tối thiểu Mi = M[(i–1)+90%] cho năm học thứ i\n(i≥1); năm cuối tính trên số tín chỉ thực tế còn lại.\n3. Học bổng xét mỗi năm 1 lần; không đủ tín chỉ tối thiểu thì mất quyền xét học bổng năm đó.\n4. Điểm trung bình tích lũy xét học bổng tính theo thang 4, chỉ lấy điểm lần đầu (không dùng điểm lần 2/học cải\nthiện).\n5. Trường ban hành quy định riêng hướng dẫn chi tiết chính sách học bổng học tập.\nĐiều 25. Xử lý kết quả học tập theo tín chỉ",
+          "evidence_type": "rag_chunk",
+          "document_id": "vlu-se-k30-training-regulation",
+          "title": "Quy chế đào tạo",
+          "page_number": 7,
+          "source_url": "https://vhub.vlu.edu.vn/quy-che-dao-tao",
+          "provenance_type": "derived_from_official_web",
+          "program": null,
+          "cohort": null,
+          "version": null,
+          "effective_date": null,
+          "relevance_score": 0.5049861073493958,
+          "structured_fields": null
+        },
+        {
+          "content": "thể hiện\nrõ phần chung và phần riêng; CTĐT chuyên sâu đặc thù yêu cầu tối thiểu 8 tín chỉ thực tập.\nĐiều 8. Khối lượng học tập tối thiểu và khung thời gian đào tạo\ncủa CTĐT\n1. CTĐT đại học cấp bằng cử nhân: tối thiểu 120 tín chỉ, cộng khối lượng giáo dục thể chất và giáo dục quốc\nphòng - an ninh.\n2. CTĐT chuyên sâu đặc thù cấp bằng kỹ sư, kiến trúc sư, dược sĩ, bác sĩ: tối thiểu 150 tín chỉ (cộng 2 môn\nGDTC/GDQP-AN), hoặc tối thiểu 30 tín chỉ đối với người đã có trình độ đại học cùng nhóm ngành.\n3. CTĐT đa ngành (có chuyên ngành): khối lượng khác biệt giữa các chuyên ngành tối thiểu 30 tín chỉ (25%);\nngành chính - ngành phụ: khối lượng ngành phụ tối thiểu 15 tín chỉ.\n4. Mỗi CTĐT phải quy định thời gian học chuẩn toàn khóa; các ngành cùng lĩnh vực/khối ngành/thời gian đào",
+          "evidence_type": "rag_chunk",
+          "document_id": "vlu-se-k30-training-regulation",
+          "title": "Quy chế đào tạo",
+          "page_number": 3,
+          "source_url": "https://vhub.vlu.edu.vn/quy-che-dao-tao",
+          "provenance_type": "derived_from_official_web",
+          "program": null,
+          "cohort": null,
+          "version": null,
+          "effective_date": null,
+          "relevance_score": 0.4923713207244873,
+          "structured_fields": null
+        }
+      ],
+      "qwen3_8b_answer": "Khối lượng học tập tối thiểu trong một học kỳ là **không thấp hơn 9 tín chỉ** (trừ học kỳ thực tập hoặc học kỳ cuối khóa) [Nguồn 1].",
+      "qwen_primary_cause": "B",
+      "qwen_manual_review": "Evidence contains both >=2/3 standard semester workload and >=9 credits; Qwen answer omits the 2/3 condition.",
+      "gemini_answer": null,
+      "gemini_fact_coverage": null,
+      "gemini_comparison_status": "not_available_no_accepted_gemini_answer",
+      "gemini_manual_review": "Comparison pending: no accepted Gemini output in this incomplete run."
+    },
+    {
+      "id": "ans-rag-12",
+      "question": "Sinh viên được đăng ký tối đa bao nhiêu tín chỉ trong một học kỳ?",
+      "expected_facts": [
+        {
+          "fact": "Không vượt quá 19 tín chỉ",
+          "acceptable_phrases": [
+            "19 tín chỉ"
+          ]
+        },
+        {
+          "fact": "Không vượt quá 3/2",
+          "acceptable_phrases": [
+            "3/2"
+          ]
+        }
+      ],
+      "retrieved_evidence": [
+        {
+          "content": "4. Thời khóa biểu bố trí đều trong tuần, có thể xếp 5 giờ/buổi với học phần thực hành; lịch học cuốn chiếu\nkhông vượt quá 15 giờ/tuần và 4 giờ/ngày.\nĐiều 16. Tổ chức đăng ký học tập và tổ chức lớp học phần\n1. Đăng ký học phần thực hiện trực tuyến trên hệ thống của Trường, do Phòng Đào tạo hướng dẫn.\n2. Sinh viên đăng ký các học phần mới, học phần chưa đạt (học lại), học phần đã đạt (học cải thiện) theo kế\nhoạch học kỳ.\n3. Khối lượng học tập từng học kỳ:\na) Tối thiểu không ít hơn 2/3 khối lượng trung bình một học kỳ theo kế hoạch chuẩn, không thấp hơn 9 tín chỉ\n(trừ học kỳ thực tập hoặc học kỳ cuối khóa);\nb) Tối đa không vượt quá 3/2 khối lượng trung bình một học kỳ, không vượt quá 19 tín chỉ;\nc) Trường hợp đặc biệt do khoa/CVHT xác nhận, Phòng Đào tạo xem xét trình Hiệu trưởng quyết định.",
+          "evidence_type": "rag_chunk",
+          "document_id": "vlu-se-k30-training-regulation",
+          "title": "Quy chế đào tạo",
+          "page_number": 5,
+          "source_url": "https://vhub.vlu.edu.vn/quy-che-dao-tao",
+          "provenance_type": "derived_from_official_web",
+          "program": null,
+          "cohort": null,
+          "version": null,
+          "effective_date": null,
+          "relevance_score": 0.6050939559936523,
+          "structured_fields": null
+        },
+        {
+          "content": "phần song hành: điều kiện để đăng ký B là đã đăng ký A, có thể học cùng học kỳ hoặc các học kỳ sau;\nc4) Học phần tương đương: một hoặc nhóm học phần được phép tích lũy thay cho một hoặc nhóm học phần\nkhác trong CTĐT, khi đáp ứng yêu cầu cơ bản về nội dung và thời lượng;\nc5) Học phần thay thế: dùng để thay thế học phần không còn giảng dạy, phải có cùng số tín chỉ và đóng góp\nCĐR tương đương.\nĐiều 4. Tín chỉ\n1. Tín chỉ là đơn vị tính khối lượng học tập của một học phần và khối lượng tích lũy của sinh viên. Một tín chỉ\ntương đương 50 giờ học tập định mức (bao gồm nghe giảng, học có hướng dẫn, tự học, nghiên cứu, trải nghiệm,\nkiểm tra đánh giá).\na) Một tín chỉ lý thuyết = 15 giờ giảng trực tiếp/trực tuyến; một tín chỉ thực hành = 30 giờ hướng dẫn thực\nhành/thí nghiệm/mô phỏng/đồ án;",
+          "evidence_type": "rag_chunk",
+          "document_id": "vlu-se-k30-training-regulation",
+          "title": "Quy chế đào tạo",
+          "page_number": 2,
+          "source_url": "https://vhub.vlu.edu.vn/quy-che-dao-tao",
+          "provenance_type": "derived_from_official_web",
+          "program": null,
+          "cohort": null,
+          "version": null,
+          "effective_date": null,
+          "relevance_score": 0.559206485748291,
+          "structured_fields": null
+        },
+        {
+          "content": "định riêng hướng dẫn chi tiết chính sách học bổng học tập.\nĐiều 25. Xử lý kết quả học tập theo tín chỉ\n1. Cuối mỗi học kỳ, sinh viên bị cảnh báo học tập nếu: (a) tổng tín chỉ nợ tồn đọng từ đầu khóa vượt quá 24 tín\nchỉ; hoặc (b) điểm trung bình tích lũy dưới 1,2 (năm 1), dưới 1,4 (năm 2), dưới 1,6 (năm 3), dưới 1,8 (các năm\ntiếp theo).\n2. Khi bị cảnh báo, sinh viên chủ động đăng ký học lại/học bổ sung/học cải thiện (với điểm D) để thoát cảnh\nbáo.\n3. Sinh viên bị buộc thôi học nếu: (a) bị cảnh báo học tập 2 lần liên tiếp; (b) vượt thời gian học tập tối đa (khoản\n6 Điều 6); (c) bị kỷ luật do thi hộ/nhờ thi hộ lần 2, hoặc bị kỷ luật mức xóa tên; (d) được bảo lưu kết quả học\nphần đã đạt nếu trúng tuyển học lại; (e) hết hạn nghỉ học tạm thời mà không nhập học lại.",
+          "evidence_type": "rag_chunk",
+          "document_id": "vlu-se-k30-training-regulation",
+          "title": "Quy chế đào tạo",
+          "page_number": 7,
+          "source_url": "https://vhub.vlu.edu.vn/quy-che-dao-tao",
+          "provenance_type": "derived_from_official_web",
+          "program": null,
+          "cohort": null,
+          "version": null,
+          "effective_date": null,
+          "relevance_score": 0.5379458069801331,
+          "structured_fields": null
+        },
+        {
+          "content": "độ năm học xác định theo số tín chỉ tích lũy (N) so với số tín chỉ trung bình một năm học chuẩn (M =\ntổng tín chỉ CTĐT / số năm chuẩn toàn khóa, làm tròn số nguyên): năm 1 (N1<M); năm 2 (M≤N2<2M); năm 3\n(2M≤N3<3M); năm 4 trở lên theo công thức tương tự tùy thời gian đào tạo 4/5/6 năm.\n2. Học bổng học tập xét theo tiến độ chuẩn và tín chỉ tích lũy tối thiểu Mi = M[(i–1)+90%] cho năm học thứ i\n(i≥1); năm cuối tính trên số tín chỉ thực tế còn lại.\n3. Học bổng xét mỗi năm 1 lần; không đủ tín chỉ tối thiểu thì mất quyền xét học bổng năm đó.\n4. Điểm trung bình tích lũy xét học bổng tính theo thang 4, chỉ lấy điểm lần đầu (không dùng điểm lần 2/học cải\nthiện).\n5. Trường ban hành quy định riêng hướng dẫn chi tiết chính sách học bổng học tập.\nĐiều 25. Xử lý kết quả học tập theo tín chỉ",
+          "evidence_type": "rag_chunk",
+          "document_id": "vlu-se-k30-training-regulation",
+          "title": "Quy chế đào tạo",
+          "page_number": 7,
+          "source_url": "https://vhub.vlu.edu.vn/quy-che-dao-tao",
+          "provenance_type": "derived_from_official_web",
+          "program": null,
+          "cohort": null,
+          "version": null,
+          "effective_date": null,
+          "relevance_score": 0.535214364528656,
+          "structured_fields": null
+        },
+        {
+          "content": "trực tiếp/trực tuyến; một tín chỉ thực hành = 30 giờ hướng dẫn thực\nhành/thí nghiệm/mô phỏng/đồ án;\nb) Đối với hoạt động ngoài lớp học (thực hành tại cơ sở, kiến tập, thực tập, đi tour, thực địa): một tín chỉ = 45–\n50 giờ;\nc) Khối lượng giờ chuẩn của khóa luận/đồ án tốt nghiệp: 45 giờ cho một tín chỉ.\n2. Khối lượng tín chỉ tích lũy là tổng số tín chỉ của các học phần sinh viên đã đạt theo yêu cầu CTĐT.\nĐiều 5. Thang điểm\n1. Có 3 loại thang điểm: thang điểm 10 (đánh giá điểm thành phần); thang điểm chữ (in trong bảng điểm để\ntham khảo); thang điểm 4 (tính điểm trung bình học kỳ/năm học/tích lũy, xử lý học vụ, xếp loại học lực và xếp\nloại tốt nghiệp).\n2. Các thang điểm được phân nhiều mức (làm nhuyễn) để quy đổi thuận tiện, phù hợp với vận hành và phần\nmềm quản lý đào tạo.",
+          "evidence_type": "rag_chunk",
+          "document_id": "vlu-se-k30-training-regulation",
+          "title": "Quy chế đào tạo",
+          "page_number": 2,
+          "source_url": "https://vhub.vlu.edu.vn/quy-che-dao-tao",
+          "provenance_type": "derived_from_official_web",
+          "program": null,
+          "cohort": null,
+          "version": null,
+          "effective_date": null,
+          "relevance_score": 0.5237047076225281,
+          "structured_fields": null
+        }
+      ],
+      "qwen3_8b_answer": "Sinh viên được đăng ký tối đa **19 tín chỉ** trong một học kỳ theo quy định. [Nguồn 1]",
+      "qwen_primary_cause": "B",
+      "qwen_manual_review": "Evidence contains both <=3/2 standard semester workload and <=19 credits; Qwen answer omits the 3/2 condition.",
+      "gemini_answer": null,
+      "gemini_fact_coverage": null,
+      "gemini_comparison_status": "not_available_no_accepted_gemini_answer",
+      "gemini_manual_review": "Comparison pending: no accepted Gemini output in this incomplete run."
+    },
+    {
+      "id": "ans-rag-16",
+      "question": "Học phần học trước khác học phần tiên quyết ở điểm nào?",
+      "expected_facts": [
+        {
+          "fact": "Học trước có thể chưa đạt",
+          "acceptable_phrases": [
+            "có thể chưa đạt"
+          ]
+        }
+      ],
+      "retrieved_evidence": [
+        {
+          "content": "cuối khóa, khóa luận/đồ án tốt nghiệp); học phần thuần thực hành/đồ án theo module có thể là 01 tín chỉ. Mỗi\nhọc phần được mã hóa bằng một mã riêng, thống nhất quản lý bởi Phòng Đào tạo.\n2. Các loại học phần:\na) Học phần bắt buộc: chứa nội dung kiến thức chính yếu, sinh viên bắt buộc phải tích lũy;\nb) Học phần tự chọn: chứa nội dung kiến thức cần thiết nhưng sinh viên được tự chọn;\nc) Phân loại thêm gồm:\nc1) Học phần tiên quyết: học phần A là tiên quyết của B khi sinh viên phải học và đạt A mới được đăng ký B;\nc2) Học phần học trước, học sau: học phần A là học trước của B khi sinh viên cần học xong A (có thể chưa đạt)\nmới được đăng ký B;\nc3) Học phần song hành: điều kiện để đăng ký B là đã đăng ký A, có thể học cùng học kỳ hoặc các học kỳ sau;",
+          "evidence_type": "rag_chunk",
+          "document_id": "vlu-se-k30-training-regulation",
+          "title": "Quy chế đào tạo",
+          "page_number": 2,
+          "source_url": "https://vhub.vlu.edu.vn/quy-che-dao-tao",
+          "provenance_type": "derived_from_official_web",
+          "program": null,
+          "cohort": null,
+          "version": null,
+          "effective_date": null,
+          "relevance_score": 0.5819344520568848,
+          "structured_fields": null
+        },
+        {
+          "content": "học, học phần: là một tập hợp hoạt động giảng dạy và học tập được thiết kế nhằm thực hiện một số mục\ntiêu học tập cụ thể. Một học phần thường có khối lượng từ 2 đến 4 tín chỉ (trừ các học phần đặc thù như thực tập",
+          "evidence_type": "rag_chunk",
+          "document_id": "vlu-se-k30-training-regulation",
+          "title": "Quy chế đào tạo",
+          "page_number": 1,
+          "source_url": "https://vhub.vlu.edu.vn/quy-che-dao-tao",
+          "provenance_type": "derived_from_official_web",
+          "program": null,
+          "cohort": null,
+          "version": null,
+          "effective_date": null,
+          "relevance_score": 0.5726568102836609,
+          "structured_fields": null
+        },
+        {
+          "content": "phần song hành: điều kiện để đăng ký B là đã đăng ký A, có thể học cùng học kỳ hoặc các học kỳ sau;\nc4) Học phần tương đương: một hoặc nhóm học phần được phép tích lũy thay cho một hoặc nhóm học phần\nkhác trong CTĐT, khi đáp ứng yêu cầu cơ bản về nội dung và thời lượng;\nc5) Học phần thay thế: dùng để thay thế học phần không còn giảng dạy, phải có cùng số tín chỉ và đóng góp\nCĐR tương đương.\nĐiều 4. Tín chỉ\n1. Tín chỉ là đơn vị tính khối lượng học tập của một học phần và khối lượng tích lũy của sinh viên. Một tín chỉ\ntương đương 50 giờ học tập định mức (bao gồm nghe giảng, học có hướng dẫn, tự học, nghiên cứu, trải nghiệm,\nkiểm tra đánh giá).\na) Một tín chỉ lý thuyết = 15 giờ giảng trực tiếp/trực tuyến; một tín chỉ thực hành = 30 giờ hướng dẫn thực\nhành/thí nghiệm/mô phỏng/đồ án;",
+          "evidence_type": "rag_chunk",
+          "document_id": "vlu-se-k30-training-regulation",
+          "title": "Quy chế đào tạo",
+          "page_number": 2,
+          "source_url": "https://vhub.vlu.edu.vn/quy-che-dao-tao",
+          "provenance_type": "derived_from_official_web",
+          "program": null,
+          "cohort": null,
+          "version": null,
+          "effective_date": null,
+          "relevance_score": 0.4486628770828247,
+          "structured_fields": null
+        },
+        {
+          "content": "điều kiện tiên quyết/học trước-học sau, tài liệu học tập, mục tiêu, CĐR và ma trận, nội dung tóm tắt\nvà từng chương, phương pháp giảng dạy và hình thức đánh giá, lịch trình giảng dạy, điều kiện nguồn lực.\n2. ĐCCT giảng dạy trong học kỳ (đề cương thực hiện) phải được Trưởng bộ môn, Trưởng khoa phê duyệt\nchuyên môn và Hiệu trưởng phê duyệt quản lý; lưu trữ tại khoa và Phòng Đào tạo.\n3. Trường hợp nhiều giảng viên cùng dạy một học phần cho nhiều lớp, bộ môn phải thống nhất nội dung và cách\ntriển khai ĐCCT, kể cả với giảng viên thỉnh giảng.\nĐiều 11. Xây dựng, rà soát và quản lý chương trình đào tạo\n1. Mở ngành đào tạo mới thực hiện theo quy trình thống nhất toàn Trường và quy định của Bộ GDĐT.",
+          "evidence_type": "rag_chunk",
+          "document_id": "vlu-se-k30-training-regulation",
+          "title": "Quy chế đào tạo",
+          "page_number": 3,
+          "source_url": "https://vhub.vlu.edu.vn/quy-che-dao-tao",
+          "provenance_type": "derived_from_official_web",
+          "program": null,
+          "cohort": null,
+          "version": null,
+          "effective_date": null,
+          "relevance_score": 0.4258168935775757,
+          "structured_fields": null
+        },
+        {
+          "content": "nghỉ học tạm thời nhập học lại: làm thủ tục trước ngày đăng ký học phần của học kỳ mới ít\nnhất 1 tuần.\n3. Trách nhiệm của sinh viên: giữ gìn tài sản/dịch vụ Trường cấp; sử dụng email do Trường cấp để theo dõi\nthông báo, thời khóa biểu, lịch thi, điểm, học phí; thực hiện đầy đủ nghĩa vụ khác (nắm quy chế, đóng học phí\nđúng hạn, bảo mật tài khoản...).\nĐiều 14. Phương thức tổ chức đào tạo\n1. Trường tổ chức đào tạo theo học kỳ, năm học, khóa học; một năm học tính từ đầu tháng 9 đến cuối tháng 8\nnăm sau.\n2. Tất cả các ngành áp dụng đào tạo theo tín chỉ:\na) Sinh viên không đạt học phần bắt buộc phải học lại, học học phần tương đương, hoặc học phần thay thế nếu\nhọc phần cũ không còn giảng dạy;\nb) Sinh viên không đạt học phần tự chọn phải học lại hoặc chọn học phần tự chọn khác cùng nhóm.",
+          "evidence_type": "rag_chunk",
+          "document_id": "vlu-se-k30-training-regulation",
+          "title": "Quy chế đào tạo",
+          "page_number": 4,
+          "source_url": "https://vhub.vlu.edu.vn/quy-che-dao-tao",
+          "provenance_type": "derived_from_official_web",
+          "program": null,
+          "cohort": null,
+          "version": null,
+          "effective_date": null,
+          "relevance_score": 0.4212902784347534,
+          "structured_fields": null
+        }
+      ],
+      "qwen3_8b_answer": "Học phần tiên quyết yêu cầu sinh viên **phải học và đạt kết quả** học phần A trước khi đăng ký học phần B. Trong khi đó, học phần học trước chỉ yêu cầu sinh viên **đã học xong** học phần A (không nhất thiết phải đạt) mới được đăng ký B.  \n\n[Nguồn 1]",
+      "qwen_primary_cause": "A",
+      "qwen_manual_review": "Answer says 'không nhất thiết phải đạt', semantically matching 'có thể chưa đạt'; exact phrase matching misses it.",
+      "gemini_answer": null,
+      "gemini_fact_coverage": null,
+      "gemini_comparison_status": "not_available_no_accepted_gemini_answer",
+      "gemini_manual_review": "Comparison pending: no accepted Gemini output in this incomplete run."
+    }
+  ]
+}

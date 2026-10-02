@@ -1,68 +1,223 @@
-# ==========================================
-# 1. Môi trường & Bí mật (Secrets)
-# ==========================================
+# =========================================================
+# 1. ENVIRONMENT / SECRETS
+# =========================================================
+
 .env
 .env.*
 !.env.example
+
 frontend/.env
 frontend/.env.local
 frontend/.env.*
 !frontend/.env.example
 
-# ==========================================
-# 2. Dependencies & Build Artifacts
-# ==========================================
-node_modules/
-frontend/node_modules/
-frontend/dist/
-dist/
-build/
+
+# =========================================================
+# 2. PYTHON
+# =========================================================
+
 .venv/
 venv/
+
 __pycache__/
 *.py[cod]
-*.log
-.DS_Store
-.idea/
-.vscode/
+*.pyo
+*.pyd
 
-# ==========================================
-# 3. LOẠI BỎ TOÀN BỘ TESTS & PHÉP ĐO (BENCHMARKS)
-# ==========================================
-# Python test & coverage
-tests/
-test/
-__tests__/
-*.test.*
-*.spec.*
 .pytest_cache/
 .pytest_tmp*/
 .coverage
+coverage.xml
 htmlcov/
 
-# Loại bỏ toàn bộ thư mục evaluation & benchmark kết quả
-data/evaluation/
+*.egg-info/
+.eggs/
 
-# ==========================================
-# 4. DỮ LIỆU THÔ VÀ VECTOR STORE
-# ==========================================
-data/raw/
+.mypy_cache/
+.ruff_cache/
+
+
+# =========================================================
+# 3. NODE / FRONTEND
+# =========================================================
+
+node_modules/
+frontend/node_modules/
+
+frontend/dist/
+dist/
+build/
+
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+
+# =========================================================
+# 4. IDE / OS / TEMP FILES
+# =========================================================
+
+.vscode/
+.idea/
+
+.DS_Store
+Thumbs.db
+
+*.log
+*.tmp
+*.temp
+*.bak
+*.swp
+
+tmp/
+.temp/
+
+
+# =========================================================
+# 5. INTERNAL CODEX / AGENT FILES
+# =========================================================
+
+.agents/
+AGENTS.md
+
+
+# =========================================================
+# 6. RAW DATA
+# =========================================================
+# Không commit PDF/DOCX/TXT nguồn lớn.
+# Provenance và source URL được quản lý qua manifest/docs.
+
+data/raw/**/*.pdf
+data/raw/**/*.docx
+data/raw/**/*.txt
+
+# Giữ structured CSV nhỏ nếu cần cho reproducibility.
+# Ví dụ:
+# data/raw/software-engineering/curriculum/*.csv
+
+
+# =========================================================
+# 7. PROCESSED / GENERATED DATA
+# =========================================================
+
 data/processed/*
 !data/processed/.gitkeep
+
+
+# =========================================================
+# 8. VECTOR DATABASE
+# =========================================================
+
 data/vector_store/*
 !data/vector_store/.gitkeep
 
-# ==========================================
-# 5. TÀI LIỆU VÀ FILE .MD (CHỈ GIỮ LẠI README.MD)
-# ==========================================
-# Bỏ thư mục agent / docs nội bộ
-.agents/
-AGENTS.md
-docs/
 
-# Bỏ tất cả các file .md ở mọi cấp thư mục
-**/*.md
-*.md
+# =========================================================
+# 9. EVALUATION RESULTS
+# =========================================================
+# Ignore kết quả sinh tự động mặc định.
+# Sau đó whitelist các baseline/artifact quan trọng.
 
-# NGOẠI LỆ: Chỉ giữ lại duy nhất README.md ở thư mục gốc để hướng dẫn chạy
-!README.md
+data/evaluation/results/*
+!data/evaluation/results/.gitkeep
+
+# -------------------------
+# Baseline retrieval/routing
+# -------------------------
+
+!data/evaluation/results/baseline_retrieval_results.json
+!data/evaluation/results/baseline_routing_results.json
+!data/evaluation/results/baseline_answer_results.json
+
+# -------------------------
+# Phase 4.5
+# -------------------------
+
+!data/evaluation/results/retrieval_regression_phase45.json
+
+# -------------------------
+# Phase 4.6
+# -------------------------
+
+!data/evaluation/results/phase46_routing_original_results.json
+!data/evaluation/results/phase46_routing_paraphrase_results.json
+!data/evaluation/results/phase46_answer_results.json
+!data/evaluation/results/retrieval_regression_phase46.json
+
+# -------------------------
+# Phase 4.7
+# -------------------------
+
+!data/evaluation/results/phase47_generation_budget_experiment.json
+!data/evaluation/results/phase47_answer_results.json
+!data/evaluation/results/phase47_routing_regression.json
+!data/evaluation/results/retrieval_regression_phase47.json
+
+# -------------------------
+# Phase 4.8
+# -------------------------
+
+!data/evaluation/results/phase48_generation_benchmark.json
+!data/evaluation/results/phase48_answer_results.json
+!data/evaluation/results/phase48_qwen3_8b_answer_results.json
+!data/evaluation/results/phase48_routing_regression.json
+!data/evaluation/results/retrieval_regression_phase48.json
+
+# -------------------------
+# Phase 4.9
+# -------------------------
+
+!data/evaluation/results/phase49_gemini_generation_benchmark.json
+!data/evaluation/results/phase49_gemini_answer_results.json
+!data/evaluation/results/phase49_weak_case_comparison.json
+!data/evaluation/results/phase49_routing_regression.json
+!data/evaluation/results/retrieval_regression_phase49.json
+
+# -------------------------
+# Phase 4.9.1
+# -------------------------
+
+!data/evaluation/results/phase491_gemini_generation_benchmark.json
+!data/evaluation/results/phase491_gemini_citation_clarification_benchmark.json
+!data/evaluation/results/phase491_gemini_answer_results.json
+!data/evaluation/results/phase491_routing_regression.json
+!data/evaluation/results/retrieval_regression_phase491.json
+
+# -------------------------
+# Phase 5
+# -------------------------
+
+!data/evaluation/results/phase5_api_smoke_results.json
+
+
+# =========================================================
+# 10. KEEP EVALUATION DATASETS
+# =========================================================
+# Không ignore toàn bộ data/evaluation/.
+# Các dataset evaluation nên được commit.
+
+# Ví dụ giữ:
+# data/evaluation/retrieval_questions.json
+# data/evaluation/routing_questions.json
+# data/evaluation/answer_questions.json
+# data/evaluation/generation_questions_phase48.json
+
+
+# =========================================================
+# 11. DOCUMENTATION
+# =========================================================
+# Giữ README và docs/ vì rất quan trọng cho đồ án.
+# Không ignore *.md toàn cục.
+
+# README.md
+# docs/
+
+
+# =========================================================
+# 12. OPTIONAL LOCAL EXPORTS
+# =========================================================
+
+exports/
+output/
+outputs/
