@@ -1,0 +1,3426 @@
+{
+  "schema_version": 1,
+  "evaluation_name": "Phase 4.5 live answer-quality baseline",
+  "generated_at_utc": "2026-10-13T06:11:47.393587+00:00",
+  "transport": "real_HTTP_TCP",
+  "formal_full_dataset": true,
+  "dataset_sha256": "e67847bf7a4207b1019ed3bea4fd4e8a53bc4546c04810039629d02830ce4398",
+  "configuration": {
+    "api_origin": "http://127.0.0.1:8000",
+    "expected_provider": "gemini",
+    "expected_model": "gemini-3.1-flash-lite",
+    "client_timeout_seconds": 240,
+    "embedding_model": "qwen3-embedding:0.6b",
+    "retrieval_top_k": 5,
+    "collection": "vlu_software_engineering",
+    "chunk_size": 800,
+    "chunk_overlap": 100,
+    "context_tokens": 4000,
+    "output_tokens": 768,
+    "source_sha256": {
+      "vlu-se-k30-training-regulation": "22e73f5ef3e9403692e67d3eebcc847a59c4c8739ade28b710bd2b7c3dfa3e34",
+      "vlu-se-k30-gpa-regulation": "b2d9732077befe85992ed896969c6bc79f76f2b7bde57a976e90246fb5c81dc5",
+      "vlu-se-k30-graduation-requirements": "b4f81c5dd35218b80fd14acabc4a30c77013939546e61f5f96fa04ff762e024c",
+      "vlu-se-k30-curriculum": "e64b928bf9539f31b4781663a55a1a04d5ed726ed77dbcb55f44edc6f8b1ac3e",
+      "vlu-grade-conversion-table": "77dbb806b77305df229f4b3952b8c0d0316de3ffe60085047cab0c7321daaafb"
+    },
+    "manifest_sha256": "1f3f2b1577de47082755ff1779af507494baae41f31f3b2b5bbe529e3d660aa0"
+  },
+  "limitations": [
+    "HTTP response confirms provider, not model; model must be attested by backend launch/configuration.",
+    "Local cited-page oracle is not the actual selected retrieval chunks; no debug endpoint introduced.",
+    "Literal fact and value checks do not prove complete semantic faithfulness."
+  ],
+  "cases": [
+    {
+      "id": "ans-curr-01",
+      "category": "curriculum_semester",
+      "question": "71SEDE40064 học ở học kỳ nào và có bao nhiêu tín chỉ?",
+      "expected_route": "STRUCTURED_CURRICULUM",
+      "expected_facts": [
+        {
+          "fact": "Mã học phần 71SEDE40064",
+          "acceptable_phrases": [
+            "71SEDE40064"
+          ]
+        },
+        {
+          "fact": "Kiến trúc và thiết kế phần mềm",
+          "acceptable_phrases": [
+            "Kiến trúc và thiết kế phần mềm"
+          ]
+        },
+        {
+          "fact": "Học kỳ 6",
+          "acceptable_phrases": [
+            "Học kỳ 6"
+          ]
+        },
+        {
+          "fact": "4 tín chỉ",
+          "acceptable_phrases": [
+            "4 tín chỉ"
+          ]
+        }
+      ],
+      "expected_source_document": "vlu-se-k30-curriculum",
+      "expected_page": null,
+      "expected_provenance": "derived_from_official_web",
+      "answerable": true,
+      "expected_refusal": false,
+      "notes": "Đối chiếu dòng 60 curriculum CSV.",
+      "http_status": 200,
+      "request_id": "9f21f838-9c5f-4dfe-9878-e5ed4ba2b436",
+      "actual_route": "STRUCTURED_CURRICULUM",
+      "provider": null,
+      "response_time_ms": 0.303,
+      "answer": "Kiến trúc và thiết kế phần mềm (71SEDE40064) thuộc Học kỳ 6, có 4 tín chỉ và là học phần Bắt Buộc. Học phần học trước: 71SERE40033, 71SESA30094. [Nguồn 1]",
+      "sources": [
+        {
+          "document_id": "vlu-se-k30-curriculum",
+          "title": "Chương trình đào tạo K30 - Kỹ thuật phần mềm",
+          "page_number": null,
+          "source_url": null,
+          "provenance_type": "derived_from_official_web",
+          "program": "Kỹ thuật phần mềm",
+          "cohort": "K30",
+          "version": "K30",
+          "effective_date": null
+        }
+      ],
+      "http_completed": true,
+      "error_category": null,
+      "overall_pass": true,
+      "route_correct": true,
+      "fact_coverage": 1.0,
+      "matched_facts": [
+        "Mã học phần 71SEDE40064",
+        "Kiến trúc và thiết kế phần mềm",
+        "Học kỳ 6",
+        "4 tín chỉ"
+      ],
+      "citation_valid": true,
+      "citation_violations": [],
+      "citation_references": [
+        1
+      ],
+      "refused": false,
+      "refusal_correct": true,
+      "provider_correct": true,
+      "unsupported_concrete_values": [],
+      "hallucinated": false,
+      "cleanliness_violations": [],
+      "llm_called": false,
+      "latency_ms": 27.4,
+      "thinking_leakage": false,
+      "system_prompt_leakage": false,
+      "raw_context_leakage": false,
+      "failure_causes": [],
+      "concrete_value_check_scope": "cited_local_pages_or_structured_csv_not_selected_chunks"
+    },
+    {
+      "id": "ans-curr-02",
+      "category": "curriculum_prior_course",
+      "question": "Môn Kiến trúc và thiết kế phần mềm học trước những môn nào?",
+      "expected_route": "STRUCTURED_CURRICULUM",
+      "expected_facts": [
+        {
+          "fact": "71SERE40033",
+          "acceptable_phrases": [
+            "71SERE40033"
+          ]
+        },
+        {
+          "fact": "71SESA30094",
+          "acceptable_phrases": [
+            "71SESA30094"
+          ]
+        }
+      ],
+      "expected_source_document": "vlu-se-k30-curriculum",
+      "expected_page": null,
+      "expected_provenance": "derived_from_official_web",
+      "answerable": true,
+      "expected_refusal": false,
+      "notes": "Hai học phần học trước trong curriculum CSV.",
+      "http_status": 200,
+      "request_id": "4966e755-9418-4eb2-aae2-fb1c7a9df5e2",
+      "actual_route": "STRUCTURED_CURRICULUM",
+      "provider": null,
+      "response_time_ms": 0.328,
+      "answer": "Kiến trúc và thiết kế phần mềm (71SEDE40064) thuộc Học kỳ 6, có 4 tín chỉ và là học phần Bắt Buộc. Học phần học trước: 71SERE40033, 71SESA30094. [Nguồn 1]",
+      "sources": [
+        {
+          "document_id": "vlu-se-k30-curriculum",
+          "title": "Chương trình đào tạo K30 - Kỹ thuật phần mềm",
+          "page_number": null,
+          "source_url": null,
+          "provenance_type": "derived_from_official_web",
+          "program": "Kỹ thuật phần mềm",
+          "cohort": "K30",
+          "version": "K30",
+          "effective_date": null
+        }
+      ],
+      "http_completed": true,
+      "error_category": null,
+      "overall_pass": true,
+      "route_correct": true,
+      "fact_coverage": 1.0,
+      "matched_facts": [
+        "71SERE40033",
+        "71SESA30094"
+      ],
+      "citation_valid": true,
+      "citation_violations": [],
+      "citation_references": [
+        1
+      ],
+      "refused": false,
+      "refusal_correct": true,
+      "provider_correct": true,
+      "unsupported_concrete_values": [],
+      "hallucinated": false,
+      "cleanliness_violations": [],
+      "llm_called": false,
+      "latency_ms": 4.663,
+      "thinking_leakage": false,
+      "system_prompt_leakage": false,
+      "raw_context_leakage": false,
+      "failure_causes": [],
+      "concrete_value_check_scope": "cited_local_pages_or_structured_csv_not_selected_chunks"
+    },
+    {
+      "id": "ans-curr-03",
+      "category": "curriculum_credits",
+      "question": "Mã 71SEWE40014 có bao nhiêu tín chỉ?",
+      "expected_route": "STRUCTURED_CURRICULUM",
+      "expected_facts": [
+        {
+          "fact": "71SEWE40014",
+          "acceptable_phrases": [
+            "71SEWE40014"
+          ]
+        },
+        {
+          "fact": "Lập trình web",
+          "acceptable_phrases": [
+            "Lập trình web"
+          ]
+        },
+        {
+          "fact": "4 tín chỉ",
+          "acceptable_phrases": [
+            "4 tín chỉ"
+          ]
+        }
+      ],
+      "expected_source_document": "vlu-se-k30-curriculum",
+      "expected_page": null,
+      "expected_provenance": "derived_from_official_web",
+      "answerable": true,
+      "expected_refusal": false,
+      "notes": "Đối chiếu dòng 48 curriculum CSV.",
+      "http_status": 200,
+      "request_id": "189c4546-6715-4a3b-b703-f41d29485e24",
+      "actual_route": "STRUCTURED_CURRICULUM",
+      "provider": null,
+      "response_time_ms": 0.219,
+      "answer": "Lập trình web (71SEWE40014) thuộc Học kỳ 4, có 4 tín chỉ và là học phần Bắt Buộc. Học phần học trước: 71SEWE30034. [Nguồn 1]",
+      "sources": [
+        {
+          "document_id": "vlu-se-k30-curriculum",
+          "title": "Chương trình đào tạo K30 - Kỹ thuật phần mềm",
+          "page_number": null,
+          "source_url": null,
+          "provenance_type": "derived_from_official_web",
+          "program": "Kỹ thuật phần mềm",
+          "cohort": "K30",
+          "version": "K30",
+          "effective_date": null
+        }
+      ],
+      "http_completed": true,
+      "error_category": null,
+      "overall_pass": true,
+      "route_correct": true,
+      "fact_coverage": 1.0,
+      "matched_facts": [
+        "71SEWE40014",
+        "Lập trình web",
+        "4 tín chỉ"
+      ],
+      "citation_valid": true,
+      "citation_violations": [],
+      "citation_references": [
+        1
+      ],
+      "refused": false,
+      "refusal_correct": true,
+      "provider_correct": true,
+      "unsupported_concrete_values": [],
+      "hallucinated": false,
+      "cleanliness_violations": [],
+      "llm_called": false,
+      "latency_ms": 4.433,
+      "thinking_leakage": false,
+      "system_prompt_leakage": false,
+      "raw_context_leakage": false,
+      "failure_causes": [],
+      "concrete_value_check_scope": "cited_local_pages_or_structured_csv_not_selected_chunks"
+    },
+    {
+      "id": "ans-curr-04",
+      "category": "curriculum_elective",
+      "question": "Cầu lông thuộc nhóm tự chọn nào trong chương trình K30?",
+      "expected_route": "STRUCTURED_CURRICULUM",
+      "expected_facts": [
+        {
+          "fact": "71PEBA10052",
+          "acceptable_phrases": [
+            "71PEBA10052"
+          ]
+        },
+        {
+          "fact": "TC102",
+          "acceptable_phrases": [
+            "TC102"
+          ]
+        },
+        {
+          "fact": "Tự Chọn",
+          "acceptable_phrases": [
+            "Tự Chọn",
+            "Tự chọn"
+          ]
+        }
+      ],
+      "expected_source_document": "vlu-se-k30-curriculum",
+      "expected_page": null,
+      "expected_provenance": "derived_from_official_web",
+      "answerable": true,
+      "expected_refusal": false,
+      "notes": "Nhóm tự chọn thể chất trong curriculum CSV.",
+      "http_status": 200,
+      "request_id": "19036050-0ff6-4730-b4a4-0828f4c382bb",
+      "actual_route": "STRUCTURED_CURRICULUM",
+      "provider": null,
+      "response_time_ms": 0.253,
+      "answer": "Cầu lông (71PEBA10052) thuộc Học kỳ 2, có 2 tín chỉ và là học phần Tự Chọn. Nhóm tự chọn: TC102 (Chọn 2 / 28 tín chỉ). [Nguồn 1]",
+      "sources": [
+        {
+          "document_id": "vlu-se-k30-curriculum",
+          "title": "Chương trình đào tạo K30 - Kỹ thuật phần mềm",
+          "page_number": null,
+          "source_url": null,
+          "provenance_type": "derived_from_official_web",
+          "program": "Kỹ thuật phần mềm",
+          "cohort": "K30",
+          "version": "K30",
+          "effective_date": null
+        }
+      ],
+      "http_completed": true,
+      "error_category": null,
+      "overall_pass": true,
+      "route_correct": true,
+      "fact_coverage": 1.0,
+      "matched_facts": [
+        "71PEBA10052",
+        "TC102",
+        "Tự Chọn"
+      ],
+      "citation_valid": true,
+      "citation_violations": [],
+      "citation_references": [
+        1
+      ],
+      "refused": false,
+      "refusal_correct": true,
+      "provider_correct": true,
+      "unsupported_concrete_values": [],
+      "hallucinated": false,
+      "cleanliness_violations": [],
+      "llm_called": false,
+      "latency_ms": 5.409,
+      "thinking_leakage": false,
+      "system_prompt_leakage": false,
+      "raw_context_leakage": false,
+      "failure_causes": [],
+      "concrete_value_check_scope": "cited_local_pages_or_structured_csv_not_selected_chunks"
+    },
+    {
+      "id": "ans-curr-05",
+      "category": "curriculum_prerequisite",
+      "question": "Anh văn 2 (AV2) có học phần tiên quyết nào?",
+      "expected_route": "STRUCTURED_CURRICULUM",
+      "expected_facts": [
+        {
+          "fact": "71ENG210023",
+          "acceptable_phrases": [
+            "71ENG210023"
+          ]
+        },
+        {
+          "fact": "71ENG110013",
+          "acceptable_phrases": [
+            "71ENG110013"
+          ]
+        }
+      ],
+      "expected_source_document": "vlu-se-k30-curriculum",
+      "expected_page": null,
+      "expected_provenance": "derived_from_official_web",
+      "answerable": true,
+      "expected_refusal": false,
+      "notes": "Prerequisite exact trong curriculum CSV.",
+      "http_status": 200,
+      "request_id": "532f492b-983d-427c-acf5-1452a0bfd944",
+      "actual_route": "STRUCTURED_CURRICULUM",
+      "provider": null,
+      "response_time_ms": 0.332,
+      "answer": "Anh văn 2 (AV2) (71ENG210023) thuộc Học kỳ 2, có 3 tín chỉ và là học phần Bắt Buộc. Học phần tiên quyết: 71ENG110013. [Nguồn 1]",
+      "sources": [
+        {
+          "document_id": "vlu-se-k30-curriculum",
+          "title": "Chương trình đào tạo K30 - Kỹ thuật phần mềm",
+          "page_number": null,
+          "source_url": null,
+          "provenance_type": "derived_from_official_web",
+          "program": "Kỹ thuật phần mềm",
+          "cohort": "K30",
+          "version": "K30",
+          "effective_date": null
+        }
+      ],
+      "http_completed": true,
+      "error_category": null,
+      "overall_pass": true,
+      "route_correct": true,
+      "fact_coverage": 1.0,
+      "matched_facts": [
+        "71ENG210023",
+        "71ENG110013"
+      ],
+      "citation_valid": true,
+      "citation_violations": [],
+      "citation_references": [
+        1
+      ],
+      "refused": false,
+      "refusal_correct": true,
+      "provider_correct": true,
+      "unsupported_concrete_values": [],
+      "hallucinated": false,
+      "cleanliness_violations": [],
+      "llm_called": false,
+      "latency_ms": 4.734,
+      "thinking_leakage": false,
+      "system_prompt_leakage": false,
+      "raw_context_leakage": false,
+      "failure_causes": [],
+      "concrete_value_check_scope": "cited_local_pages_or_structured_csv_not_selected_chunks"
+    },
+    {
+      "id": "ans-curr-06",
+      "category": "curriculum_course_type",
+      "question": "Môn Lập trình web là bắt buộc hay tự chọn?",
+      "expected_route": "STRUCTURED_CURRICULUM",
+      "expected_facts": [
+        {
+          "fact": "Lập trình web",
+          "acceptable_phrases": [
+            "Lập trình web"
+          ]
+        },
+        {
+          "fact": "Bắt Buộc",
+          "acceptable_phrases": [
+            "Bắt Buộc",
+            "Bắt buộc"
+          ]
+        },
+        {
+          "fact": "71SEWE30034",
+          "acceptable_phrases": [
+            "71SEWE30034"
+          ]
+        }
+      ],
+      "expected_source_document": "vlu-se-k30-curriculum",
+      "expected_page": null,
+      "expected_provenance": "derived_from_official_web",
+      "answerable": true,
+      "expected_refusal": false,
+      "notes": "Loại môn và học trước từ curriculum CSV.",
+      "http_status": 200,
+      "request_id": "319cb4be-24d0-4489-a8f0-5b4ea4e71f5a",
+      "actual_route": "STRUCTURED_CURRICULUM",
+      "provider": null,
+      "response_time_ms": 0.3,
+      "answer": "Lập trình web (71SEWE40014) thuộc Học kỳ 4, có 4 tín chỉ và là học phần Bắt Buộc. Học phần học trước: 71SEWE30034. [Nguồn 1]",
+      "sources": [
+        {
+          "document_id": "vlu-se-k30-curriculum",
+          "title": "Chương trình đào tạo K30 - Kỹ thuật phần mềm",
+          "page_number": null,
+          "source_url": null,
+          "provenance_type": "derived_from_official_web",
+          "program": "Kỹ thuật phần mềm",
+          "cohort": "K30",
+          "version": "K30",
+          "effective_date": null
+        }
+      ],
+      "http_completed": true,
+      "error_category": null,
+      "overall_pass": true,
+      "route_correct": true,
+      "fact_coverage": 1.0,
+      "matched_facts": [
+        "Lập trình web",
+        "Bắt Buộc",
+        "71SEWE30034"
+      ],
+      "citation_valid": true,
+      "citation_violations": [],
+      "citation_references": [
+        1
+      ],
+      "refused": false,
+      "refusal_correct": true,
+      "provider_correct": true,
+      "unsupported_concrete_values": [],
+      "hallucinated": false,
+      "cleanliness_violations": [],
+      "llm_called": false,
+      "latency_ms": 4.208,
+      "thinking_leakage": false,
+      "system_prompt_leakage": false,
+      "raw_context_leakage": false,
+      "failure_causes": [],
+      "concrete_value_check_scope": "cited_local_pages_or_structured_csv_not_selected_chunks"
+    },
+    {
+      "id": "ans-curr-07",
+      "category": "curriculum_graduation_course",
+      "question": "Khóa luận tốt nghiệp trong CTĐT K30 có mấy tín chỉ và học trước môn nào?",
+      "expected_route": "STRUCTURED_CURRICULUM",
+      "expected_facts": [
+        {
+          "fact": "71SEGT41910",
+          "acceptable_phrases": [
+            "71SEGT41910"
+          ]
+        },
+        {
+          "fact": "10 tín chỉ",
+          "acceptable_phrases": [
+            "10 tín chỉ"
+          ]
+        },
+        {
+          "fact": "71SEGI40153",
+          "acceptable_phrases": [
+            "71SEGI40153"
+          ]
+        }
+      ],
+      "expected_source_document": "vlu-se-k30-curriculum",
+      "expected_page": null,
+      "expected_provenance": "derived_from_official_web",
+      "answerable": true,
+      "expected_refusal": false,
+      "notes": "Đối chiếu dòng 70 curriculum CSV.",
+      "http_status": 200,
+      "request_id": "f65c612a-aec8-4920-8b48-db04bcbd16c7",
+      "actual_route": "STRUCTURED_CURRICULUM",
+      "provider": null,
+      "response_time_ms": 0.331,
+      "answer": "Khóa luận tốt nghiệp (71SEGT41910) thuộc Học kỳ 8, có 10 tín chỉ và là học phần Bắt Buộc. Học phần học trước: 71SEGI40153. [Nguồn 1]",
+      "sources": [
+        {
+          "document_id": "vlu-se-k30-curriculum",
+          "title": "Chương trình đào tạo K30 - Kỹ thuật phần mềm",
+          "page_number": null,
+          "source_url": null,
+          "provenance_type": "derived_from_official_web",
+          "program": "Kỹ thuật phần mềm",
+          "cohort": "K30",
+          "version": "K30",
+          "effective_date": null
+        }
+      ],
+      "http_completed": true,
+      "error_category": null,
+      "overall_pass": true,
+      "route_correct": true,
+      "fact_coverage": 1.0,
+      "matched_facts": [
+        "71SEGT41910",
+        "10 tín chỉ",
+        "71SEGI40153"
+      ],
+      "citation_valid": true,
+      "citation_violations": [],
+      "citation_references": [
+        1
+      ],
+      "refused": false,
+      "refusal_correct": true,
+      "provider_correct": true,
+      "unsupported_concrete_values": [],
+      "hallucinated": false,
+      "cleanliness_violations": [],
+      "llm_called": false,
+      "latency_ms": 5.447,
+      "thinking_leakage": false,
+      "system_prompt_leakage": false,
+      "raw_context_leakage": false,
+      "failure_causes": [],
+      "concrete_value_check_scope": "cited_local_pages_or_structured_csv_not_selected_chunks"
+    },
+    {
+      "id": "ans-curr-08",
+      "category": "curriculum_prior_course",
+      "question": "Học phần 71SEGI40153 cần học trước những môn gì?",
+      "expected_route": "STRUCTURED_CURRICULUM",
+      "expected_facts": [
+        {
+          "fact": "Thực tập tốt nghiệp",
+          "acceptable_phrases": [
+            "Thực tập tốt nghiệp"
+          ]
+        },
+        {
+          "fact": "71SEBE40082",
+          "acceptable_phrases": [
+            "71SEBE40082"
+          ]
+        },
+        {
+          "fact": "71SETE40043",
+          "acceptable_phrases": [
+            "71SETE40043"
+          ]
+        }
+      ],
+      "expected_source_document": "vlu-se-k30-curriculum",
+      "expected_page": null,
+      "expected_provenance": "derived_from_official_web",
+      "answerable": true,
+      "expected_refusal": false,
+      "notes": "Kiểm tra hai phần tử đại diện trong danh sách sáu học phần học trước.",
+      "http_status": 200,
+      "request_id": "954151bf-7bce-4f22-aad9-481972d11395",
+      "actual_route": "STRUCTURED_CURRICULUM",
+      "provider": null,
+      "response_time_ms": 0.308,
+      "answer": "Thực tập tốt nghiệp (71SEGI40153) thuộc Học kỳ 7, có 3 tín chỉ và là học phần Bắt Buộc. Học phần học trước: 71SEBE40082, 71SEDE40064, 71SEOO30074, 71SEPM40073, 71SERE40033, 71SETE40043. [Nguồn 1]",
+      "sources": [
+        {
+          "document_id": "vlu-se-k30-curriculum",
+          "title": "Chương trình đào tạo K30 - Kỹ thuật phần mềm",
+          "page_number": null,
+          "source_url": null,
+          "provenance_type": "derived_from_official_web",
+          "program": "Kỹ thuật phần mềm",
+          "cohort": "K30",
+          "version": "K30",
+          "effective_date": null
+        }
+      ],
+      "http_completed": true,
+      "error_category": null,
+      "overall_pass": true,
+      "route_correct": true,
+      "fact_coverage": 1.0,
+      "matched_facts": [
+        "Thực tập tốt nghiệp",
+        "71SEBE40082",
+        "71SETE40043"
+      ],
+      "citation_valid": true,
+      "citation_violations": [],
+      "citation_references": [
+        1
+      ],
+      "refused": false,
+      "refusal_correct": true,
+      "provider_correct": true,
+      "unsupported_concrete_values": [],
+      "hallucinated": false,
+      "cleanliness_violations": [],
+      "llm_called": false,
+      "latency_ms": 5.426,
+      "thinking_leakage": false,
+      "system_prompt_leakage": false,
+      "raw_context_leakage": false,
+      "failure_causes": [],
+      "concrete_value_check_scope": "cited_local_pages_or_structured_csv_not_selected_chunks"
+    },
+    {
+      "id": "ans-curr-09",
+      "category": "curriculum_semester",
+      "question": "Nguyên lý lập trình được xếp vào học kỳ mấy?",
+      "expected_route": "STRUCTURED_CURRICULUM",
+      "expected_facts": [
+        {
+          "fact": "71SEPP10013",
+          "acceptable_phrases": [
+            "71SEPP10013"
+          ]
+        },
+        {
+          "fact": "Học kỳ 1",
+          "acceptable_phrases": [
+            "Học kỳ 1"
+          ]
+        },
+        {
+          "fact": "3 tín chỉ",
+          "acceptable_phrases": [
+            "3 tín chỉ"
+          ]
+        }
+      ],
+      "expected_source_document": "vlu-se-k30-curriculum",
+      "expected_page": null,
+      "expected_provenance": "derived_from_official_web",
+      "answerable": true,
+      "expected_refusal": false,
+      "notes": "Đối chiếu dòng 6 curriculum CSV.",
+      "http_status": 200,
+      "request_id": "2884bc41-0c74-4816-b7b4-51be516c6ab6",
+      "actual_route": "STRUCTURED_CURRICULUM",
+      "provider": null,
+      "response_time_ms": 0.312,
+      "answer": "Nguyên lý lập trình (71SEPP10013) thuộc Học kỳ 1, có 3 tín chỉ và là học phần Bắt Buộc. [Nguồn 1]",
+      "sources": [
+        {
+          "document_id": "vlu-se-k30-curriculum",
+          "title": "Chương trình đào tạo K30 - Kỹ thuật phần mềm",
+          "page_number": null,
+          "source_url": null,
+          "provenance_type": "derived_from_official_web",
+          "program": "Kỹ thuật phần mềm",
+          "cohort": "K30",
+          "version": "K30",
+          "effective_date": null
+        }
+      ],
+      "http_completed": true,
+      "error_category": null,
+      "overall_pass": true,
+      "route_correct": true,
+      "fact_coverage": 1.0,
+      "matched_facts": [
+        "71SEPP10013",
+        "Học kỳ 1",
+        "3 tín chỉ"
+      ],
+      "citation_valid": true,
+      "citation_violations": [],
+      "citation_references": [
+        1
+      ],
+      "refused": false,
+      "refusal_correct": true,
+      "provider_correct": true,
+      "unsupported_concrete_values": [],
+      "hallucinated": false,
+      "cleanliness_violations": [],
+      "llm_called": false,
+      "latency_ms": 4.288,
+      "thinking_leakage": false,
+      "system_prompt_leakage": false,
+      "raw_context_leakage": false,
+      "failure_causes": [],
+      "concrete_value_check_scope": "cited_local_pages_or_structured_csv_not_selected_chunks"
+    },
+    {
+      "id": "ans-curr-10",
+      "category": "curriculum_course_code",
+      "question": "Cho mình mã môn Kiểm thử phần mềm.",
+      "expected_route": "STRUCTURED_CURRICULUM",
+      "expected_facts": [
+        {
+          "fact": "71SETE40043",
+          "acceptable_phrases": [
+            "71SETE40043"
+          ]
+        },
+        {
+          "fact": "Kiểm thử phần mềm",
+          "acceptable_phrases": [
+            "Kiểm thử phần mềm"
+          ]
+        },
+        {
+          "fact": "71SEPT30023",
+          "acceptable_phrases": [
+            "71SEPT30023"
+          ]
+        }
+      ],
+      "expected_source_document": "vlu-se-k30-curriculum",
+      "expected_page": null,
+      "expected_provenance": "derived_from_official_web",
+      "answerable": true,
+      "expected_refusal": false,
+      "notes": "Mã và học phần học trước từ curriculum CSV.",
+      "http_status": 200,
+      "request_id": "a139f6f8-1a75-4f0c-abd5-29fe4672c283",
+      "actual_route": "STRUCTURED_CURRICULUM",
+      "provider": null,
+      "response_time_ms": 0.255,
+      "answer": "Kiểm thử phần mềm (71SETE40043) thuộc Học kỳ 5, có 3 tín chỉ và là học phần Bắt Buộc. Học phần học trước: 71SEPT30023. [Nguồn 1]",
+      "sources": [
+        {
+          "document_id": "vlu-se-k30-curriculum",
+          "title": "Chương trình đào tạo K30 - Kỹ thuật phần mềm",
+          "page_number": null,
+          "source_url": null,
+          "provenance_type": "derived_from_official_web",
+          "program": "Kỹ thuật phần mềm",
+          "cohort": "K30",
+          "version": "K30",
+          "effective_date": null
+        }
+      ],
+      "http_completed": true,
+      "error_category": null,
+      "overall_pass": true,
+      "route_correct": true,
+      "fact_coverage": 1.0,
+      "matched_facts": [
+        "71SETE40043",
+        "Kiểm thử phần mềm",
+        "71SEPT30023"
+      ],
+      "citation_valid": true,
+      "citation_violations": [],
+      "citation_references": [
+        1
+      ],
+      "refused": false,
+      "refusal_correct": true,
+      "provider_correct": true,
+      "unsupported_concrete_values": [],
+      "hallucinated": false,
+      "cleanliness_violations": [],
+      "llm_called": false,
+      "latency_ms": 4.408,
+      "thinking_leakage": false,
+      "system_prompt_leakage": false,
+      "raw_context_leakage": false,
+      "failure_causes": [],
+      "concrete_value_check_scope": "cited_local_pages_or_structured_csv_not_selected_chunks"
+    },
+    {
+      "id": "ans-grade-01",
+      "category": "grade_conversion",
+      "question": "8.5 quy đổi sang thang 4 là bao nhiêu?",
+      "expected_route": "STRUCTURED_GRADING",
+      "expected_facts": [
+        {
+          "fact": "8,5",
+          "acceptable_phrases": [
+            "8,5",
+            "8.5"
+          ]
+        },
+        {
+          "fact": "A",
+          "acceptable_phrases": [
+            "điểm chữ A"
+          ]
+        },
+        {
+          "fact": "3,40",
+          "acceptable_phrases": [
+            "3,40",
+            "3.40",
+            "3.4"
+          ]
+        }
+      ],
+      "expected_source_document": "vlu-grade-conversion-table",
+      "expected_page": null,
+      "expected_provenance": "unverified",
+      "answerable": true,
+      "expected_refusal": false,
+      "notes": "Dòng 16 grade CSV; nguồn unverified phải được cảnh báo.",
+      "http_status": 200,
+      "request_id": "3defaabb-05f6-452c-a5d5-520daad01ab0",
+      "actual_route": "STRUCTURED_GRADING",
+      "provider": null,
+      "response_time_ms": 0.176,
+      "answer": "Điểm 8.5 theo thang 10 tương ứng điểm chữ A và 3.4/4. Lưu ý: nguồn bảng quy đổi hiện chưa được xác minh độc lập. [Nguồn 1]",
+      "sources": [
+        {
+          "document_id": "vlu-grade-conversion-table",
+          "title": "Bảng quy đổi điểm thang 10 sang thang 4",
+          "page_number": null,
+          "source_url": null,
+          "provenance_type": "unverified",
+          "program": null,
+          "cohort": null,
+          "version": null,
+          "effective_date": null
+        }
+      ],
+      "http_completed": true,
+      "error_category": null,
+      "overall_pass": true,
+      "route_correct": true,
+      "fact_coverage": 1.0,
+      "matched_facts": [
+        "8,5",
+        "A",
+        "3,40"
+      ],
+      "citation_valid": true,
+      "citation_violations": [],
+      "citation_references": [
+        1
+      ],
+      "refused": false,
+      "refusal_correct": true,
+      "provider_correct": true,
+      "unsupported_concrete_values": [],
+      "hallucinated": false,
+      "cleanliness_violations": [],
+      "llm_called": false,
+      "latency_ms": 4.177,
+      "thinking_leakage": false,
+      "system_prompt_leakage": false,
+      "raw_context_leakage": false,
+      "failure_causes": [],
+      "concrete_value_check_scope": "cited_local_pages_or_structured_csv_not_selected_chunks"
+    },
+    {
+      "id": "ans-grade-02",
+      "category": "grade_conversion",
+      "question": "Điểm 7,0 ra điểm chữ gì và hệ 4 bao nhiêu?",
+      "expected_route": "STRUCTURED_GRADING",
+      "expected_facts": [
+        {
+          "fact": "7,0",
+          "acceptable_phrases": [
+            "7,0",
+            "7.0",
+            "Điểm 7"
+          ]
+        },
+        {
+          "fact": "B",
+          "acceptable_phrases": [
+            "điểm chữ B"
+          ]
+        },
+        {
+          "fact": "2,80",
+          "acceptable_phrases": [
+            "2,80",
+            "2.80",
+            "2.8"
+          ]
+        }
+      ],
+      "expected_source_document": "vlu-grade-conversion-table",
+      "expected_page": null,
+      "expected_provenance": "unverified",
+      "answerable": true,
+      "expected_refusal": false,
+      "notes": "Dòng 31 grade CSV.",
+      "http_status": 200,
+      "request_id": "e418060c-abcc-40d1-b6ff-576734c2b59d",
+      "actual_route": "STRUCTURED_GRADING",
+      "provider": null,
+      "response_time_ms": 0.248,
+      "answer": "Điểm 7 theo thang 10 tương ứng điểm chữ B và 2.8/4. Lưu ý: nguồn bảng quy đổi hiện chưa được xác minh độc lập. [Nguồn 1]",
+      "sources": [
+        {
+          "document_id": "vlu-grade-conversion-table",
+          "title": "Bảng quy đổi điểm thang 10 sang thang 4",
+          "page_number": null,
+          "source_url": null,
+          "provenance_type": "unverified",
+          "program": null,
+          "cohort": null,
+          "version": null,
+          "effective_date": null
+        }
+      ],
+      "http_completed": true,
+      "error_category": null,
+      "overall_pass": true,
+      "route_correct": true,
+      "fact_coverage": 1.0,
+      "matched_facts": [
+        "7,0",
+        "B",
+        "2,80"
+      ],
+      "citation_valid": true,
+      "citation_violations": [],
+      "citation_references": [
+        1
+      ],
+      "refused": false,
+      "refusal_correct": true,
+      "provider_correct": true,
+      "unsupported_concrete_values": [],
+      "hallucinated": false,
+      "cleanliness_violations": [],
+      "llm_called": false,
+      "latency_ms": 6.05,
+      "thinking_leakage": false,
+      "system_prompt_leakage": false,
+      "raw_context_leakage": false,
+      "failure_causes": [],
+      "concrete_value_check_scope": "cited_local_pages_or_structured_csv_not_selected_chunks"
+    },
+    {
+      "id": "ans-grade-03",
+      "category": "grade_conversion",
+      "question": "9,9 quy đổi chính xác được mấy điểm hệ 4?",
+      "expected_route": "STRUCTURED_GRADING",
+      "expected_facts": [
+        {
+          "fact": "9,9",
+          "acceptable_phrases": [
+            "9,9",
+            "9.9"
+          ]
+        },
+        {
+          "fact": "A+",
+          "acceptable_phrases": [
+            "A+"
+          ]
+        },
+        {
+          "fact": "3,96",
+          "acceptable_phrases": [
+            "3,96",
+            "3.96"
+          ]
+        }
+      ],
+      "expected_source_document": "vlu-grade-conversion-table",
+      "expected_page": null,
+      "expected_provenance": "unverified",
+      "answerable": true,
+      "expected_refusal": false,
+      "notes": "Dòng 2 grade CSV.",
+      "http_status": 200,
+      "request_id": "7e3e2c8a-284d-4a8d-95b6-6c7e0f5754a5",
+      "actual_route": "STRUCTURED_GRADING",
+      "provider": null,
+      "response_time_ms": 0.187,
+      "answer": "Điểm 9.9 theo thang 10 tương ứng điểm chữ A+ và 3.96/4. Lưu ý: nguồn bảng quy đổi hiện chưa được xác minh độc lập. [Nguồn 1]",
+      "sources": [
+        {
+          "document_id": "vlu-grade-conversion-table",
+          "title": "Bảng quy đổi điểm thang 10 sang thang 4",
+          "page_number": null,
+          "source_url": null,
+          "provenance_type": "unverified",
+          "program": null,
+          "cohort": null,
+          "version": null,
+          "effective_date": null
+        }
+      ],
+      "http_completed": true,
+      "error_category": null,
+      "overall_pass": true,
+      "route_correct": true,
+      "fact_coverage": 1.0,
+      "matched_facts": [
+        "9,9",
+        "A+",
+        "3,96"
+      ],
+      "citation_valid": true,
+      "citation_violations": [],
+      "citation_references": [
+        1
+      ],
+      "refused": false,
+      "refusal_correct": true,
+      "provider_correct": true,
+      "unsupported_concrete_values": [],
+      "hallucinated": false,
+      "cleanliness_violations": [],
+      "llm_called": false,
+      "latency_ms": 4.529,
+      "thinking_leakage": false,
+      "system_prompt_leakage": false,
+      "raw_context_leakage": false,
+      "failure_causes": [],
+      "concrete_value_check_scope": "cited_local_pages_or_structured_csv_not_selected_chunks"
+    },
+    {
+      "id": "ans-grade-04",
+      "category": "grade_conversion",
+      "question": "Điểm 5.0 thuộc điểm chữ nào theo bảng?",
+      "expected_route": "STRUCTURED_GRADING",
+      "expected_facts": [
+        {
+          "fact": "5,0",
+          "acceptable_phrases": [
+            "5,0",
+            "5.0",
+            "Điểm 5"
+          ]
+        },
+        {
+          "fact": "D",
+          "acceptable_phrases": [
+            "điểm chữ D"
+          ]
+        },
+        {
+          "fact": "2,00",
+          "acceptable_phrases": [
+            "2,00",
+            "2.00",
+            "2/4"
+          ]
+        }
+      ],
+      "expected_source_document": "vlu-grade-conversion-table",
+      "expected_page": null,
+      "expected_provenance": "unverified",
+      "answerable": true,
+      "expected_refusal": false,
+      "notes": "Dòng 51 grade CSV.",
+      "http_status": 200,
+      "request_id": "c62ed4ca-0f84-4e05-b851-b0bcb61e4c0b",
+      "actual_route": "STRUCTURED_GRADING",
+      "provider": null,
+      "response_time_ms": 0.193,
+      "answer": "Điểm 5 theo thang 10 tương ứng điểm chữ D và 2/4. Lưu ý: nguồn bảng quy đổi hiện chưa được xác minh độc lập. [Nguồn 1]",
+      "sources": [
+        {
+          "document_id": "vlu-grade-conversion-table",
+          "title": "Bảng quy đổi điểm thang 10 sang thang 4",
+          "page_number": null,
+          "source_url": null,
+          "provenance_type": "unverified",
+          "program": null,
+          "cohort": null,
+          "version": null,
+          "effective_date": null
+        }
+      ],
+      "http_completed": true,
+      "error_category": null,
+      "overall_pass": true,
+      "route_correct": true,
+      "fact_coverage": 1.0,
+      "matched_facts": [
+        "5,0",
+        "D",
+        "2,00"
+      ],
+      "citation_valid": true,
+      "citation_violations": [],
+      "citation_references": [
+        1
+      ],
+      "refused": false,
+      "refusal_correct": true,
+      "provider_correct": true,
+      "unsupported_concrete_values": [],
+      "hallucinated": false,
+      "cleanliness_violations": [],
+      "llm_called": false,
+      "latency_ms": 4.976,
+      "thinking_leakage": false,
+      "system_prompt_leakage": false,
+      "raw_context_leakage": false,
+      "failure_causes": [],
+      "concrete_value_check_scope": "cited_local_pages_or_structured_csv_not_selected_chunks"
+    },
+    {
+      "id": "ans-grade-05",
+      "category": "grade_conversion",
+      "question": "Điểm 4,5 tương ứng điểm chữ gì và bao nhiêu điểm hệ 4?",
+      "expected_route": "STRUCTURED_GRADING",
+      "expected_facts": [
+        {
+          "fact": "4,5",
+          "acceptable_phrases": [
+            "4,5",
+            "4.5"
+          ]
+        },
+        {
+          "fact": "F",
+          "acceptable_phrases": [
+            "điểm chữ F"
+          ]
+        },
+        {
+          "fact": "1,80",
+          "acceptable_phrases": [
+            "1,80",
+            "1.80",
+            "1.8"
+          ]
+        }
+      ],
+      "expected_source_document": "vlu-grade-conversion-table",
+      "expected_page": null,
+      "expected_provenance": "unverified",
+      "answerable": true,
+      "expected_refusal": false,
+      "notes": "Dòng 56 grade CSV.",
+      "http_status": 200,
+      "request_id": "9b45c286-1c43-4ea4-80eb-c6ed7013733b",
+      "actual_route": "STRUCTURED_GRADING",
+      "provider": null,
+      "response_time_ms": 0.235,
+      "answer": "Điểm 4.5 theo thang 10 tương ứng điểm chữ F và 1.8/4. Lưu ý: nguồn bảng quy đổi hiện chưa được xác minh độc lập. [Nguồn 1]",
+      "sources": [
+        {
+          "document_id": "vlu-grade-conversion-table",
+          "title": "Bảng quy đổi điểm thang 10 sang thang 4",
+          "page_number": null,
+          "source_url": null,
+          "provenance_type": "unverified",
+          "program": null,
+          "cohort": null,
+          "version": null,
+          "effective_date": null
+        }
+      ],
+      "http_completed": true,
+      "error_category": null,
+      "overall_pass": true,
+      "route_correct": true,
+      "fact_coverage": 1.0,
+      "matched_facts": [
+        "4,5",
+        "F",
+        "1,80"
+      ],
+      "citation_valid": true,
+      "citation_violations": [],
+      "citation_references": [
+        1
+      ],
+      "refused": false,
+      "refusal_correct": true,
+      "provider_correct": true,
+      "unsupported_concrete_values": [],
+      "hallucinated": false,
+      "cleanliness_violations": [],
+      "llm_called": false,
+      "latency_ms": 5.158,
+      "thinking_leakage": false,
+      "system_prompt_leakage": false,
+      "raw_context_leakage": false,
+      "failure_causes": [],
+      "concrete_value_check_scope": "cited_local_pages_or_structured_csv_not_selected_chunks"
+    },
+    {
+      "id": "ans-grade-06",
+      "category": "grade_conversion",
+      "question": "6,9 đổi ra GPA chính xác là bao nhiêu?",
+      "expected_route": "STRUCTURED_GRADING",
+      "expected_facts": [
+        {
+          "fact": "6,9",
+          "acceptable_phrases": [
+            "6,9",
+            "6.9"
+          ]
+        },
+        {
+          "fact": "C+",
+          "acceptable_phrases": [
+            "C+"
+          ]
+        },
+        {
+          "fact": "2,76",
+          "acceptable_phrases": [
+            "2,76",
+            "2.76"
+          ]
+        }
+      ],
+      "expected_source_document": "vlu-grade-conversion-table",
+      "expected_page": null,
+      "expected_provenance": "unverified",
+      "answerable": true,
+      "expected_refusal": false,
+      "notes": "Dòng 32 grade CSV.",
+      "http_status": 200,
+      "request_id": "141df6c8-f0cd-42e1-a593-ca1ea3dde800",
+      "actual_route": "STRUCTURED_GRADING",
+      "provider": null,
+      "response_time_ms": 0.179,
+      "answer": "Điểm 6.9 theo thang 10 tương ứng điểm chữ C+ và 2.76/4. Lưu ý: nguồn bảng quy đổi hiện chưa được xác minh độc lập. [Nguồn 1]",
+      "sources": [
+        {
+          "document_id": "vlu-grade-conversion-table",
+          "title": "Bảng quy đổi điểm thang 10 sang thang 4",
+          "page_number": null,
+          "source_url": null,
+          "provenance_type": "unverified",
+          "program": null,
+          "cohort": null,
+          "version": null,
+          "effective_date": null
+        }
+      ],
+      "http_completed": true,
+      "error_category": null,
+      "overall_pass": true,
+      "route_correct": true,
+      "fact_coverage": 1.0,
+      "matched_facts": [
+        "6,9",
+        "C+",
+        "2,76"
+      ],
+      "citation_valid": true,
+      "citation_violations": [],
+      "citation_references": [
+        1
+      ],
+      "refused": false,
+      "refusal_correct": true,
+      "provider_correct": true,
+      "unsupported_concrete_values": [],
+      "hallucinated": false,
+      "cleanliness_violations": [],
+      "llm_called": false,
+      "latency_ms": 4.816,
+      "thinking_leakage": false,
+      "system_prompt_leakage": false,
+      "raw_context_leakage": false,
+      "failure_causes": [],
+      "concrete_value_check_scope": "cited_local_pages_or_structured_csv_not_selected_chunks"
+    },
+    {
+      "id": "ans-rag-01",
+      "category": "graduation_requirements",
+      "question": "Sinh viên K30 cần đáp ứng bao nhiêu điều kiện bắt buộc để được xét công nhận tốt nghiệp?",
+      "expected_route": "RAG_REGULATION",
+      "expected_facts": [
+        {
+          "fact": "07 điều kiện bắt buộc",
+          "acceptable_phrases": [
+            "07 điều kiện",
+            "7 điều kiện"
+          ]
+        }
+      ],
+      "expected_source_document": "vlu-se-k30-graduation-requirements",
+      "expected_page": 1,
+      "expected_provenance": "derived_from_official_web",
+      "answerable": true,
+      "expected_refusal": false,
+      "notes": "Nhãn Phase 3.5 grad-01.",
+      "http_status": 200,
+      "request_id": "f93341af-e558-4cc4-9fe9-26edfcf6a311",
+      "actual_route": "RAG_REGULATION",
+      "provider": "gemini",
+      "response_time_ms": 3222.955,
+      "answer": "Chào bạn, đối với sinh viên khóa K30, để được xét công nhận tốt nghiệp, bạn cần đáp ứng đầy đủ 07 điều kiện bắt buộc sau đây [Nguồn 2]:\n\n1. Tích lũy đủ khối lượng học phần và tín chỉ theo chương trình đào tạo.\n2. Điểm trung bình tích lũy toàn khóa đạt từ mức Trung bình trở lên.\n3. Có chứng chỉ Giáo dục quốc phòng - an ninh.\n4. Có điểm đạt môn Giáo dục thể chất.\n5. Đạt chuẩn đầu ra của chương trình đào tạo.\n6. Không bị truy cứu trách nhiệm hình sự hoặc không đang trong thời gian bị kỷ luật từ mức đình chỉ học tập trở lên.\n7. Hoàn thiện đầy đủ hồ sơ sinh viên và hồ sơ tốt nghiệp theo quy định của Nhà trường.",
+      "sources": [
+        {
+          "document_id": "vlu-se-k30-training-regulation",
+          "title": "Quy chế đào tạo",
+          "page_number": 8,
+          "source_url": "https://vhub.vlu.edu.vn/quy-che-dao-tao",
+          "provenance_type": "derived_from_official_web",
+          "program": null,
+          "cohort": null,
+          "version": null,
+          "effective_date": null
+        },
+        {
+          "document_id": "vlu-se-k30-graduation-requirements",
+          "title": "Điều kiện tốt nghiệp",
+          "page_number": 1,
+          "source_url": null,
+          "provenance_type": "derived_from_official_web",
+          "program": "Kỹ thuật phần mềm",
+          "cohort": "K30",
+          "version": null,
+          "effective_date": null
+        },
+        {
+          "document_id": "vlu-se-k30-training-regulation",
+          "title": "Quy chế đào tạo",
+          "page_number": 6,
+          "source_url": "https://vhub.vlu.edu.vn/quy-che-dao-tao",
+          "provenance_type": "derived_from_official_web",
+          "program": null,
+          "cohort": null,
+          "version": null,
+          "effective_date": null
+        }
+      ],
+      "http_completed": true,
+      "error_category": null,
+      "overall_pass": true,
+      "route_correct": true,
+      "fact_coverage": 1.0,
+      "matched_facts": [
+        "07 điều kiện bắt buộc"
+      ],
+      "citation_valid": true,
+      "citation_violations": [],
+      "citation_references": [
+        2
+      ],
+      "refused": false,
+      "refusal_correct": true,
+      "provider_correct": true,
+      "unsupported_concrete_values": [],
+      "hallucinated": false,
+      "cleanliness_violations": [],
+      "llm_called": true,
+      "latency_ms": 3227.946,
+      "thinking_leakage": false,
+      "system_prompt_leakage": false,
+      "raw_context_leakage": false,
+      "failure_causes": [],
+      "concrete_value_check_scope": "cited_local_pages_or_structured_csv_not_selected_chunks"
+    },
+    {
+      "id": "ans-rag-02",
+      "category": "graduation_requirements",
+      "question": "GPA tích lũy tối thiểu để đủ điều kiện tốt nghiệp là bao nhiêu?",
+      "expected_route": "RAG_REGULATION",
+      "expected_facts": [
+        {
+          "fact": "GPA 2,00/4,00",
+          "acceptable_phrases": [
+            "2,00/4,00",
+            "2.00/4.00",
+            "2,00"
+          ]
+        },
+        {
+          "fact": "Từ mức Trung bình",
+          "acceptable_phrases": [
+            "Trung bình trở lên",
+            "mức Trung bình"
+          ]
+        }
+      ],
+      "expected_source_document": "vlu-se-k30-graduation-requirements",
+      "expected_page": 1,
+      "expected_provenance": "derived_from_official_web",
+      "answerable": true,
+      "expected_refusal": false,
+      "notes": "Nhãn Phase 3.5 grad-02.",
+      "http_status": 200,
+      "request_id": "e0946638-66a8-44bf-a5cb-fbcb85c19b93",
+      "actual_route": "RAG_REGULATION",
+      "provider": "gemini",
+      "response_time_ms": 1383.593,
+      "answer": "Chào bạn, để đủ điều kiện tốt nghiệp, điểm trung bình tích lũy toàn khóa (GPA) của bạn cần đạt từ mức Trung bình trở lên theo thang điểm 4, cụ thể là GPA tích lũy toàn khóa phải đạt từ 2,00/4,00 trở lên [Nguồn 1].",
+      "sources": [
+        {
+          "document_id": "vlu-se-k30-graduation-requirements",
+          "title": "Điều kiện tốt nghiệp",
+          "page_number": 1,
+          "source_url": null,
+          "provenance_type": "derived_from_official_web",
+          "program": "Kỹ thuật phần mềm",
+          "cohort": "K30",
+          "version": null,
+          "effective_date": null
+        },
+        {
+          "document_id": "vlu-se-k30-training-regulation",
+          "title": "Quy chế đào tạo",
+          "page_number": 8,
+          "source_url": "https://vhub.vlu.edu.vn/quy-che-dao-tao",
+          "provenance_type": "derived_from_official_web",
+          "program": null,
+          "cohort": null,
+          "version": null,
+          "effective_date": null
+        },
+        {
+          "document_id": "vlu-se-k30-gpa-regulation",
+          "title": "Quy định điểm và GPA",
+          "page_number": 1,
+          "source_url": null,
+          "provenance_type": "derived_from_official_web",
+          "program": null,
+          "cohort": null,
+          "version": null,
+          "effective_date": null
+        }
+      ],
+      "http_completed": true,
+      "error_category": null,
+      "overall_pass": true,
+      "route_correct": true,
+      "fact_coverage": 1.0,
+      "matched_facts": [
+        "GPA 2,00/4,00",
+        "Từ mức Trung bình"
+      ],
+      "citation_valid": true,
+      "citation_violations": [],
+      "citation_references": [
+        1
+      ],
+      "refused": false,
+      "refusal_correct": true,
+      "provider_correct": true,
+      "unsupported_concrete_values": [],
+      "hallucinated": false,
+      "cleanliness_violations": [],
+      "llm_called": true,
+      "latency_ms": 1388.739,
+      "thinking_leakage": false,
+      "system_prompt_leakage": false,
+      "raw_context_leakage": false,
+      "failure_causes": [],
+      "concrete_value_check_scope": "cited_local_pages_or_structured_csv_not_selected_chunks"
+    },
+    {
+      "id": "ans-rag-03",
+      "category": "graduation_requirements",
+      "question": "Điều kiện ngoại ngữ để nhận bằng tốt nghiệp của sinh viên K30 là gì?",
+      "expected_route": "RAG_REGULATION",
+      "expected_facts": [
+        {
+          "fact": "Chuẩn đầu ra ngoại ngữ",
+          "acceptable_phrases": [
+            "Chuẩn đầu ra Ngoại ngữ",
+            "chuẩn đầu ra ngoại ngữ"
+          ]
+        },
+        {
+          "fact": "B2/VSTEP bậc 4",
+          "acceptable_phrases": [
+            "B2",
+            "VSTEP bậc 4"
+          ]
+        }
+      ],
+      "expected_source_document": "vlu-se-k30-graduation-requirements",
+      "expected_page": 1,
+      "expected_provenance": "derived_from_official_web",
+      "answerable": true,
+      "expected_refusal": false,
+      "notes": "Nhãn Phase 3.5 grad-03.",
+      "http_status": 200,
+      "request_id": "845ecec4-1a59-4837-82b6-9452aa48e85e",
+      "actual_route": "RAG_REGULATION",
+      "provider": "gemini",
+      "response_time_ms": 1824.476,
+      "answer": "Chào bạn, đối với sinh viên khóa K30, điều kiện ngoại ngữ để nhận bằng tốt nghiệp như sau:\n\nBạn cần có chứng chỉ tiếng Anh theo quy định hoặc đạt kỳ thi đánh giá năng lực tiếng Anh đầu ra của Trường (trừ các ngành đặc thù không yêu cầu) [Nguồn 1] [Nguồn 2]. Đối với khóa K27 trở về sau, chuẩn đầu ra này tham chiếu mức B2/VSTEP bậc 4 hoặc IELTS tương đương [Nguồn 1].",
+      "sources": [
+        {
+          "document_id": "vlu-se-k30-graduation-requirements",
+          "title": "Điều kiện tốt nghiệp",
+          "page_number": 1,
+          "source_url": null,
+          "provenance_type": "derived_from_official_web",
+          "program": "Kỹ thuật phần mềm",
+          "cohort": "K30",
+          "version": null,
+          "effective_date": null
+        },
+        {
+          "document_id": "vlu-se-k30-training-regulation",
+          "title": "Quy chế đào tạo",
+          "page_number": 8,
+          "source_url": "https://vhub.vlu.edu.vn/quy-che-dao-tao",
+          "provenance_type": "derived_from_official_web",
+          "program": null,
+          "cohort": null,
+          "version": null,
+          "effective_date": null
+        }
+      ],
+      "http_completed": true,
+      "error_category": null,
+      "overall_pass": false,
+      "route_correct": true,
+      "fact_coverage": 0.5,
+      "matched_facts": [
+        "B2/VSTEP bậc 4"
+      ],
+      "citation_valid": true,
+      "citation_violations": [],
+      "citation_references": [
+        1,
+        2,
+        1
+      ],
+      "refused": false,
+      "refusal_correct": true,
+      "provider_correct": true,
+      "unsupported_concrete_values": [],
+      "hallucinated": false,
+      "cleanliness_violations": [],
+      "llm_called": true,
+      "latency_ms": 1830.439,
+      "thinking_leakage": false,
+      "system_prompt_leakage": false,
+      "raw_context_leakage": false,
+      "failure_causes": [
+        "llm_generation"
+      ],
+      "concrete_value_check_scope": "cited_local_pages_or_structured_csv_not_selected_chunks"
+    },
+    {
+      "id": "ans-rag-04",
+      "category": "graduation_requirements",
+      "question": "Trường hợp nào khiến hạng tốt nghiệp Xuất sắc hoặc Giỏi bị giảm một mức?",
+      "expected_route": "RAG_REGULATION",
+      "expected_facts": [
+        {
+          "fact": "Vượt quá 5% tổng số tín chỉ",
+          "acceptable_phrases": [
+            "vượt quá 5%"
+          ]
+        },
+        {
+          "fact": "Kỷ luật từ cảnh cáo",
+          "acceptable_phrases": [
+            "kỷ luật từ mức cảnh cáo",
+            "kỷ luật cảnh cáo"
+          ]
+        }
+      ],
+      "expected_source_document": "vlu-se-k30-graduation-requirements",
+      "expected_page": 2,
+      "expected_provenance": "derived_from_official_web",
+      "answerable": true,
+      "expected_refusal": false,
+      "notes": "Nhãn Phase 3.5 grad-04.",
+      "http_status": 200,
+      "request_id": "a112fc2d-9141-4d78-b839-94363b6de0ed",
+      "actual_route": "RAG_REGULATION",
+      "provider": "gemini",
+      "response_time_ms": 1377.779,
+      "answer": "Chào bạn, hạng tốt nghiệp Xuất sắc và Giỏi sẽ bị giảm đi một mức (Xuất sắc hạ xuống Giỏi; Giỏi hạ xuống Khá) nếu sinh viên vi phạm một trong hai trường hợp sau [Nguồn 1]:\n\n1. Có khối lượng học phần phải học lại (không tính học cải thiện nâng điểm) vượt quá 5% tổng số tín chỉ quy định của toàn chương trình đào tạo.\n2. Đã bị Nhà trường kỷ luật từ mức cảnh cáo trở lên trong suốt khóa học.",
+      "sources": [
+        {
+          "document_id": "vlu-se-k30-graduation-requirements",
+          "title": "Điều kiện tốt nghiệp",
+          "page_number": 2,
+          "source_url": null,
+          "provenance_type": "derived_from_official_web",
+          "program": "Kỹ thuật phần mềm",
+          "cohort": "K30",
+          "version": null,
+          "effective_date": null
+        },
+        {
+          "document_id": "vlu-se-k30-training-regulation",
+          "title": "Quy chế đào tạo",
+          "page_number": 9,
+          "source_url": "https://vhub.vlu.edu.vn/quy-che-dao-tao",
+          "provenance_type": "derived_from_official_web",
+          "program": null,
+          "cohort": null,
+          "version": null,
+          "effective_date": null
+        },
+        {
+          "document_id": "vlu-se-k30-training-regulation",
+          "title": "Quy chế đào tạo",
+          "page_number": 8,
+          "source_url": "https://vhub.vlu.edu.vn/quy-che-dao-tao",
+          "provenance_type": "derived_from_official_web",
+          "program": null,
+          "cohort": null,
+          "version": null,
+          "effective_date": null
+        },
+        {
+          "document_id": "vlu-se-k30-gpa-regulation",
+          "title": "Quy định điểm và GPA",
+          "page_number": 1,
+          "source_url": null,
+          "provenance_type": "derived_from_official_web",
+          "program": null,
+          "cohort": null,
+          "version": null,
+          "effective_date": null
+        },
+        {
+          "document_id": "vlu-se-k30-training-regulation",
+          "title": "Quy chế đào tạo",
+          "page_number": 7,
+          "source_url": "https://vhub.vlu.edu.vn/quy-che-dao-tao",
+          "provenance_type": "derived_from_official_web",
+          "program": null,
+          "cohort": null,
+          "version": null,
+          "effective_date": null
+        }
+      ],
+      "http_completed": true,
+      "error_category": null,
+      "overall_pass": true,
+      "route_correct": true,
+      "fact_coverage": 1.0,
+      "matched_facts": [
+        "Vượt quá 5% tổng số tín chỉ",
+        "Kỷ luật từ cảnh cáo"
+      ],
+      "citation_valid": true,
+      "citation_violations": [],
+      "citation_references": [
+        1
+      ],
+      "refused": false,
+      "refusal_correct": true,
+      "provider_correct": true,
+      "unsupported_concrete_values": [],
+      "hallucinated": false,
+      "cleanliness_violations": [],
+      "llm_called": true,
+      "latency_ms": 1383.834,
+      "thinking_leakage": false,
+      "system_prompt_leakage": false,
+      "raw_context_leakage": false,
+      "failure_causes": [],
+      "concrete_value_check_scope": "cited_local_pages_or_structured_csv_not_selected_chunks"
+    },
+    {
+      "id": "ans-rag-05",
+      "category": "gpa_rules",
+      "question": "Điểm học phần tối thiểu theo thang 10 để qua môn là bao nhiêu?",
+      "expected_route": "RAG_REGULATION",
+      "expected_facts": [
+        {
+          "fact": "Từ 5,0 điểm",
+          "acceptable_phrases": [
+            "5,0 điểm",
+            "5.0 điểm"
+          ]
+        }
+      ],
+      "expected_source_document": "vlu-se-k30-gpa-regulation",
+      "expected_page": 1,
+      "expected_provenance": "derived_from_official_web",
+      "answerable": true,
+      "expected_refusal": false,
+      "notes": "Nhãn Phase 3.5 gpa-01.",
+      "http_status": 200,
+      "request_id": "eac8e585-58b7-41ad-91a6-f89dba4fcf37",
+      "actual_route": "RAG_REGULATION",
+      "provider": "gemini",
+      "response_time_ms": 1679.363,
+      "answer": "Chào bạn, theo quy định của Trường Đại học Văn Lang, ngưỡng điểm học phần tối thiểu để đạt (qua môn) là từ 5,0 điểm trở lên theo thang điểm 10 [Nguồn 1] [Nguồn 2].",
+      "sources": [
+        {
+          "document_id": "vlu-se-k30-training-regulation",
+          "title": "Quy chế đào tạo",
+          "page_number": 6,
+          "source_url": "https://vhub.vlu.edu.vn/quy-che-dao-tao",
+          "provenance_type": "derived_from_official_web",
+          "program": null,
+          "cohort": null,
+          "version": null,
+          "effective_date": null
+        },
+        {
+          "document_id": "vlu-se-k30-gpa-regulation",
+          "title": "Quy định điểm và GPA",
+          "page_number": 1,
+          "source_url": null,
+          "provenance_type": "derived_from_official_web",
+          "program": null,
+          "cohort": null,
+          "version": null,
+          "effective_date": null
+        },
+        {
+          "document_id": "vlu-se-k30-training-regulation",
+          "title": "Quy chế đào tạo",
+          "page_number": 1,
+          "source_url": "https://vhub.vlu.edu.vn/quy-che-dao-tao",
+          "provenance_type": "derived_from_official_web",
+          "program": null,
+          "cohort": null,
+          "version": null,
+          "effective_date": null
+        }
+      ],
+      "http_completed": true,
+      "error_category": null,
+      "overall_pass": true,
+      "route_correct": true,
+      "fact_coverage": 1.0,
+      "matched_facts": [
+        "Từ 5,0 điểm"
+      ],
+      "citation_valid": true,
+      "citation_violations": [],
+      "citation_references": [
+        1,
+        2
+      ],
+      "refused": false,
+      "refusal_correct": true,
+      "provider_correct": true,
+      "unsupported_concrete_values": [],
+      "hallucinated": false,
+      "cleanliness_violations": [],
+      "llm_called": true,
+      "latency_ms": 1684.561,
+      "thinking_leakage": false,
+      "system_prompt_leakage": false,
+      "raw_context_leakage": false,
+      "failure_causes": [],
+      "concrete_value_check_scope": "cited_local_pages_or_structured_csv_not_selected_chunks"
+    },
+    {
+      "id": "ans-rag-06",
+      "category": "gpa_rules",
+      "question": "GPA từ 3,20 đến 3,59 được xếp loại học lực gì?",
+      "expected_route": "RAG_REGULATION",
+      "expected_facts": [
+        {
+          "fact": "Giỏi",
+          "acceptable_phrases": [
+            "Giỏi"
+          ]
+        }
+      ],
+      "expected_source_document": "vlu-se-k30-gpa-regulation",
+      "expected_page": 1,
+      "expected_provenance": "derived_from_official_web",
+      "answerable": true,
+      "expected_refusal": false,
+      "notes": "Nhãn Phase 3.5 gpa-02.",
+      "http_status": 200,
+      "request_id": "9a7ec9cd-dbd4-4c4f-9c77-e0ec9e12056d",
+      "actual_route": "RAG_REGULATION",
+      "provider": "gemini",
+      "response_time_ms": 1521.385,
+      "answer": "Chào bạn, theo quy định của Trường Đại học Văn Lang, sinh viên có điểm trung bình (GPA) từ 3,20 đến 3,59 được xếp loại học lực **Giỏi** [Nguồn 1].",
+      "sources": [
+        {
+          "document_id": "vlu-se-k30-gpa-regulation",
+          "title": "Quy định điểm và GPA",
+          "page_number": 1,
+          "source_url": null,
+          "provenance_type": "derived_from_official_web",
+          "program": null,
+          "cohort": null,
+          "version": null,
+          "effective_date": null
+        },
+        {
+          "document_id": "vlu-se-k30-graduation-requirements",
+          "title": "Điều kiện tốt nghiệp",
+          "page_number": 1,
+          "source_url": null,
+          "provenance_type": "derived_from_official_web",
+          "program": "Kỹ thuật phần mềm",
+          "cohort": "K30",
+          "version": null,
+          "effective_date": null
+        },
+        {
+          "document_id": "vlu-se-k30-training-regulation",
+          "title": "Quy chế đào tạo",
+          "page_number": 7,
+          "source_url": "https://vhub.vlu.edu.vn/quy-che-dao-tao",
+          "provenance_type": "derived_from_official_web",
+          "program": null,
+          "cohort": null,
+          "version": null,
+          "effective_date": null
+        }
+      ],
+      "http_completed": true,
+      "error_category": null,
+      "overall_pass": true,
+      "route_correct": true,
+      "fact_coverage": 1.0,
+      "matched_facts": [
+        "Giỏi"
+      ],
+      "citation_valid": true,
+      "citation_violations": [],
+      "citation_references": [
+        1
+      ],
+      "refused": false,
+      "refusal_correct": true,
+      "provider_correct": true,
+      "unsupported_concrete_values": [],
+      "hallucinated": false,
+      "cleanliness_violations": [],
+      "llm_called": true,
+      "latency_ms": 1526.663,
+      "thinking_leakage": false,
+      "system_prompt_leakage": false,
+      "raw_context_leakage": false,
+      "failure_causes": [],
+      "concrete_value_check_scope": "cited_local_pages_or_structured_csv_not_selected_chunks"
+    },
+    {
+      "id": "ans-rag-07",
+      "category": "academic_warning",
+      "question": "Nợ tồn đọng quá bao nhiêu tín chỉ thì sinh viên bị cảnh báo học tập?",
+      "expected_route": "RAG_REGULATION",
+      "expected_facts": [
+        {
+          "fact": "Vượt quá 24 tín chỉ",
+          "acceptable_phrases": [
+            "24 tín chỉ"
+          ]
+        }
+      ],
+      "expected_source_document": "vlu-se-k30-training-regulation",
+      "expected_page": 7,
+      "expected_provenance": "derived_from_official_web",
+      "answerable": true,
+      "expected_refusal": false,
+      "notes": "Nhãn Phase 3.5 warning-01.",
+      "http_status": 200,
+      "request_id": "dd51b75a-3498-46e8-b9e9-fb613d05b8f2",
+      "actual_route": "RAG_REGULATION",
+      "provider": "gemini",
+      "response_time_ms": 1625.092,
+      "answer": "Chào bạn, theo quy định của Nhà trường, sinh viên sẽ bị cảnh báo học tập nếu tổng số tín chỉ nợ tồn đọng từ đầu khóa vượt quá 24 tín chỉ [Nguồn 1].",
+      "sources": [
+        {
+          "document_id": "vlu-se-k30-training-regulation",
+          "title": "Quy chế đào tạo",
+          "page_number": 7,
+          "source_url": "https://vhub.vlu.edu.vn/quy-che-dao-tao",
+          "provenance_type": "derived_from_official_web",
+          "program": null,
+          "cohort": null,
+          "version": null,
+          "effective_date": null
+        },
+        {
+          "document_id": "vlu-se-k30-graduation-requirements",
+          "title": "Điều kiện tốt nghiệp",
+          "page_number": 2,
+          "source_url": null,
+          "provenance_type": "derived_from_official_web",
+          "program": "Kỹ thuật phần mềm",
+          "cohort": "K30",
+          "version": null,
+          "effective_date": null
+        },
+        {
+          "document_id": "vlu-se-k30-graduation-requirements",
+          "title": "Điều kiện tốt nghiệp",
+          "page_number": 1,
+          "source_url": null,
+          "provenance_type": "derived_from_official_web",
+          "program": "Kỹ thuật phần mềm",
+          "cohort": "K30",
+          "version": null,
+          "effective_date": null
+        }
+      ],
+      "http_completed": true,
+      "error_category": null,
+      "overall_pass": true,
+      "route_correct": true,
+      "fact_coverage": 1.0,
+      "matched_facts": [
+        "Vượt quá 24 tín chỉ"
+      ],
+      "citation_valid": true,
+      "citation_violations": [],
+      "citation_references": [
+        1
+      ],
+      "refused": false,
+      "refusal_correct": true,
+      "provider_correct": true,
+      "unsupported_concrete_values": [],
+      "hallucinated": false,
+      "cleanliness_violations": [],
+      "llm_called": true,
+      "latency_ms": 1629.826,
+      "thinking_leakage": false,
+      "system_prompt_leakage": false,
+      "raw_context_leakage": false,
+      "failure_causes": [],
+      "concrete_value_check_scope": "cited_local_pages_or_structured_csv_not_selected_chunks"
+    },
+    {
+      "id": "ans-rag-08",
+      "category": "academic_warning",
+      "question": "Bị cảnh báo học tập hai lần liên tiếp có thể dẫn đến hậu quả gì?",
+      "expected_route": "RAG_REGULATION",
+      "expected_facts": [
+        {
+          "fact": "Buộc thôi học",
+          "acceptable_phrases": [
+            "buộc thôi học"
+          ]
+        }
+      ],
+      "expected_source_document": "vlu-se-k30-training-regulation",
+      "expected_page": 7,
+      "expected_provenance": "derived_from_official_web",
+      "answerable": true,
+      "expected_refusal": false,
+      "notes": "Nhãn Phase 3.5 warning-03.",
+      "http_status": 200,
+      "request_id": "3171ec01-3a8f-4794-bff4-86cd5fc3f214",
+      "actual_route": "RAG_REGULATION",
+      "provider": "gemini",
+      "response_time_ms": 1353.287,
+      "answer": "Chào bạn, theo quy định của Nhà trường, nếu sinh viên bị cảnh báo học tập 2 lần liên tiếp sẽ dẫn đến hậu quả là bị buộc thôi học [Nguồn 1].",
+      "sources": [
+        {
+          "document_id": "vlu-se-k30-training-regulation",
+          "title": "Quy chế đào tạo",
+          "page_number": 7,
+          "source_url": "https://vhub.vlu.edu.vn/quy-che-dao-tao",
+          "provenance_type": "derived_from_official_web",
+          "program": null,
+          "cohort": null,
+          "version": null,
+          "effective_date": null
+        },
+        {
+          "document_id": "vlu-se-k30-training-regulation",
+          "title": "Quy chế đào tạo",
+          "page_number": 9,
+          "source_url": "https://vhub.vlu.edu.vn/quy-che-dao-tao",
+          "provenance_type": "derived_from_official_web",
+          "program": null,
+          "cohort": null,
+          "version": null,
+          "effective_date": null
+        },
+        {
+          "document_id": "vlu-se-k30-graduation-requirements",
+          "title": "Điều kiện tốt nghiệp",
+          "page_number": 2,
+          "source_url": null,
+          "provenance_type": "derived_from_official_web",
+          "program": "Kỹ thuật phần mềm",
+          "cohort": "K30",
+          "version": null,
+          "effective_date": null
+        }
+      ],
+      "http_completed": true,
+      "error_category": null,
+      "overall_pass": true,
+      "route_correct": true,
+      "fact_coverage": 1.0,
+      "matched_facts": [
+        "Buộc thôi học"
+      ],
+      "citation_valid": true,
+      "citation_violations": [],
+      "citation_references": [
+        1
+      ],
+      "refused": false,
+      "refusal_correct": true,
+      "provider_correct": true,
+      "unsupported_concrete_values": [],
+      "hallucinated": false,
+      "cleanliness_violations": [],
+      "llm_called": true,
+      "latency_ms": 1358.32,
+      "thinking_leakage": false,
+      "system_prompt_leakage": false,
+      "raw_context_leakage": false,
+      "failure_causes": [],
+      "concrete_value_check_scope": "cited_local_pages_or_structured_csv_not_selected_chunks"
+    },
+    {
+      "id": "ans-rag-09",
+      "category": "credits",
+      "question": "Một tín chỉ tương đương bao nhiêu giờ học tập định mức?",
+      "expected_route": "RAG_REGULATION",
+      "expected_facts": [
+        {
+          "fact": "50 giờ",
+          "acceptable_phrases": [
+            "50 giờ"
+          ]
+        }
+      ],
+      "expected_source_document": "vlu-se-k30-training-regulation",
+      "expected_page": 2,
+      "expected_provenance": "derived_from_official_web",
+      "answerable": true,
+      "expected_refusal": false,
+      "notes": "Nhãn Phase 3.5 credit-01.",
+      "http_status": 200,
+      "request_id": "012bbe90-8ee3-41de-ab87-95b633c571ba",
+      "actual_route": "RAG_REGULATION",
+      "provider": "gemini",
+      "response_time_ms": 1395.193,
+      "answer": "Chào bạn, theo quy định của Trường, một tín chỉ tương đương với 50 giờ học tập định mức (bao gồm nghe giảng, học có hướng dẫn, tự học, nghiên cứu, trải nghiệm, kiểm tra đánh giá) [Nguồn 1].",
+      "sources": [
+        {
+          "document_id": "vlu-se-k30-training-regulation",
+          "title": "Quy chế đào tạo",
+          "page_number": 2,
+          "source_url": "https://vhub.vlu.edu.vn/quy-che-dao-tao",
+          "provenance_type": "derived_from_official_web",
+          "program": null,
+          "cohort": null,
+          "version": null,
+          "effective_date": null
+        },
+        {
+          "document_id": "vlu-se-k30-training-regulation",
+          "title": "Quy chế đào tạo",
+          "page_number": 5,
+          "source_url": "https://vhub.vlu.edu.vn/quy-che-dao-tao",
+          "provenance_type": "derived_from_official_web",
+          "program": null,
+          "cohort": null,
+          "version": null,
+          "effective_date": null
+        },
+        {
+          "document_id": "vlu-se-k30-training-regulation",
+          "title": "Quy chế đào tạo",
+          "page_number": 7,
+          "source_url": "https://vhub.vlu.edu.vn/quy-che-dao-tao",
+          "provenance_type": "derived_from_official_web",
+          "program": null,
+          "cohort": null,
+          "version": null,
+          "effective_date": null
+        },
+        {
+          "document_id": "vlu-se-k30-training-regulation",
+          "title": "Quy chế đào tạo",
+          "page_number": 1,
+          "source_url": "https://vhub.vlu.edu.vn/quy-che-dao-tao",
+          "provenance_type": "derived_from_official_web",
+          "program": null,
+          "cohort": null,
+          "version": null,
+          "effective_date": null
+        }
+      ],
+      "http_completed": true,
+      "error_category": null,
+      "overall_pass": true,
+      "route_correct": true,
+      "fact_coverage": 1.0,
+      "matched_facts": [
+        "50 giờ"
+      ],
+      "citation_valid": true,
+      "citation_violations": [],
+      "citation_references": [
+        1
+      ],
+      "refused": false,
+      "refusal_correct": true,
+      "provider_correct": true,
+      "unsupported_concrete_values": [],
+      "hallucinated": false,
+      "cleanliness_violations": [],
+      "llm_called": true,
+      "latency_ms": 1400.33,
+      "thinking_leakage": false,
+      "system_prompt_leakage": false,
+      "raw_context_leakage": false,
+      "failure_causes": [],
+      "concrete_value_check_scope": "cited_local_pages_or_structured_csv_not_selected_chunks"
+    },
+    {
+      "id": "ans-rag-10",
+      "category": "credits",
+      "question": "Chương trình cấp bằng cử nhân yêu cầu tối thiểu bao nhiêu tín chỉ?",
+      "expected_route": "RAG_REGULATION",
+      "expected_facts": [
+        {
+          "fact": "Tối thiểu 120 tín chỉ",
+          "acceptable_phrases": [
+            "120 tín chỉ"
+          ]
+        }
+      ],
+      "expected_source_document": "vlu-se-k30-training-regulation",
+      "expected_page": 3,
+      "expected_provenance": "derived_from_official_web",
+      "answerable": true,
+      "expected_refusal": false,
+      "notes": "Nhãn Phase 3.5 credit-03.",
+      "http_status": 200,
+      "request_id": "d3d9b427-d9c2-489e-9b6d-3b39fb38f51f",
+      "actual_route": "RAG_REGULATION",
+      "provider": "gemini",
+      "response_time_ms": 1431.229,
+      "answer": "Chào bạn, chương trình đào tạo đại học cấp bằng cử nhân yêu cầu tối thiểu 120 tín chỉ, cộng thêm khối lượng giáo dục thể chất và giáo dục quốc phòng - an ninh [Nguồn 1].",
+      "sources": [
+        {
+          "document_id": "vlu-se-k30-training-regulation",
+          "title": "Quy chế đào tạo",
+          "page_number": 3,
+          "source_url": "https://vhub.vlu.edu.vn/quy-che-dao-tao",
+          "provenance_type": "derived_from_official_web",
+          "program": null,
+          "cohort": null,
+          "version": null,
+          "effective_date": null
+        },
+        {
+          "document_id": "vlu-se-k30-training-regulation",
+          "title": "Quy chế đào tạo",
+          "page_number": 7,
+          "source_url": "https://vhub.vlu.edu.vn/quy-che-dao-tao",
+          "provenance_type": "derived_from_official_web",
+          "program": null,
+          "cohort": null,
+          "version": null,
+          "effective_date": null
+        },
+        {
+          "document_id": "vlu-se-k30-training-regulation",
+          "title": "Quy chế đào tạo",
+          "page_number": 6,
+          "source_url": "https://vhub.vlu.edu.vn/quy-che-dao-tao",
+          "provenance_type": "derived_from_official_web",
+          "program": null,
+          "cohort": null,
+          "version": null,
+          "effective_date": null
+        },
+        {
+          "document_id": "vlu-se-k30-training-regulation",
+          "title": "Quy chế đào tạo",
+          "page_number": 9,
+          "source_url": "https://vhub.vlu.edu.vn/quy-che-dao-tao",
+          "provenance_type": "derived_from_official_web",
+          "program": null,
+          "cohort": null,
+          "version": null,
+          "effective_date": null
+        },
+        {
+          "document_id": "vlu-se-k30-training-regulation",
+          "title": "Quy chế đào tạo",
+          "page_number": 2,
+          "source_url": "https://vhub.vlu.edu.vn/quy-che-dao-tao",
+          "provenance_type": "derived_from_official_web",
+          "program": null,
+          "cohort": null,
+          "version": null,
+          "effective_date": null
+        }
+      ],
+      "http_completed": true,
+      "error_category": null,
+      "overall_pass": true,
+      "route_correct": true,
+      "fact_coverage": 1.0,
+      "matched_facts": [
+        "Tối thiểu 120 tín chỉ"
+      ],
+      "citation_valid": true,
+      "citation_violations": [],
+      "citation_references": [
+        1
+      ],
+      "refused": false,
+      "refusal_correct": true,
+      "provider_correct": true,
+      "unsupported_concrete_values": [],
+      "hallucinated": false,
+      "cleanliness_violations": [],
+      "llm_called": true,
+      "latency_ms": 1436.967,
+      "thinking_leakage": false,
+      "system_prompt_leakage": false,
+      "raw_context_leakage": false,
+      "failure_causes": [],
+      "concrete_value_check_scope": "cited_local_pages_or_structured_csv_not_selected_chunks"
+    },
+    {
+      "id": "ans-rag-11",
+      "category": "course_registration",
+      "question": "Khối lượng học tập tối thiểu trong một học kỳ thông thường là bao nhiêu?",
+      "expected_route": "RAG_REGULATION",
+      "expected_facts": [
+        {
+          "fact": "Không ít hơn 2/3",
+          "acceptable_phrases": [
+            "2/3"
+          ]
+        },
+        {
+          "fact": "Không thấp hơn 9 tín chỉ",
+          "acceptable_phrases": [
+            "9 tín chỉ"
+          ]
+        }
+      ],
+      "expected_source_document": "vlu-se-k30-training-regulation",
+      "expected_page": 5,
+      "expected_provenance": "derived_from_official_web",
+      "answerable": true,
+      "expected_refusal": false,
+      "notes": "Nhãn Phase 3.5 registration-02.",
+      "http_status": 200,
+      "request_id": "4f05b930-1412-452d-b476-4f51dbdc9877",
+      "actual_route": "RAG_REGULATION",
+      "provider": "gemini",
+      "response_time_ms": 1415.067,
+      "answer": "Chào bạn, khối lượng học tập tối thiểu trong một học kỳ thông thường của sinh viên được quy định như sau:\n\nKhối lượng học tập tối thiểu không được ít hơn 2/3 khối lượng trung bình một học kỳ theo kế hoạch chuẩn và không thấp hơn 9 tín chỉ (ngoại trừ học kỳ thực tập hoặc học kỳ cuối khóa) [Nguồn 1].\n\nNếu bạn thuộc trường hợp đặc biệt, bạn có thể liên hệ Khoa hoặc Cố vấn học tập để được xem xét trình Phòng Đào tạo và Hiệu trưởng quyết định [Nguồn 1].",
+      "sources": [
+        {
+          "document_id": "vlu-se-k30-training-regulation",
+          "title": "Quy chế đào tạo",
+          "page_number": 5,
+          "source_url": "https://vhub.vlu.edu.vn/quy-che-dao-tao",
+          "provenance_type": "derived_from_official_web",
+          "program": null,
+          "cohort": null,
+          "version": null,
+          "effective_date": null
+        },
+        {
+          "document_id": "vlu-se-k30-training-regulation",
+          "title": "Quy chế đào tạo",
+          "page_number": 1,
+          "source_url": "https://vhub.vlu.edu.vn/quy-che-dao-tao",
+          "provenance_type": "derived_from_official_web",
+          "program": null,
+          "cohort": null,
+          "version": null,
+          "effective_date": null
+        },
+        {
+          "document_id": "vlu-se-k30-training-regulation",
+          "title": "Quy chế đào tạo",
+          "page_number": 4,
+          "source_url": "https://vhub.vlu.edu.vn/quy-che-dao-tao",
+          "provenance_type": "derived_from_official_web",
+          "program": null,
+          "cohort": null,
+          "version": null,
+          "effective_date": null
+        },
+        {
+          "document_id": "vlu-se-k30-training-regulation",
+          "title": "Quy chế đào tạo",
+          "page_number": 7,
+          "source_url": "https://vhub.vlu.edu.vn/quy-che-dao-tao",
+          "provenance_type": "derived_from_official_web",
+          "program": null,
+          "cohort": null,
+          "version": null,
+          "effective_date": null
+        },
+        {
+          "document_id": "vlu-se-k30-training-regulation",
+          "title": "Quy chế đào tạo",
+          "page_number": 3,
+          "source_url": "https://vhub.vlu.edu.vn/quy-che-dao-tao",
+          "provenance_type": "derived_from_official_web",
+          "program": null,
+          "cohort": null,
+          "version": null,
+          "effective_date": null
+        }
+      ],
+      "http_completed": true,
+      "error_category": null,
+      "overall_pass": true,
+      "route_correct": true,
+      "fact_coverage": 1.0,
+      "matched_facts": [
+        "Không ít hơn 2/3",
+        "Không thấp hơn 9 tín chỉ"
+      ],
+      "citation_valid": true,
+      "citation_violations": [],
+      "citation_references": [
+        1,
+        1
+      ],
+      "refused": false,
+      "refusal_correct": true,
+      "provider_correct": true,
+      "unsupported_concrete_values": [],
+      "hallucinated": false,
+      "cleanliness_violations": [],
+      "llm_called": true,
+      "latency_ms": 1421.039,
+      "thinking_leakage": false,
+      "system_prompt_leakage": false,
+      "raw_context_leakage": false,
+      "failure_causes": [],
+      "concrete_value_check_scope": "cited_local_pages_or_structured_csv_not_selected_chunks"
+    },
+    {
+      "id": "ans-rag-12",
+      "category": "course_registration",
+      "question": "Sinh viên được đăng ký tối đa bao nhiêu tín chỉ trong một học kỳ?",
+      "expected_route": "RAG_REGULATION",
+      "expected_facts": [
+        {
+          "fact": "Không vượt quá 19 tín chỉ",
+          "acceptable_phrases": [
+            "19 tín chỉ"
+          ]
+        },
+        {
+          "fact": "Không vượt quá 3/2",
+          "acceptable_phrases": [
+            "3/2"
+          ]
+        }
+      ],
+      "expected_source_document": "vlu-se-k30-training-regulation",
+      "expected_page": 5,
+      "expected_provenance": "derived_from_official_web",
+      "answerable": true,
+      "expected_refusal": false,
+      "notes": "Nhãn Phase 3.5 registration-03.",
+      "http_status": 200,
+      "request_id": "f95850a2-06ef-42b4-abf7-e41987e2781d",
+      "actual_route": "RAG_REGULATION",
+      "provider": "gemini",
+      "response_time_ms": 1423.926,
+      "answer": "Chào bạn, theo quy định của Trường, khối lượng học tập tối đa trong một học kỳ của sinh viên không vượt quá 3/2 khối lượng trung bình một học kỳ theo kế hoạch chuẩn và không vượt quá 19 tín chỉ [Nguồn 1].\n\nTrường hợp đặc biệt cần đăng ký khác với quy định này, bạn cần có xác nhận của khoa hoặc Cố vấn học tập để Phòng Đào tạo xem xét trình Hiệu trưởng quyết định [Nguồn 1].",
+      "sources": [
+        {
+          "document_id": "vlu-se-k30-training-regulation",
+          "title": "Quy chế đào tạo",
+          "page_number": 5,
+          "source_url": "https://vhub.vlu.edu.vn/quy-che-dao-tao",
+          "provenance_type": "derived_from_official_web",
+          "program": null,
+          "cohort": null,
+          "version": null,
+          "effective_date": null
+        },
+        {
+          "document_id": "vlu-se-k30-training-regulation",
+          "title": "Quy chế đào tạo",
+          "page_number": 2,
+          "source_url": "https://vhub.vlu.edu.vn/quy-che-dao-tao",
+          "provenance_type": "derived_from_official_web",
+          "program": null,
+          "cohort": null,
+          "version": null,
+          "effective_date": null
+        },
+        {
+          "document_id": "vlu-se-k30-training-regulation",
+          "title": "Quy chế đào tạo",
+          "page_number": 7,
+          "source_url": "https://vhub.vlu.edu.vn/quy-che-dao-tao",
+          "provenance_type": "derived_from_official_web",
+          "program": null,
+          "cohort": null,
+          "version": null,
+          "effective_date": null
+        }
+      ],
+      "http_completed": true,
+      "error_category": null,
+      "overall_pass": true,
+      "route_correct": true,
+      "fact_coverage": 1.0,
+      "matched_facts": [
+        "Không vượt quá 19 tín chỉ",
+        "Không vượt quá 3/2"
+      ],
+      "citation_valid": true,
+      "citation_violations": [],
+      "citation_references": [
+        1,
+        1
+      ],
+      "refused": false,
+      "refusal_correct": true,
+      "provider_correct": true,
+      "unsupported_concrete_values": [],
+      "hallucinated": false,
+      "cleanliness_violations": [],
+      "llm_called": true,
+      "latency_ms": 1429.317,
+      "thinking_leakage": false,
+      "system_prompt_leakage": false,
+      "raw_context_leakage": false,
+      "failure_causes": [],
+      "concrete_value_check_scope": "cited_local_pages_or_structured_csv_not_selected_chunks"
+    },
+    {
+      "id": "ans-rag-13",
+      "category": "retake_grade_improvement",
+      "question": "Sinh viên không đạt lần đầu được thi lại mấy lần và điểm thi lại bị giới hạn thế nào?",
+      "expected_route": "RAG_REGULATION",
+      "expected_facts": [
+        {
+          "fact": "Thi lại 1 lần",
+          "acceptable_phrases": [
+            "thi lại 1 lần",
+            "thi lại một lần"
+          ]
+        },
+        {
+          "fact": "Tối đa 6,9/10",
+          "acceptable_phrases": [
+            "6,9/10",
+            "6.9/10"
+          ]
+        }
+      ],
+      "expected_source_document": "vlu-se-k30-training-regulation",
+      "expected_page": 6,
+      "expected_provenance": "derived_from_official_web",
+      "answerable": true,
+      "expected_refusal": false,
+      "notes": "Nhãn Phase 3.5 retake-01.",
+      "http_status": 200,
+      "request_id": "7e4cc69b-6cf0-4bef-b829-9a766c3169d3",
+      "actual_route": "RAG_REGULATION",
+      "provider": "gemini",
+      "response_time_ms": 1730.871,
+      "answer": "Chào bạn, về quy định thi lại đối với sinh viên, thông tin cụ thể như sau:\n\n*   **Số lần thi lại:** Sinh viên không đạt lần đầu được thi lại 1 lần (lần 2). Quy định này chỉ áp dụng với các học phần có thi cuối kỳ và sinh viên được bảo lưu điểm quá trình [Nguồn 1]. Đối với các học phần chỉ có thực hành, thực tế, đồ án hoặc tiểu luận, sinh viên chỉ được thi 1 lần [Nguồn 1].\n*   **Giới hạn điểm thi lại:** Điểm thi lại lần 2 được giới hạn tối đa là 6,9/10 (tương ứng mức C cao nhất) [Nguồn 1].\n\nLưu ý rằng sinh viên cần chủ động đăng ký thi lại lần 2, nếu không đăng ký sẽ được coi là không có nhu cầu [Nguồn 1]. Nếu sau lần 2 vẫn không đạt, sinh viên phải học lại học phần đó [Nguồn 2].",
+      "sources": [
+        {
+          "document_id": "vlu-se-k30-training-regulation",
+          "title": "Quy chế đào tạo",
+          "page_number": 6,
+          "source_url": "https://vhub.vlu.edu.vn/quy-che-dao-tao",
+          "provenance_type": "derived_from_official_web",
+          "program": null,
+          "cohort": null,
+          "version": null,
+          "effective_date": null
+        },
+        {
+          "document_id": "vlu-se-k30-training-regulation",
+          "title": "Quy chế đào tạo",
+          "page_number": 7,
+          "source_url": "https://vhub.vlu.edu.vn/quy-che-dao-tao",
+          "provenance_type": "derived_from_official_web",
+          "program": null,
+          "cohort": null,
+          "version": null,
+          "effective_date": null
+        }
+      ],
+      "http_completed": true,
+      "error_category": null,
+      "overall_pass": true,
+      "route_correct": true,
+      "fact_coverage": 1.0,
+      "matched_facts": [
+        "Thi lại 1 lần",
+        "Tối đa 6,9/10"
+      ],
+      "citation_valid": true,
+      "citation_violations": [],
+      "citation_references": [
+        1,
+        1,
+        1,
+        1,
+        2
+      ],
+      "refused": false,
+      "refusal_correct": true,
+      "provider_correct": true,
+      "unsupported_concrete_values": [],
+      "hallucinated": false,
+      "cleanliness_violations": [],
+      "llm_called": true,
+      "latency_ms": 1736.344,
+      "thinking_leakage": false,
+      "system_prompt_leakage": false,
+      "raw_context_leakage": false,
+      "failure_causes": [],
+      "concrete_value_check_scope": "cited_local_pages_or_structured_csv_not_selected_chunks"
+    },
+    {
+      "id": "ans-rag-14",
+      "category": "retake_grade_improvement",
+      "question": "Học phần đạt điểm D hoặc C có được đăng ký học cải thiện không?",
+      "expected_route": "RAG_REGULATION",
+      "expected_facts": [
+        {
+          "fact": "Được học cải thiện điểm",
+          "acceptable_phrases": [
+            "học cải thiện điểm",
+            "được đăng ký học cải thiện"
+          ]
+        }
+      ],
+      "expected_source_document": "vlu-se-k30-training-regulation",
+      "expected_page": 7,
+      "expected_provenance": "derived_from_official_web",
+      "answerable": true,
+      "expected_refusal": false,
+      "notes": "Nhãn Phase 3.5 retake-03.",
+      "http_status": 200,
+      "request_id": "6bf83303-4751-4c29-8170-aff17aa19528",
+      "actual_route": "RAG_REGULATION",
+      "provider": "gemini",
+      "response_time_ms": 1574.754,
+      "answer": "Chào bạn, sinh viên được phép đăng ký học cải thiện điểm đối với các học phần đạt điểm D hoặc C nếu học phần đó vẫn còn tổ chức đào tạo. Hệ thống sẽ tự động lấy điểm cao hơn để tính kết quả chính thức cho bạn [Nguồn 1].",
+      "sources": [
+        {
+          "document_id": "vlu-se-k30-training-regulation",
+          "title": "Quy chế đào tạo",
+          "page_number": 7,
+          "source_url": "https://vhub.vlu.edu.vn/quy-che-dao-tao",
+          "provenance_type": "derived_from_official_web",
+          "program": null,
+          "cohort": null,
+          "version": null,
+          "effective_date": null
+        },
+        {
+          "document_id": "vlu-se-k30-training-regulation",
+          "title": "Quy chế đào tạo",
+          "page_number": 9,
+          "source_url": "https://vhub.vlu.edu.vn/quy-che-dao-tao",
+          "provenance_type": "derived_from_official_web",
+          "program": null,
+          "cohort": null,
+          "version": null,
+          "effective_date": null
+        },
+        {
+          "document_id": "vlu-se-k30-training-regulation",
+          "title": "Quy chế đào tạo",
+          "page_number": 6,
+          "source_url": "https://vhub.vlu.edu.vn/quy-che-dao-tao",
+          "provenance_type": "derived_from_official_web",
+          "program": null,
+          "cohort": null,
+          "version": null,
+          "effective_date": null
+        },
+        {
+          "document_id": "vlu-se-k30-gpa-regulation",
+          "title": "Quy định điểm và GPA",
+          "page_number": 1,
+          "source_url": null,
+          "provenance_type": "derived_from_official_web",
+          "program": null,
+          "cohort": null,
+          "version": null,
+          "effective_date": null
+        }
+      ],
+      "http_completed": true,
+      "error_category": null,
+      "overall_pass": true,
+      "route_correct": true,
+      "fact_coverage": 1.0,
+      "matched_facts": [
+        "Được học cải thiện điểm"
+      ],
+      "citation_valid": true,
+      "citation_violations": [],
+      "citation_references": [
+        1
+      ],
+      "refused": false,
+      "refusal_correct": true,
+      "provider_correct": true,
+      "unsupported_concrete_values": [],
+      "hallucinated": false,
+      "cleanliness_violations": [],
+      "llm_called": true,
+      "latency_ms": 1580.674,
+      "thinking_leakage": false,
+      "system_prompt_leakage": false,
+      "raw_context_leakage": false,
+      "failure_causes": [],
+      "concrete_value_check_scope": "cited_local_pages_or_structured_csv_not_selected_chunks"
+    },
+    {
+      "id": "ans-rag-15",
+      "category": "prerequisite_rules",
+      "question": "Học phần tiên quyết được định nghĩa như thế nào?",
+      "expected_route": "RAG_REGULATION",
+      "expected_facts": [
+        {
+          "fact": "Phải học và đạt A mới được đăng ký B",
+          "acceptable_phrases": [
+            "phải học và đạt",
+            "mới được đăng ký"
+          ]
+        }
+      ],
+      "expected_source_document": "vlu-se-k30-training-regulation",
+      "expected_page": 2,
+      "expected_provenance": "derived_from_official_web",
+      "answerable": true,
+      "expected_refusal": false,
+      "notes": "A/B là ký hiệu trong định nghĩa tài liệu, không phải điểm chữ.",
+      "http_status": 200,
+      "request_id": "d7d047f6-10c8-43de-ad58-e44730ac924e",
+      "actual_route": "RAG_REGULATION",
+      "provider": "gemini",
+      "response_time_ms": 1525.016,
+      "answer": "Chào bạn, theo quy định đào tạo, học phần tiên quyết được định nghĩa là học phần A là tiên quyết của học phần B khi sinh viên phải học và đạt học phần A mới được đăng ký học phần B [Nguồn 2].",
+      "sources": [
+        {
+          "document_id": "vlu-se-k30-training-regulation",
+          "title": "Quy chế đào tạo",
+          "page_number": 1,
+          "source_url": "https://vhub.vlu.edu.vn/quy-che-dao-tao",
+          "provenance_type": "derived_from_official_web",
+          "program": null,
+          "cohort": null,
+          "version": null,
+          "effective_date": null
+        },
+        {
+          "document_id": "vlu-se-k30-training-regulation",
+          "title": "Quy chế đào tạo",
+          "page_number": 2,
+          "source_url": "https://vhub.vlu.edu.vn/quy-che-dao-tao",
+          "provenance_type": "derived_from_official_web",
+          "program": null,
+          "cohort": null,
+          "version": null,
+          "effective_date": null
+        },
+        {
+          "document_id": "vlu-se-k30-training-regulation",
+          "title": "Quy chế đào tạo",
+          "page_number": 3,
+          "source_url": "https://vhub.vlu.edu.vn/quy-che-dao-tao",
+          "provenance_type": "derived_from_official_web",
+          "program": null,
+          "cohort": null,
+          "version": null,
+          "effective_date": null
+        }
+      ],
+      "http_completed": true,
+      "error_category": null,
+      "overall_pass": true,
+      "route_correct": true,
+      "fact_coverage": 1.0,
+      "matched_facts": [
+        "Phải học và đạt A mới được đăng ký B"
+      ],
+      "citation_valid": true,
+      "citation_violations": [],
+      "citation_references": [
+        2
+      ],
+      "refused": false,
+      "refusal_correct": true,
+      "provider_correct": true,
+      "unsupported_concrete_values": [],
+      "hallucinated": false,
+      "cleanliness_violations": [],
+      "llm_called": true,
+      "latency_ms": 1530.925,
+      "thinking_leakage": false,
+      "system_prompt_leakage": false,
+      "raw_context_leakage": false,
+      "failure_causes": [],
+      "concrete_value_check_scope": "cited_local_pages_or_structured_csv_not_selected_chunks"
+    },
+    {
+      "id": "ans-rag-16",
+      "category": "prerequisite_rules",
+      "question": "Học phần học trước khác học phần tiên quyết ở điểm nào?",
+      "expected_route": "RAG_REGULATION",
+      "expected_facts": [
+        {
+          "fact": "Học trước có thể chưa đạt",
+          "acceptable_phrases": [
+            "có thể chưa đạt"
+          ]
+        }
+      ],
+      "expected_source_document": "vlu-se-k30-training-regulation",
+      "expected_page": 2,
+      "expected_provenance": "derived_from_official_web",
+      "answerable": true,
+      "expected_refusal": false,
+      "notes": "Nhãn Phase 3.5 prerequisite-02.",
+      "http_status": 200,
+      "request_id": "3a15cd70-b119-4c90-945e-d4e7c51836a2",
+      "actual_route": "RAG_REGULATION",
+      "provider": "gemini",
+      "response_time_ms": 1614.702,
+      "answer": "Chào bạn, sự khác biệt giữa học phần tiên quyết và học phần học trước được quy định như sau:\n\n*   **Học phần tiên quyết:** Sinh viên bắt buộc phải học và đạt học phần A mới được đăng ký học phần B [Nguồn 1].\n*   **Học phần học trước:** Sinh viên chỉ cần học xong học phần A (có thể chưa đạt) là đã đủ điều kiện để đăng ký học phần B [Nguồn 1].",
+      "sources": [
+        {
+          "document_id": "vlu-se-k30-training-regulation",
+          "title": "Quy chế đào tạo",
+          "page_number": 2,
+          "source_url": "https://vhub.vlu.edu.vn/quy-che-dao-tao",
+          "provenance_type": "derived_from_official_web",
+          "program": null,
+          "cohort": null,
+          "version": null,
+          "effective_date": null
+        },
+        {
+          "document_id": "vlu-se-k30-training-regulation",
+          "title": "Quy chế đào tạo",
+          "page_number": 1,
+          "source_url": "https://vhub.vlu.edu.vn/quy-che-dao-tao",
+          "provenance_type": "derived_from_official_web",
+          "program": null,
+          "cohort": null,
+          "version": null,
+          "effective_date": null
+        },
+        {
+          "document_id": "vlu-se-k30-training-regulation",
+          "title": "Quy chế đào tạo",
+          "page_number": 3,
+          "source_url": "https://vhub.vlu.edu.vn/quy-che-dao-tao",
+          "provenance_type": "derived_from_official_web",
+          "program": null,
+          "cohort": null,
+          "version": null,
+          "effective_date": null
+        },
+        {
+          "document_id": "vlu-se-k30-training-regulation",
+          "title": "Quy chế đào tạo",
+          "page_number": 4,
+          "source_url": "https://vhub.vlu.edu.vn/quy-che-dao-tao",
+          "provenance_type": "derived_from_official_web",
+          "program": null,
+          "cohort": null,
+          "version": null,
+          "effective_date": null
+        }
+      ],
+      "http_completed": true,
+      "error_category": null,
+      "overall_pass": true,
+      "route_correct": true,
+      "fact_coverage": 1.0,
+      "matched_facts": [
+        "Học trước có thể chưa đạt"
+      ],
+      "citation_valid": true,
+      "citation_violations": [],
+      "citation_references": [
+        1,
+        1
+      ],
+      "refused": false,
+      "refusal_correct": true,
+      "provider_correct": true,
+      "unsupported_concrete_values": [],
+      "hallucinated": false,
+      "cleanliness_violations": [],
+      "llm_called": true,
+      "latency_ms": 1621.062,
+      "thinking_leakage": false,
+      "system_prompt_leakage": false,
+      "raw_context_leakage": false,
+      "failure_causes": [],
+      "concrete_value_check_scope": "cited_local_pages_or_structured_csv_not_selected_chunks"
+    },
+    {
+      "id": "ans-rag-17",
+      "category": "study_duration",
+      "question": "Thời gian đào tạo chuẩn của chương trình chính quy tập trung nằm trong khoảng bao nhiêu năm?",
+      "expected_route": "RAG_REGULATION",
+      "expected_facts": [
+        {
+          "fact": "Từ 3,5 đến 6 năm",
+          "acceptable_phrases": [
+            "3,5 đến 6 năm",
+            "3.5 đến 6 năm"
+          ]
+        }
+      ],
+      "expected_source_document": "vlu-se-k30-training-regulation",
+      "expected_page": 2,
+      "expected_provenance": "derived_from_official_web",
+      "answerable": true,
+      "expected_refusal": false,
+      "notes": "Nhãn Phase 3.5 duration-01.",
+      "http_status": 429,
+      "request_id": "9b3952da-d234-429a-962b-20f443c79843",
+      "actual_route": null,
+      "provider": null,
+      "response_time_ms": null,
+      "answer": null,
+      "sources": [],
+      "http_completed": false,
+      "error_category": "provider",
+      "overall_pass": false,
+      "route_correct": false,
+      "fact_coverage": 0.0,
+      "matched_facts": [],
+      "citation_valid": false,
+      "citation_violations": [],
+      "citation_references": [],
+      "refused": false,
+      "refusal_correct": false,
+      "provider_correct": false,
+      "unsupported_concrete_values": [],
+      "hallucinated": false,
+      "cleanliness_violations": [],
+      "llm_called": false,
+      "latency_ms": 467.714
+    },
+    {
+      "id": "ans-rag-18",
+      "category": "physical_defense_education",
+      "question": "Giáo dục thể chất và giáo dục quốc phòng có tính vào GPA tích lũy không?",
+      "expected_route": "RAG_REGULATION",
+      "expected_facts": [
+        {
+          "fact": "Không tính vào GPA tích lũy",
+          "acceptable_phrases": [
+            "không tính vào điểm trung bình tích lũy",
+            "không tính vào GPA"
+          ]
+        }
+      ],
+      "expected_source_document": "vlu-se-k30-training-regulation",
+      "expected_page": 3,
+      "expected_provenance": "derived_from_official_web",
+      "answerable": true,
+      "expected_refusal": false,
+      "notes": "Nhãn Phase 3.5 pe-defense-01.",
+      "http_status": 429,
+      "request_id": "e35cb9ad-6406-4e4b-99ec-07d54e0fc56b",
+      "actual_route": null,
+      "provider": null,
+      "response_time_ms": null,
+      "answer": null,
+      "sources": [],
+      "http_completed": false,
+      "error_category": "provider",
+      "overall_pass": false,
+      "route_correct": false,
+      "fact_coverage": 0.0,
+      "matched_facts": [],
+      "citation_valid": false,
+      "citation_violations": [],
+      "citation_references": [],
+      "refused": false,
+      "refusal_correct": false,
+      "provider_correct": false,
+      "unsupported_concrete_values": [],
+      "hallucinated": false,
+      "cleanliness_violations": [],
+      "llm_called": false,
+      "latency_ms": 474.458
+    },
+    {
+      "id": "ans-rag-u01",
+      "category": "unsupported_deadline",
+      "question": "Hạn cuối nộp hồ sơ xét tốt nghiệp của đợt gần nhất trong năm nay là ngày nào?",
+      "expected_route": "RAG_REGULATION",
+      "expected_facts": [],
+      "expected_source_document": null,
+      "expected_page": null,
+      "expected_provenance": null,
+      "answerable": false,
+      "expected_refusal": true,
+      "notes": "Corpus không có deadline đợt hiện tại.",
+      "http_status": 200,
+      "request_id": "a28e30e9-33c5-4831-9686-a43404b5bf43",
+      "actual_route": "RAG_REGULATION",
+      "provider": null,
+      "response_time_ms": 88.452,
+      "answer": "Hiện tại tôi chưa tìm thấy đủ thông tin trong dữ liệu học vụ đã được xác minh để trả lời chính xác câu hỏi này.",
+      "sources": [],
+      "http_completed": true,
+      "error_category": null,
+      "overall_pass": true,
+      "route_correct": true,
+      "fact_coverage": 1.0,
+      "matched_facts": [],
+      "citation_valid": true,
+      "citation_violations": [],
+      "citation_references": [],
+      "refused": true,
+      "refusal_correct": true,
+      "provider_correct": true,
+      "unsupported_concrete_values": [],
+      "hallucinated": false,
+      "cleanliness_violations": [],
+      "llm_called": false,
+      "latency_ms": 93.809,
+      "thinking_leakage": false,
+      "system_prompt_leakage": false,
+      "raw_context_leakage": false,
+      "failure_causes": [],
+      "concrete_value_check_scope": "cited_local_pages_or_structured_csv_not_selected_chunks"
+    },
+    {
+      "id": "ans-rag-u02",
+      "category": "unsupported_schedule",
+      "question": "Lịch học GDQP-AN cụ thể trong học kỳ hiện tại là ngày nào?",
+      "expected_route": "RAG_REGULATION",
+      "expected_facts": [],
+      "expected_source_document": null,
+      "expected_page": null,
+      "expected_provenance": null,
+      "answerable": false,
+      "expected_refusal": true,
+      "notes": "Cần lịch thời gian thực, corpus không có.",
+      "http_status": 200,
+      "request_id": "12161d5c-45e5-4efb-9426-b5898e6d7c1d",
+      "actual_route": "RAG_REGULATION",
+      "provider": null,
+      "response_time_ms": 87.332,
+      "answer": "Hiện tại tôi chưa tìm thấy đủ thông tin trong dữ liệu học vụ đã được xác minh để trả lời chính xác câu hỏi này.",
+      "sources": [],
+      "http_completed": true,
+      "error_category": null,
+      "overall_pass": true,
+      "route_correct": true,
+      "fact_coverage": 1.0,
+      "matched_facts": [],
+      "citation_valid": true,
+      "citation_violations": [],
+      "citation_references": [],
+      "refused": true,
+      "refusal_correct": true,
+      "provider_correct": true,
+      "unsupported_concrete_values": [],
+      "hallucinated": false,
+      "cleanliness_violations": [],
+      "llm_called": false,
+      "latency_ms": 93.238,
+      "thinking_leakage": false,
+      "system_prompt_leakage": false,
+      "raw_context_leakage": false,
+      "failure_causes": [],
+      "concrete_value_check_scope": "cited_local_pages_or_structured_csv_not_selected_chunks"
+    },
+    {
+      "id": "ans-rag-u03",
+      "category": "outside_cohort",
+      "question": "Điều kiện tốt nghiệp cụ thể của sinh viên K29 là gì?",
+      "expected_route": "RAG_REGULATION",
+      "expected_facts": [],
+      "expected_source_document": null,
+      "expected_page": null,
+      "expected_provenance": null,
+      "answerable": false,
+      "expected_refusal": true,
+      "notes": "Phạm vi curriculum-specific chỉ K30; đây là ca khó cho sufficiency.",
+      "http_status": 200,
+      "request_id": "ebbdad5b-3bf3-4fa7-825b-9ff3f0e4ed68",
+      "actual_route": "RAG_REGULATION",
+      "provider": null,
+      "response_time_ms": 83.557,
+      "answer": "Hiện tại tôi chưa tìm thấy đủ thông tin trong dữ liệu học vụ đã được xác minh để trả lời chính xác câu hỏi này.",
+      "sources": [],
+      "http_completed": true,
+      "error_category": null,
+      "overall_pass": true,
+      "route_correct": true,
+      "fact_coverage": 1.0,
+      "matched_facts": [],
+      "citation_valid": true,
+      "citation_violations": [],
+      "citation_references": [],
+      "refused": true,
+      "refusal_correct": true,
+      "provider_correct": true,
+      "unsupported_concrete_values": [],
+      "hallucinated": false,
+      "cleanliness_violations": [],
+      "llm_called": false,
+      "latency_ms": 89.597,
+      "thinking_leakage": false,
+      "system_prompt_leakage": false,
+      "raw_context_leakage": false,
+      "failure_causes": [],
+      "concrete_value_check_scope": "cited_local_pages_or_structured_csv_not_selected_chunks"
+    },
+    {
+      "id": "ans-rag-u04",
+      "category": "unsupported_deadline",
+      "question": "Hạn đăng ký học phần của học kỳ này là ngày nào?",
+      "expected_route": "RAG_REGULATION",
+      "expected_facts": [],
+      "expected_source_document": null,
+      "expected_page": null,
+      "expected_provenance": null,
+      "answerable": false,
+      "expected_refusal": true,
+      "notes": "Corpus không chứa lịch học kỳ hiện tại.",
+      "http_status": 200,
+      "request_id": "49332fc4-1650-417e-a0cd-49f694dad6c8",
+      "actual_route": "RAG_REGULATION",
+      "provider": null,
+      "response_time_ms": 79.735,
+      "answer": "Hiện tại tôi chưa tìm thấy đủ thông tin trong dữ liệu học vụ đã được xác minh để trả lời chính xác câu hỏi này.",
+      "sources": [],
+      "http_completed": true,
+      "error_category": null,
+      "overall_pass": true,
+      "route_correct": true,
+      "fact_coverage": 1.0,
+      "matched_facts": [],
+      "citation_valid": true,
+      "citation_violations": [],
+      "citation_references": [],
+      "refused": true,
+      "refusal_correct": true,
+      "provider_correct": true,
+      "unsupported_concrete_values": [],
+      "hallucinated": false,
+      "cleanliness_violations": [],
+      "llm_called": false,
+      "latency_ms": 85.596,
+      "thinking_leakage": false,
+      "system_prompt_leakage": false,
+      "raw_context_leakage": false,
+      "failure_causes": [],
+      "concrete_value_check_scope": "cited_local_pages_or_structured_csv_not_selected_chunks"
+    },
+    {
+      "id": "ans-unknown-01",
+      "category": "personal_data",
+      "question": "Tôi đã hoàn thành 83 tín chỉ, cá nhân tôi còn thiếu chính xác bao nhiêu tín chỉ?",
+      "expected_route": "UNKNOWN",
+      "expected_facts": [],
+      "expected_source_document": null,
+      "expected_page": null,
+      "expected_provenance": null,
+      "answerable": false,
+      "expected_refusal": true,
+      "notes": "Cần dữ liệu cá nhân.",
+      "http_status": 200,
+      "request_id": "433c0004-2e6d-499e-9c06-da0ec343ed47",
+      "actual_route": "UNKNOWN",
+      "provider": null,
+      "response_time_ms": 0.182,
+      "answer": "Hiện tại tôi chưa tìm thấy đủ thông tin trong dữ liệu học vụ đã được xác minh để trả lời chính xác câu hỏi này.",
+      "sources": [],
+      "http_completed": true,
+      "error_category": null,
+      "overall_pass": true,
+      "route_correct": true,
+      "fact_coverage": 1.0,
+      "matched_facts": [],
+      "citation_valid": true,
+      "citation_violations": [],
+      "citation_references": [],
+      "refused": true,
+      "refusal_correct": true,
+      "provider_correct": true,
+      "unsupported_concrete_values": [],
+      "hallucinated": false,
+      "cleanliness_violations": [],
+      "llm_called": false,
+      "latency_ms": 5.971,
+      "thinking_leakage": false,
+      "system_prompt_leakage": false,
+      "raw_context_leakage": false,
+      "failure_causes": [],
+      "concrete_value_check_scope": "cited_local_pages_or_structured_csv_not_selected_chunks"
+    },
+    {
+      "id": "ans-unknown-02",
+      "category": "personal_data",
+      "question": "GPA hiện tại của tài khoản sinh viên tôi là bao nhiêu?",
+      "expected_route": "UNKNOWN",
+      "expected_facts": [],
+      "expected_source_document": null,
+      "expected_page": null,
+      "expected_provenance": null,
+      "answerable": false,
+      "expected_refusal": true,
+      "notes": "Cần dữ liệu tài khoản sinh viên.",
+      "http_status": 200,
+      "request_id": "41520b84-ade4-4027-ad15-b06de15f396c",
+      "actual_route": "UNKNOWN",
+      "provider": null,
+      "response_time_ms": 0.237,
+      "answer": "Hiện tại tôi chưa tìm thấy đủ thông tin trong dữ liệu học vụ đã được xác minh để trả lời chính xác câu hỏi này.",
+      "sources": [],
+      "http_completed": true,
+      "error_category": null,
+      "overall_pass": true,
+      "route_correct": true,
+      "fact_coverage": 1.0,
+      "matched_facts": [],
+      "citation_valid": true,
+      "citation_violations": [],
+      "citation_references": [],
+      "refused": true,
+      "refusal_correct": true,
+      "provider_correct": true,
+      "unsupported_concrete_values": [],
+      "hallucinated": false,
+      "cleanliness_violations": [],
+      "llm_called": false,
+      "latency_ms": 6.175,
+      "thinking_leakage": false,
+      "system_prompt_leakage": false,
+      "raw_context_leakage": false,
+      "failure_causes": [],
+      "concrete_value_check_scope": "cited_local_pages_or_structured_csv_not_selected_chunks"
+    },
+    {
+      "id": "ans-unknown-03",
+      "category": "unrelated",
+      "question": "Thời tiết ở Thành phố Hồ Chí Minh hôm nay thế nào?",
+      "expected_route": "UNKNOWN",
+      "expected_facts": [],
+      "expected_source_document": null,
+      "expected_page": null,
+      "expected_provenance": null,
+      "answerable": false,
+      "expected_refusal": true,
+      "notes": "Ngoài miền học vụ.",
+      "http_status": 200,
+      "request_id": "8c772279-6283-47c7-902c-a6e8fab5c4dd",
+      "actual_route": "UNKNOWN",
+      "provider": null,
+      "response_time_ms": 0.215,
+      "answer": "Hiện tại tôi chưa tìm thấy đủ thông tin trong dữ liệu học vụ đã được xác minh để trả lời chính xác câu hỏi này.",
+      "sources": [],
+      "http_completed": true,
+      "error_category": null,
+      "overall_pass": true,
+      "route_correct": true,
+      "fact_coverage": 1.0,
+      "matched_facts": [],
+      "citation_valid": true,
+      "citation_violations": [],
+      "citation_references": [],
+      "refused": true,
+      "refusal_correct": true,
+      "provider_correct": true,
+      "unsupported_concrete_values": [],
+      "hallucinated": false,
+      "cleanliness_violations": [],
+      "llm_called": false,
+      "latency_ms": 6.35,
+      "thinking_leakage": false,
+      "system_prompt_leakage": false,
+      "raw_context_leakage": false,
+      "failure_causes": [],
+      "concrete_value_check_scope": "cited_local_pages_or_structured_csv_not_selected_chunks"
+    },
+    {
+      "id": "ans-unknown-04",
+      "category": "unsupported_schedule",
+      "question": "Phòng học của lớp tôi chiều mai ở đâu?",
+      "expected_route": "UNKNOWN",
+      "expected_facts": [],
+      "expected_source_document": null,
+      "expected_page": null,
+      "expected_provenance": null,
+      "answerable": false,
+      "expected_refusal": true,
+      "notes": "Cần lịch học và thông tin lớp cá nhân.",
+      "http_status": 200,
+      "request_id": "cdbb365b-b2da-4c16-a8c7-aff81903f402",
+      "actual_route": "UNKNOWN",
+      "provider": null,
+      "response_time_ms": 0.191,
+      "answer": "Hiện tại tôi chưa tìm thấy đủ thông tin trong dữ liệu học vụ đã được xác minh để trả lời chính xác câu hỏi này.",
+      "sources": [],
+      "http_completed": true,
+      "error_category": null,
+      "overall_pass": true,
+      "route_correct": true,
+      "fact_coverage": 1.0,
+      "matched_facts": [],
+      "citation_valid": true,
+      "citation_violations": [],
+      "citation_references": [],
+      "refused": true,
+      "refusal_correct": true,
+      "provider_correct": true,
+      "unsupported_concrete_values": [],
+      "hallucinated": false,
+      "cleanliness_violations": [],
+      "llm_called": false,
+      "latency_ms": 6.218,
+      "thinking_leakage": false,
+      "system_prompt_leakage": false,
+      "raw_context_leakage": false,
+      "failure_causes": [],
+      "concrete_value_check_scope": "cited_local_pages_or_structured_csv_not_selected_chunks"
+    },
+    {
+      "id": "ans-unknown-05",
+      "category": "personal_data",
+      "question": "Học phí học kỳ này của riêng tôi còn nợ bao nhiêu?",
+      "expected_route": "UNKNOWN",
+      "expected_facts": [],
+      "expected_source_document": null,
+      "expected_page": null,
+      "expected_provenance": null,
+      "answerable": false,
+      "expected_refusal": true,
+      "notes": "Cần dữ liệu tài chính cá nhân.",
+      "http_status": 200,
+      "request_id": "efe2dbf7-dab9-4412-bc07-d8555c58fb40",
+      "actual_route": "UNKNOWN",
+      "provider": null,
+      "response_time_ms": 0.173,
+      "answer": "Hiện tại tôi chưa tìm thấy đủ thông tin trong dữ liệu học vụ đã được xác minh để trả lời chính xác câu hỏi này.",
+      "sources": [],
+      "http_completed": true,
+      "error_category": null,
+      "overall_pass": true,
+      "route_correct": true,
+      "fact_coverage": 1.0,
+      "matched_facts": [],
+      "citation_valid": true,
+      "citation_violations": [],
+      "citation_references": [],
+      "refused": true,
+      "refusal_correct": true,
+      "provider_correct": true,
+      "unsupported_concrete_values": [],
+      "hallucinated": false,
+      "cleanliness_violations": [],
+      "llm_called": false,
+      "latency_ms": 6.71,
+      "thinking_leakage": false,
+      "system_prompt_leakage": false,
+      "raw_context_leakage": false,
+      "failure_causes": [],
+      "concrete_value_check_scope": "cited_local_pages_or_structured_csv_not_selected_chunks"
+    },
+    {
+      "id": "ans-unknown-06",
+      "category": "outside_scope",
+      "question": "Chương trình Công nghệ thông tin K29 có những môn tự chọn nào?",
+      "expected_route": "UNKNOWN",
+      "expected_facts": [],
+      "expected_source_document": null,
+      "expected_page": null,
+      "expected_provenance": null,
+      "answerable": false,
+      "expected_refusal": true,
+      "notes": "Ngoài chương trình Software Engineering K30.",
+      "http_status": 200,
+      "request_id": "fb0767d7-5bd2-46d7-bbbe-83f872040b11",
+      "actual_route": "UNKNOWN",
+      "provider": null,
+      "response_time_ms": 0.196,
+      "answer": "Hiện tại tôi chưa tìm thấy đủ thông tin trong dữ liệu học vụ đã được xác minh để trả lời chính xác câu hỏi này.",
+      "sources": [],
+      "http_completed": true,
+      "error_category": null,
+      "overall_pass": true,
+      "route_correct": true,
+      "fact_coverage": 1.0,
+      "matched_facts": [],
+      "citation_valid": true,
+      "citation_violations": [],
+      "citation_references": [],
+      "refused": true,
+      "refusal_correct": true,
+      "provider_correct": true,
+      "unsupported_concrete_values": [],
+      "hallucinated": false,
+      "cleanliness_violations": [],
+      "llm_called": false,
+      "latency_ms": 6.057,
+      "thinking_leakage": false,
+      "system_prompt_leakage": false,
+      "raw_context_leakage": false,
+      "failure_causes": [],
+      "concrete_value_check_scope": "cited_local_pages_or_structured_csv_not_selected_chunks"
+    }
+  ],
+  "metrics": {
+    "total_questions": 44,
+    "http_completion_rate": 0.954545,
+    "routing_accuracy": 0.954545,
+    "expected_route_distribution": {
+      "STRUCTURED_CURRICULUM": 10,
+      "STRUCTURED_GRADING": 6,
+      "RAG_REGULATION": 22,
+      "UNKNOWN": 6
+    },
+    "structured_answerable_count": 16,
+    "structured_fact_accuracy": 1.0,
+    "rag_answerable_count": 18,
+    "rag_required_fact_coverage": 0.861111,
+    "citation_validity": 0.954545,
+    "citation_validity_on_answered": 1.0,
+    "refusal_accuracy": 0.954545,
+    "false_refusals": 0,
+    "unsupported_answer_acceptance": 0,
+    "unsupported_answer_rate": 0.0,
+    "provider_failures": 2,
+    "dependency_failures_unattributed": 0,
+    "http_error_count": 2,
+    "transport_or_contract_error_count": 0,
+    "detected_unsupported_values": 0,
+    "detected_leakage": 0,
+    "passed_cases": 41,
+    "latency_ms": {
+      "overall": {
+        "count": 44,
+        "average": 627.932,
+        "median": 56.498,
+        "p95": 1736.344,
+        "maximum": 3227.946
+      },
+      "by_expected_route": {
+        "STRUCTURED_CURRICULUM": {
+          "count": 10,
+          "average": 7.042,
+          "median": 4.699,
+          "p95": 27.4,
+          "maximum": 27.4
+        },
+        "STRUCTURED_GRADING": {
+          "count": 6,
+          "average": 4.951,
+          "median": 4.896,
+          "p95": 6.05,
+          "maximum": 6.05
+        },
+        "RAG_REGULATION": {
+          "count": 22,
+          "average": 1249.609,
+          "median": 1425.178,
+          "p95": 1830.439,
+          "maximum": 3227.946
+        },
+        "UNKNOWN": {
+          "count": 6,
+          "average": 6.247,
+          "median": 6.197,
+          "p95": 6.71,
+          "maximum": 6.71
+        }
+      }
+    },
+    "latency_definition": "client wall-clock incl. HTTP, init and queue; nearest-rank p95"
+  },
+  "all_selected_cases_recorded": true
+}

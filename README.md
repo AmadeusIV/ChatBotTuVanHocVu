@@ -439,10 +439,13 @@ CORS, request ID, lỗi và layout mobile. Gemini live không nằm trong unit s
 | 4.9–4.9.1 | Gemini provider, bounded retry, citation clarification và benchmark |
 | 5 | Stateless Chat API, validation, safe errors, request ID, CORS |
 | 6 | React frontend MVP, citations/provenance, loading/cancel và responsive demo |
+| 7 | E2E qua HTTP/TCP, review labels, routing hardening nhỏ, demo preflight và kịch bản bảo vệ |
 
 - [Kiến trúc và quyết định kỹ thuật](docs/architecture.md)
 - [Backend API](docs/api.md)
 - [Frontend và browser verification](docs/frontend.md)
+- [Phase 7: E2E evaluation và giới hạn demo](docs/phase7-e2e-evaluation.md)
+- [Kịch bản 10 câu demo và preflight](docs/demo-script.md)
 - [Gemini benchmark Phase 4.9](docs/phase49-gemini-benchmark.md)
 - [Gemini reliability Phase 4.9.1](docs/phase491-gemini-reliability.md)
 - [Dataset manifest](data/manifests/software-engineering-k30.json)
@@ -466,6 +469,13 @@ CORS, request ID, lỗi và layout mobile. Gemini live không nằm trong unit s
 
 Bước tiếp theo: duyệt demo, đối chiếu văn bản học vụ gốc và đánh giá với câu hỏi
 đại diện trước khi mở rộng phạm vi hoặc public deployment.
+
+Phase 7 dùng `scripts/demo_preflight.py` để kiểm tra local stack mà không gọi
+generation; `scripts/evaluate_e2e.py` chạy benchmark thật qua TCP, yêu cầu process
+đã chọn Gemini 3.1 Flash Lite và backend tương ứng. Không sửa `.env`, không tự
+failover và không overwrite result artifact đã có. Xem báo cáo Phase 7 để biết
+kết quả 30 câu, label review trước/sau, 429 trong hồi quy bổ sung và browser
+smoke còn partial; không coi một metric 100% trên dataset nhỏ là chính xác chung.
 
 ## Xử lý sự cố
 

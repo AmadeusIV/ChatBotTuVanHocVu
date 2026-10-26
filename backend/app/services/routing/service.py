@@ -14,6 +14,7 @@ GRADE_CONVERSION_PHRASES = (
     "thang 10 sang thang 4",
     "thang diem 10 sang thang diem 4",
     "sang gpa",
+    "doi sang thang 4",
 )
 GRADE_LETTER_PHRASES = (
     "diem chu gi",
@@ -143,6 +144,12 @@ class DeterministicQueryRouter:
                 "curriculum_intent_rule",
                 normalized_query,
             )
+        if self._is_regulation_paraphrase(normalized_query):
+            return self._result(
+                QueryRoute.RAG_REGULATION,
+                "graduation_or_gpa_policy_concepts_rule",
+                normalized_query,
+            )
         if any(
             phrase in normalized_query
             for phrase in (
@@ -168,7 +175,20 @@ class DeterministicQueryRouter:
         letter_grade_range = (
             "diem chu" in normalized_query and "tu bao nhieu" in normalized_query
         )
-        return phrase_match or letter_grade_range
+        letter_and_scale = "diem chu" in normalized_query and any(
+            scale in normalized_query for scale in ("diem he 4", "thang 4")
+        )
+        return phrase_match or letter_grade_range or letter_and_scale
+
+    @staticmethod
+    def _is_regulation_paraphrase(normalized_query: str) -> bool:
+        graduation_requirements = "tot nghiep" in normalized_query and any(
+            concept in normalized_query for concept in ("dieu kien", "ngoai ngu", "tieng anh")
+        )
+        cumulative_grade_policy = (
+            "quy dinh" in normalized_query and "diem trung binh tich luy" in normalized_query
+        )
+        return graduation_requirements or cumulative_grade_policy
 
     @staticmethod
     def _is_curriculum_query(normalized_query: str) -> bool:

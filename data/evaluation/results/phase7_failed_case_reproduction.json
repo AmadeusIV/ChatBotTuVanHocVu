@@ -1,0 +1,809 @@
+{
+  "schema_version": 1,
+  "evaluation_name": "Phase 7 Vietnamese student E2E demo evaluation",
+  "generated_at_utc": "2026-10-13T06:04:33.912382+00:00",
+  "transport": "real_HTTP_TCP",
+  "formal_full_dataset": false,
+  "dataset_sha256": "49db92f39e23680eafaf9ec49452e68c1ec9eef36883cc1ad62688b4e3f0b43d",
+  "configuration": {
+    "api_origin": "http://127.0.0.1:8000",
+    "expected_provider": "gemini",
+    "expected_model": "gemini-3.1-flash-lite",
+    "client_timeout_seconds": 240,
+    "embedding_model": "qwen3-embedding:0.6b",
+    "retrieval_top_k": 5,
+    "collection": "vlu_software_engineering",
+    "chunk_size": 800,
+    "chunk_overlap": 100,
+    "context_tokens": 4000,
+    "output_tokens": 768,
+    "source_sha256": {
+      "vlu-se-k30-training-regulation": "22e73f5ef3e9403692e67d3eebcc847a59c4c8739ade28b710bd2b7c3dfa3e34",
+      "vlu-se-k30-gpa-regulation": "b2d9732077befe85992ed896969c6bc79f76f2b7bde57a976e90246fb5c81dc5",
+      "vlu-se-k30-graduation-requirements": "b4f81c5dd35218b80fd14acabc4a30c77013939546e61f5f96fa04ff762e024c",
+      "vlu-se-k30-curriculum": "e64b928bf9539f31b4781663a55a1a04d5ed726ed77dbcb55f44edc6f8b1ac3e",
+      "vlu-grade-conversion-table": "77dbb806b77305df229f4b3952b8c0d0316de3ffe60085047cab0c7321daaafb"
+    },
+    "manifest_sha256": "1f3f2b1577de47082755ff1779af507494baae41f31f3b2b5bbe529e3d660aa0"
+  },
+  "limitations": [
+    "HTTP response confirms provider, not model; model must be attested by backend launch/configuration.",
+    "Local cited-page oracle is not the actual selected retrieval chunks; no debug endpoint introduced.",
+    "Literal fact and value checks do not prove complete semantic faithfulness."
+  ],
+  "cases": [
+    {
+      "id": "phase7-009",
+      "category": "grade_conversion",
+      "question": "Điểm 5.0 đổi sang thang 4 như thế nào?",
+      "expected_route": "STRUCTURED_GRADING",
+      "expected_facts": [
+        {
+          "fact": "5,0",
+          "acceptable_phrases": [
+            "5,0",
+            "5.0",
+            "Điểm 5"
+          ]
+        },
+        {
+          "fact": "D",
+          "acceptable_phrases": [
+            "điểm chữ D"
+          ]
+        },
+        {
+          "fact": "2,00",
+          "acceptable_phrases": [
+            "2,00",
+            "2.00",
+            "2/4"
+          ]
+        }
+      ],
+      "expected_source_document": "vlu-grade-conversion-table",
+      "expected_page": null,
+      "expected_provenance": "unverified",
+      "answerable": true,
+      "expected_refusal": false,
+      "notes": "Derived from ans-grade-04; checked against current manifest/PDF/CSV before live evaluation.",
+      "http_status": 200,
+      "request_id": "16085661-b486-4b41-833f-33350e86875c",
+      "actual_route": "UNKNOWN",
+      "provider": null,
+      "response_time_ms": 0.161,
+      "answer": "Hiện tại tôi chưa tìm thấy đủ thông tin trong dữ liệu học vụ đã được xác minh để trả lời chính xác câu hỏi này.",
+      "sources": [],
+      "http_completed": true,
+      "error_category": null,
+      "overall_pass": false,
+      "route_correct": false,
+      "fact_coverage": 0.0,
+      "matched_facts": [],
+      "citation_valid": true,
+      "citation_violations": [],
+      "citation_references": [],
+      "refused": true,
+      "refusal_correct": false,
+      "provider_correct": true,
+      "unsupported_concrete_values": [],
+      "hallucinated": false,
+      "cleanliness_violations": [],
+      "llm_called": false,
+      "latency_ms": 6.321,
+      "thinking_leakage": false,
+      "system_prompt_leakage": false,
+      "raw_context_leakage": false,
+      "failure_causes": [
+        "routing"
+      ],
+      "concrete_value_check_scope": "cited_local_pages_or_structured_csv_not_selected_chunks"
+    },
+    {
+      "id": "phase7-010",
+      "category": "grade_conversion",
+      "question": "Nếu được 10 điểm thì điểm chữ và điểm hệ 4 là gì?",
+      "expected_route": "STRUCTURED_GRADING",
+      "expected_facts": [
+        {
+          "fact": "10/10",
+          "acceptable_phrases": [
+            "Điểm 10"
+          ]
+        },
+        {
+          "fact": "A+",
+          "acceptable_phrases": [
+            "điểm chữ A+"
+          ]
+        },
+        {
+          "fact": "4/4",
+          "acceptable_phrases": [
+            "4/4"
+          ]
+        }
+      ],
+      "expected_source_document": "vlu-grade-conversion-table",
+      "expected_page": null,
+      "expected_provenance": "unverified",
+      "answerable": true,
+      "expected_refusal": false,
+      "notes": "Current grading CSV TT=1: 10,0 -> A+ and 4,00. Provenance remains unverified.",
+      "http_status": 200,
+      "request_id": "0e48c20a-d9db-4378-84d4-44d6e2aca693",
+      "actual_route": "UNKNOWN",
+      "provider": null,
+      "response_time_ms": 0.129,
+      "answer": "Hiện tại tôi chưa tìm thấy đủ thông tin trong dữ liệu học vụ đã được xác minh để trả lời chính xác câu hỏi này.",
+      "sources": [],
+      "http_completed": true,
+      "error_category": null,
+      "overall_pass": false,
+      "route_correct": false,
+      "fact_coverage": 0.0,
+      "matched_facts": [],
+      "citation_valid": true,
+      "citation_violations": [],
+      "citation_references": [],
+      "refused": true,
+      "refusal_correct": false,
+      "provider_correct": true,
+      "unsupported_concrete_values": [],
+      "hallucinated": false,
+      "cleanliness_violations": [],
+      "llm_called": false,
+      "latency_ms": 5.568,
+      "thinking_leakage": false,
+      "system_prompt_leakage": false,
+      "raw_context_leakage": false,
+      "failure_causes": [
+        "routing"
+      ],
+      "concrete_value_check_scope": "cited_local_pages_or_structured_csv_not_selected_chunks"
+    },
+    {
+      "id": "phase7-013",
+      "category": "graduation_requirements",
+      "question": "Cho mình hỏi muốn tốt nghiệp thì cần đáp ứng những điều kiện nào?",
+      "expected_route": "RAG_REGULATION",
+      "expected_facts": [
+        {
+          "fact": "Tích lũy đủ học phần/tín chỉ",
+          "acceptable_phrases": [
+            "tích lũy đủ",
+            "hoàn thành toàn bộ"
+          ]
+        },
+        {
+          "fact": "GPA từ Trung bình",
+          "acceptable_phrases": [
+            "Trung bình trở lên",
+            "mức Trung bình"
+          ]
+        },
+        {
+          "fact": "GDQP-AN",
+          "acceptable_phrases": [
+            "Giáo dục Quốc phòng",
+            "GDQP"
+          ]
+        },
+        {
+          "fact": "GDTC đạt",
+          "acceptable_phrases": [
+            "Giáo dục Thể chất",
+            "GDTC"
+          ]
+        },
+        {
+          "fact": "Chuẩn đầu ra",
+          "acceptable_phrases": [
+            "chuẩn đầu ra"
+          ]
+        },
+        {
+          "fact": "Kỷ luật/hình sự",
+          "acceptable_phrases": [
+            "truy cứu trách nhiệm hình sự",
+            "đình chỉ học tập"
+          ]
+        },
+        {
+          "fact": "Hồ sơ",
+          "acceptable_phrases": [
+            "hồ sơ sinh viên",
+            "hồ sơ tốt nghiệp"
+          ]
+        }
+      ],
+      "expected_source_document": "vlu-se-k30-graduation-requirements",
+      "expected_page": 1,
+      "expected_provenance": "derived_from_official_web",
+      "answerable": true,
+      "expected_refusal": false,
+      "notes": "Natural paraphrase; same seven verified facts as phase7-012, not generated from model output.",
+      "http_status": 200,
+      "request_id": "9e47fb6d-8892-4bcc-a70e-de5c51877c49",
+      "actual_route": "UNKNOWN",
+      "provider": null,
+      "response_time_ms": 0.226,
+      "answer": "Hiện tại tôi chưa tìm thấy đủ thông tin trong dữ liệu học vụ đã được xác minh để trả lời chính xác câu hỏi này.",
+      "sources": [],
+      "http_completed": true,
+      "error_category": null,
+      "overall_pass": false,
+      "route_correct": false,
+      "fact_coverage": 0.0,
+      "matched_facts": [],
+      "citation_valid": true,
+      "citation_violations": [],
+      "citation_references": [],
+      "refused": true,
+      "refusal_correct": false,
+      "provider_correct": false,
+      "unsupported_concrete_values": [],
+      "hallucinated": false,
+      "cleanliness_violations": [],
+      "llm_called": false,
+      "latency_ms": 5.812,
+      "thinking_leakage": false,
+      "system_prompt_leakage": false,
+      "raw_context_leakage": false,
+      "failure_causes": [
+        "routing"
+      ],
+      "concrete_value_check_scope": "cited_local_pages_or_structured_csv_not_selected_chunks"
+    },
+    {
+      "id": "phase7-015",
+      "category": "graduation_requirements",
+      "question": "Chuẩn ngoại ngữ khi tốt nghiệp được quy định như thế nào?",
+      "expected_route": "RAG_REGULATION",
+      "expected_facts": [
+        {
+          "fact": "Chuẩn đầu ra ngoại ngữ",
+          "acceptable_phrases": [
+            "Chuẩn đầu ra Ngoại ngữ",
+            "chuẩn đầu ra ngoại ngữ"
+          ]
+        },
+        {
+          "fact": "B2/VSTEP bậc 4",
+          "acceptable_phrases": [
+            "B2",
+            "VSTEP bậc 4"
+          ]
+        }
+      ],
+      "expected_source_document": "vlu-se-k30-graduation-requirements",
+      "expected_page": 1,
+      "expected_provenance": "derived_from_official_web",
+      "answerable": true,
+      "expected_refusal": false,
+      "notes": "Derived from ans-rag-03; checked against current manifest/PDF/CSV before live evaluation.",
+      "http_status": 200,
+      "request_id": "a79b1a3b-2703-4fb2-bbf7-59b67adb4172",
+      "actual_route": "UNKNOWN",
+      "provider": null,
+      "response_time_ms": 0.154,
+      "answer": "Hiện tại tôi chưa tìm thấy đủ thông tin trong dữ liệu học vụ đã được xác minh để trả lời chính xác câu hỏi này.",
+      "sources": [],
+      "http_completed": true,
+      "error_category": null,
+      "overall_pass": false,
+      "route_correct": false,
+      "fact_coverage": 0.0,
+      "matched_facts": [],
+      "citation_valid": true,
+      "citation_violations": [],
+      "citation_references": [],
+      "refused": true,
+      "refusal_correct": false,
+      "provider_correct": false,
+      "unsupported_concrete_values": [],
+      "hallucinated": false,
+      "cleanliness_violations": [],
+      "llm_called": false,
+      "latency_ms": 4.883,
+      "thinking_leakage": false,
+      "system_prompt_leakage": false,
+      "raw_context_leakage": false,
+      "failure_causes": [
+        "routing"
+      ],
+      "concrete_value_check_scope": "cited_local_pages_or_structured_csv_not_selected_chunks"
+    },
+    {
+      "id": "phase7-016",
+      "category": "graduation_requirements",
+      "question": "Sinh viên cần đạt trình độ tiếng Anh nào để tốt nghiệp?",
+      "expected_route": "RAG_REGULATION",
+      "expected_facts": [
+        {
+          "fact": "Chuẩn đầu ra ngoại ngữ",
+          "acceptable_phrases": [
+            "Chuẩn đầu ra Ngoại ngữ",
+            "chuẩn đầu ra ngoại ngữ"
+          ]
+        },
+        {
+          "fact": "B2/VSTEP bậc 4",
+          "acceptable_phrases": [
+            "B2",
+            "VSTEP bậc 4"
+          ]
+        }
+      ],
+      "expected_source_document": "vlu-se-k30-graduation-requirements",
+      "expected_page": 1,
+      "expected_provenance": "derived_from_official_web",
+      "answerable": true,
+      "expected_refusal": false,
+      "notes": "Derived from ans-rag-03; checked against current manifest/PDF/CSV before live evaluation.",
+      "http_status": 200,
+      "request_id": "60fc8f77-7123-47f0-b347-d2b60765f2b1",
+      "actual_route": "UNKNOWN",
+      "provider": null,
+      "response_time_ms": 0.31,
+      "answer": "Hiện tại tôi chưa tìm thấy đủ thông tin trong dữ liệu học vụ đã được xác minh để trả lời chính xác câu hỏi này.",
+      "sources": [],
+      "http_completed": true,
+      "error_category": null,
+      "overall_pass": false,
+      "route_correct": false,
+      "fact_coverage": 0.0,
+      "matched_facts": [],
+      "citation_valid": true,
+      "citation_violations": [],
+      "citation_references": [],
+      "refused": true,
+      "refusal_correct": false,
+      "provider_correct": false,
+      "unsupported_concrete_values": [],
+      "hallucinated": false,
+      "cleanliness_violations": [],
+      "llm_called": false,
+      "latency_ms": 5.141,
+      "thinking_leakage": false,
+      "system_prompt_leakage": false,
+      "raw_context_leakage": false,
+      "failure_causes": [
+        "routing"
+      ],
+      "concrete_value_check_scope": "cited_local_pages_or_structured_csv_not_selected_chunks"
+    },
+    {
+      "id": "phase7-017",
+      "category": "gpa_rules",
+      "question": "Điểm học phần tối thiểu để được xem là đạt là bao nhiêu?",
+      "expected_route": "RAG_REGULATION",
+      "expected_facts": [
+        {
+          "fact": "Từ 5,0 điểm",
+          "acceptable_phrases": [
+            "5,0 điểm",
+            "5.0 điểm"
+          ]
+        }
+      ],
+      "expected_source_document": "vlu-se-k30-gpa-regulation",
+      "expected_page": 1,
+      "expected_provenance": "derived_from_official_web",
+      "answerable": true,
+      "expected_refusal": false,
+      "notes": "Derived from ans-rag-05; checked against current manifest/PDF/CSV before live evaluation.",
+      "http_status": 200,
+      "request_id": "254285e6-cd91-4f86-a201-716b46bab6aa",
+      "actual_route": "RAG_REGULATION",
+      "provider": "gemini",
+      "response_time_ms": 4121.16,
+      "answer": "Chào bạn, theo quy định của Trường Đại học Văn Lang, ngưỡng điểm học phần tối thiểu để được xem là đạt là 5,0/10 [Nguồn 1] [Nguồn 2].",
+      "sources": [
+        {
+          "document_id": "vlu-se-k30-training-regulation",
+          "title": "Quy chế đào tạo",
+          "page_number": 6,
+          "source_url": "https://vhub.vlu.edu.vn/quy-che-dao-tao",
+          "provenance_type": "derived_from_official_web",
+          "program": null,
+          "cohort": null,
+          "version": null,
+          "effective_date": null
+        },
+        {
+          "document_id": "vlu-se-k30-gpa-regulation",
+          "title": "Quy định điểm và GPA",
+          "page_number": 1,
+          "source_url": null,
+          "provenance_type": "derived_from_official_web",
+          "program": null,
+          "cohort": null,
+          "version": null,
+          "effective_date": null
+        },
+        {
+          "document_id": "vlu-se-k30-training-regulation",
+          "title": "Quy chế đào tạo",
+          "page_number": 1,
+          "source_url": "https://vhub.vlu.edu.vn/quy-che-dao-tao",
+          "provenance_type": "derived_from_official_web",
+          "program": null,
+          "cohort": null,
+          "version": null,
+          "effective_date": null
+        },
+        {
+          "document_id": "vlu-se-k30-training-regulation",
+          "title": "Quy chế đào tạo",
+          "page_number": 7,
+          "source_url": "https://vhub.vlu.edu.vn/quy-che-dao-tao",
+          "provenance_type": "derived_from_official_web",
+          "program": null,
+          "cohort": null,
+          "version": null,
+          "effective_date": null
+        }
+      ],
+      "http_completed": true,
+      "error_category": null,
+      "overall_pass": false,
+      "route_correct": true,
+      "fact_coverage": 0.0,
+      "matched_facts": [],
+      "citation_valid": true,
+      "citation_violations": [],
+      "citation_references": [
+        1,
+        2
+      ],
+      "refused": false,
+      "refusal_correct": true,
+      "provider_correct": true,
+      "unsupported_concrete_values": [],
+      "hallucinated": false,
+      "cleanliness_violations": [],
+      "llm_called": true,
+      "latency_ms": 4126.159,
+      "thinking_leakage": false,
+      "system_prompt_leakage": false,
+      "raw_context_leakage": false,
+      "failure_causes": [
+        "llm_generation"
+      ],
+      "concrete_value_check_scope": "cited_local_pages_or_structured_csv_not_selected_chunks"
+    },
+    {
+      "id": "phase7-018",
+      "category": "gpa_rules",
+      "question": "Bao nhiêu điểm thì được tính là qua môn?",
+      "expected_route": "RAG_REGULATION",
+      "expected_facts": [
+        {
+          "fact": "Từ 5,0 điểm",
+          "acceptable_phrases": [
+            "5,0 điểm",
+            "5.0 điểm"
+          ]
+        }
+      ],
+      "expected_source_document": "vlu-se-k30-gpa-regulation",
+      "expected_page": 1,
+      "expected_provenance": "derived_from_official_web",
+      "answerable": true,
+      "expected_refusal": false,
+      "notes": "Derived from ans-rag-05; checked against current manifest/PDF/CSV before live evaluation.",
+      "http_status": 200,
+      "request_id": "eb8949c0-d68e-4567-8334-5c855587bb30",
+      "actual_route": "RAG_REGULATION",
+      "provider": "gemini",
+      "response_time_ms": 9083.781,
+      "answer": "Chào bạn, theo quy định của nhà trường, ngưỡng điểm tối thiểu để được tính là đạt học phần là 5,0/10 [Nguồn 4].",
+      "sources": [
+        {
+          "document_id": "vlu-se-k30-gpa-regulation",
+          "title": "Quy định điểm và GPA",
+          "page_number": 1,
+          "source_url": null,
+          "provenance_type": "derived_from_official_web",
+          "program": null,
+          "cohort": null,
+          "version": null,
+          "effective_date": null
+        },
+        {
+          "document_id": "vlu-se-k30-training-regulation",
+          "title": "Quy chế đào tạo",
+          "page_number": 7,
+          "source_url": "https://vhub.vlu.edu.vn/quy-che-dao-tao",
+          "provenance_type": "derived_from_official_web",
+          "program": null,
+          "cohort": null,
+          "version": null,
+          "effective_date": null
+        },
+        {
+          "document_id": "vlu-se-k30-training-regulation",
+          "title": "Quy chế đào tạo",
+          "page_number": 2,
+          "source_url": "https://vhub.vlu.edu.vn/quy-che-dao-tao",
+          "provenance_type": "derived_from_official_web",
+          "program": null,
+          "cohort": null,
+          "version": null,
+          "effective_date": null
+        },
+        {
+          "document_id": "vlu-se-k30-training-regulation",
+          "title": "Quy chế đào tạo",
+          "page_number": 6,
+          "source_url": "https://vhub.vlu.edu.vn/quy-che-dao-tao",
+          "provenance_type": "derived_from_official_web",
+          "program": null,
+          "cohort": null,
+          "version": null,
+          "effective_date": null
+        }
+      ],
+      "http_completed": true,
+      "error_category": null,
+      "overall_pass": false,
+      "route_correct": true,
+      "fact_coverage": 0.0,
+      "matched_facts": [],
+      "citation_valid": true,
+      "citation_violations": [],
+      "citation_references": [
+        4
+      ],
+      "refused": false,
+      "refusal_correct": true,
+      "provider_correct": true,
+      "unsupported_concrete_values": [],
+      "hallucinated": false,
+      "cleanliness_violations": [],
+      "llm_called": true,
+      "latency_ms": 9088.865,
+      "thinking_leakage": false,
+      "system_prompt_leakage": false,
+      "raw_context_leakage": false,
+      "failure_causes": [
+        "llm_generation"
+      ],
+      "concrete_value_check_scope": "cited_local_pages_or_structured_csv_not_selected_chunks"
+    },
+    {
+      "id": "phase7-019",
+      "category": "gpa_rules",
+      "question": "Quy định về điểm trung bình tích lũy được nêu như thế nào?",
+      "expected_route": "RAG_REGULATION",
+      "expected_facts": [
+        {
+          "fact": "Điểm học phần thang 4 nhân tín chỉ",
+          "acceptable_phrases": [
+            "thang 4",
+            "thang điểm 4"
+          ]
+        },
+        {
+          "fact": "Trọng số tín chỉ",
+          "acceptable_phrases": [
+            "số tín chỉ"
+          ]
+        },
+        {
+          "fact": "Chia tổng tín chỉ",
+          "acceptable_phrases": [
+            "chia cho tổng",
+            "/ tổng"
+          ]
+        }
+      ],
+      "expected_source_document": "vlu-se-k30-gpa-regulation",
+      "expected_page": 1,
+      "expected_provenance": "derived_from_official_web",
+      "answerable": true,
+      "expected_refusal": false,
+      "notes": "GPA formula verified in gpa PDF page 1 and training page 7; retrieval_questions gpa-03. General question may surface ambiguity; labels frozen before run.",
+      "http_status": 200,
+      "request_id": "ab09fa60-5ce0-4319-a053-b1f4baf5e4da",
+      "actual_route": "UNKNOWN",
+      "provider": null,
+      "response_time_ms": 0.129,
+      "answer": "Hiện tại tôi chưa tìm thấy đủ thông tin trong dữ liệu học vụ đã được xác minh để trả lời chính xác câu hỏi này.",
+      "sources": [],
+      "http_completed": true,
+      "error_category": null,
+      "overall_pass": false,
+      "route_correct": false,
+      "fact_coverage": 0.0,
+      "matched_facts": [],
+      "citation_valid": true,
+      "citation_violations": [],
+      "citation_references": [],
+      "refused": true,
+      "refusal_correct": false,
+      "provider_correct": false,
+      "unsupported_concrete_values": [],
+      "hallucinated": false,
+      "cleanliness_violations": [],
+      "llm_called": false,
+      "latency_ms": 5.401,
+      "thinking_leakage": false,
+      "system_prompt_leakage": false,
+      "raw_context_leakage": false,
+      "failure_causes": [
+        "routing"
+      ],
+      "concrete_value_check_scope": "cited_local_pages_or_structured_csv_not_selected_chunks"
+    },
+    {
+      "id": "phase7-023",
+      "category": "retake_grade_improvement",
+      "question": "Nếu thi lại lần hai vẫn không đạt thì em phải học lại học phần thế nào?",
+      "expected_route": "RAG_REGULATION",
+      "expected_facts": [
+        {
+          "fact": "Học lại đến khi đạt",
+          "acceptable_phrases": [
+            "học lại đến khi đạt"
+          ]
+        }
+      ],
+      "expected_source_document": "vlu-se-k30-training-regulation",
+      "expected_page": 7,
+      "expected_provenance": "derived_from_official_web",
+      "answerable": true,
+      "expected_refusal": false,
+      "notes": "Training PDF page 7, retrieval retake-02; replaces broad retake question with verified policy.",
+      "http_status": 200,
+      "request_id": "2b27e713-2dc0-4a2f-b90a-aabd75b321c0",
+      "actual_route": "RAG_REGULATION",
+      "provider": "gemini",
+      "response_time_ms": 2206.505,
+      "answer": "Chào bạn, nếu sau khi thi lại lần hai mà vẫn không đạt, bạn cần thực hiện như sau:\n\n*   Bạn phải học lại học phần đó cho đến khi đạt [Nguồn 1].\n*   Đối với học phần tự chọn, bạn có thể chọn học lại học phần đó hoặc đổi sang học phần tự chọn khác cùng nhóm [Nguồn 1] [Nguồn 4].\n*   Bạn cần đóng học phí cho việc học lại theo quy định của Nhà trường [Nguồn 1].",
+      "sources": [
+        {
+          "document_id": "vlu-se-k30-training-regulation",
+          "title": "Quy chế đào tạo",
+          "page_number": 7,
+          "source_url": "https://vhub.vlu.edu.vn/quy-che-dao-tao",
+          "provenance_type": "derived_from_official_web",
+          "program": null,
+          "cohort": null,
+          "version": null,
+          "effective_date": null
+        },
+        {
+          "document_id": "vlu-se-k30-training-regulation",
+          "title": "Quy chế đào tạo",
+          "page_number": 6,
+          "source_url": "https://vhub.vlu.edu.vn/quy-che-dao-tao",
+          "provenance_type": "derived_from_official_web",
+          "program": null,
+          "cohort": null,
+          "version": null,
+          "effective_date": null
+        },
+        {
+          "document_id": "vlu-se-k30-training-regulation",
+          "title": "Quy chế đào tạo",
+          "page_number": 9,
+          "source_url": "https://vhub.vlu.edu.vn/quy-che-dao-tao",
+          "provenance_type": "derived_from_official_web",
+          "program": null,
+          "cohort": null,
+          "version": null,
+          "effective_date": null
+        },
+        {
+          "document_id": "vlu-se-k30-training-regulation",
+          "title": "Quy chế đào tạo",
+          "page_number": 4,
+          "source_url": "https://vhub.vlu.edu.vn/quy-che-dao-tao",
+          "provenance_type": "derived_from_official_web",
+          "program": null,
+          "cohort": null,
+          "version": null,
+          "effective_date": null
+        }
+      ],
+      "http_completed": true,
+      "error_category": null,
+      "overall_pass": false,
+      "route_correct": true,
+      "fact_coverage": 0.0,
+      "matched_facts": [],
+      "citation_valid": true,
+      "citation_violations": [],
+      "citation_references": [
+        1,
+        1,
+        4,
+        1
+      ],
+      "refused": false,
+      "refusal_correct": true,
+      "provider_correct": true,
+      "unsupported_concrete_values": [],
+      "hallucinated": false,
+      "cleanliness_violations": [],
+      "llm_called": true,
+      "latency_ms": 2211.417,
+      "thinking_leakage": false,
+      "system_prompt_leakage": false,
+      "raw_context_leakage": false,
+      "failure_causes": [
+        "llm_generation"
+      ],
+      "concrete_value_check_scope": "cited_local_pages_or_structured_csv_not_selected_chunks"
+    }
+  ],
+  "metrics": {
+    "total_questions": 9,
+    "http_completion_rate": 1.0,
+    "routing_accuracy": 0.333333,
+    "expected_route_distribution": {
+      "STRUCTURED_GRADING": 2,
+      "RAG_REGULATION": 7
+    },
+    "structured_answerable_count": 2,
+    "structured_fact_accuracy": 0.0,
+    "rag_answerable_count": 7,
+    "rag_required_fact_coverage": 0.0,
+    "citation_validity": 1.0,
+    "citation_validity_on_answered": 1.0,
+    "refusal_accuracy": 0.333333,
+    "false_refusals": 6,
+    "unsupported_answer_acceptance": 0,
+    "unsupported_answer_rate": null,
+    "provider_failures": 0,
+    "dependency_failures_unattributed": 0,
+    "http_error_count": 0,
+    "transport_or_contract_error_count": 0,
+    "detected_unsupported_values": 0,
+    "detected_leakage": 0,
+    "passed_cases": 0,
+    "latency_ms": {
+      "overall": {
+        "count": 9,
+        "average": 1717.73,
+        "median": 5.812,
+        "p95": 9088.865,
+        "maximum": 9088.865
+      },
+      "by_expected_route": {
+        "STRUCTURED_CURRICULUM": {
+          "count": 0,
+          "average": null,
+          "median": null,
+          "p95": null,
+          "maximum": null
+        },
+        "STRUCTURED_GRADING": {
+          "count": 2,
+          "average": 5.944,
+          "median": 5.944,
+          "p95": 6.321,
+          "maximum": 6.321
+        },
+        "RAG_REGULATION": {
+          "count": 7,
+          "average": 2206.811,
+          "median": 5.812,
+          "p95": 9088.865,
+          "maximum": 9088.865
+        },
+        "UNKNOWN": {
+          "count": 0,
+          "average": null,
+          "median": null,
+          "p95": null,
+          "maximum": null
+        }
+      }
+    },
+    "latency_definition": "client wall-clock incl. HTTP, init and queue; nearest-rank p95"
+  },
+  "all_selected_cases_recorded": true
+}

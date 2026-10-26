@@ -351,3 +351,26 @@ backend URL and message length; Gemini credentials remain backend-only.
 This phase does not change routing, retrieval, generation, source validation,
 datasets or provider defaults. Setup, tests and manual TCP/browser evidence
 are documented in [frontend.md](frontend.md).
+
+## Phase 7 evaluation boundary and minimal hardening
+
+The Phase 7 runner calls only the real stateless HTTP/TCP API. It reuses the
+existing answer-evaluation question schema and deterministic judgments. Its
+local source-page/CSV oracle verifies public citations but is not the selected
+retrieved evidence: the API does not expose raw chunks, and no debug endpoint
+was added. Model identity requires backend launch attestation because the
+public contract deliberately returns provider only.
+
+Reproduced routing gaps were fixed by a few supported grading/graduation/GPA
+intent rules; the integer-score branch now uses normalized Vietnamese text.
+Exact-match score lookup, source metadata, prompt, sufficiency/scope policies,
+concrete-value/citation validators, retrieval and indexing remain unchanged.
+Three Phase 7 literal-label false negatives were reviewed separately from code
+changes; original dataset bytes and before/after artifacts are preserved.
+
+Read-only demo preflight queries Ollama tags and the existing Chroma collection,
+validates local files/configuration and checks key presence without generation.
+It never creates a collection or downloads/indexes models. Provider 429 events
+remain explicit failures rather than refusal/failover. Review the operational
+limits and partial optional browser smoke in [phase7-e2e-evaluation.md](phase7-e2e-evaluation.md)
+and use [demo-script.md](demo-script.md) for the university demo.

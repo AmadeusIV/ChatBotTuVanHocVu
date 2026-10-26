@@ -9,6 +9,7 @@ from app.services.grading.service import GradeConversionLookupService
 from app.services.routing.models import QueryRoute
 from app.services.routing.service import DeterministicQueryRouter
 from app.services.structured.models import StructuredSourceMetadata
+from app.services.structured.normalization import normalize_lookup_text
 
 
 DECIMAL_SCORE_PATTERN = re.compile(r"(?<!\d)(10[.,]0|[0-9][.,][0-9])(?!\d)")
@@ -100,7 +101,9 @@ class StructuredAcademicQueryService:
 
 
 def _extract_score(query: str) -> Decimal | None:
-    match = DECIMAL_SCORE_PATTERN.search(query) or INTEGER_SCORE_PATTERN.search(query)
+    match = DECIMAL_SCORE_PATTERN.search(query) or INTEGER_SCORE_PATTERN.search(
+        normalize_lookup_text(query)
+    )
     if match is None:
         return None
     return Decimal(match.group(1).replace(",", "."))

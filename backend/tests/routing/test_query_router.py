@@ -107,3 +107,34 @@ def test_grade_scale_query_returns_only_csv_derived_bands() -> None:
     assert len(result.data["bands"]) == 8
     assert result.data["bands"][0]["letter_grade"] == "A+"
     assert result.sources[0].provenance_type == "unverified"
+
+
+@pytest.mark.parametrize("query,expected", [
+    ("Điểm 5.0 đổi sang thang 4 như thế nào?", QueryRoute.STRUCTURED_GRADING),
+    ("Nếu được 10 điểm thì điểm chữ và điểm hệ 4 là gì?", QueryRoute.STRUCTURED_GRADING),
+    ("Cho mình hỏi muốn tốt nghiệp thì cần đáp ứng những điều kiện nào?", QueryRoute.RAG_REGULATION),
+    ("Chuẩn ngoại ngữ khi tốt nghiệp được quy định như thế nào?", QueryRoute.RAG_REGULATION),
+    ("Sinh viên cần đạt trình độ tiếng Anh nào để tốt nghiệp?", QueryRoute.RAG_REGULATION),
+    ("Quy định về điểm trung bình tích lũy được nêu như thế nào?", QueryRoute.RAG_REGULATION),
+])
+def test_phase7_reproduced_student_paraphrases(query, expected):
+    assert DeterministicQueryRouter().route(query).route == expected
+
+
+def test_phase7_integer_score_and_absent_exact_score():
+    service = build_structured_query_service(load_dataset_manifest(MANIFEST_PATH))
+    result = service.query("Nếu được 10 điểm thì điểm chữ và điểm hệ 4 là gì?")
+    assert result.data is not None
+    assert result.data["ten_point_score"] == "10.0"
+    assert result.data["letter_grade"] == "A+"
+    assert service.query("Điểm 8.55 được quy đổi như thế nào?").data is None
+
+
+@pytest.mark.parametrize("query", [
+    "GPA hiện tại của tài khoản sinh viên tôi là bao nhiêu?",
+    "Điểm tích lũy hiện tại của tôi là bao nhiêu?",
+    "Tôi muốn học tiếng Anh, nên bắt đầu thế nào?",
+    "Dựa vào điểm hiện tại của tôi, hãy chọn giúp tôi các môn nên đăng ký kỳ tới.",
+])
+def test_phase7_routing_does_not_expand_into_personal_or_general_language_advice(query):
+    assert DeterministicQueryRouter().route(query).route == QueryRoute.UNKNOWN

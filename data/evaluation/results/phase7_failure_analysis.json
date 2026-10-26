@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "review_date": "2026-10-13",
+  "review_type": "manual primary classification after reproduction",
+  "initial_run_reviewed_labels_rejudgment": {
+    "method": "Offline rejudgment of same recorded HTTP answers using label v2; no new generation",
+    "passed_cases": 24,
+    "routing_accuracy": 0.8,
+    "structured_fact_accuracy": 0.8,
+    "rag_required_fact_coverage": 0.714286,
+    "refusal_accuracy": 0.8
+  },
+  "failures": [
+    {
+      "id": "phase7-009",
+      "primary_category": "A. routing",
+      "reproduced_in": "phase7_failed_case_reproduction.json",
+      "root_cause": "Missing supported natural Vietnamese intent in explicit router rules.",
+      "change_justified": true,
+      "fix": "Small concept/phrase routing recognition; integer regex receives normalized Vietnamese text where needed. No change to guards/LLM/retriever.",
+      "after_result": "PASS"
+    },
+    {
+      "id": "phase7-010",
+      "primary_category": "A. routing",
+      "reproduced_in": "phase7_failed_case_reproduction.json",
+      "root_cause": "Missing letter+scale routing intent; additional accented integer-score extraction issue verified with offline test.",
+      "change_justified": true,
+      "fix": "Small concept/phrase routing recognition; integer regex receives normalized Vietnamese text where needed. No change to guards/LLM/retriever.",
+      "after_result": "PASS"
+    },
+    {
+      "id": "phase7-013",
+      "primary_category": "A. routing",
+      "reproduced_in": "phase7_failed_case_reproduction.json",
+      "root_cause": "Missing supported natural Vietnamese intent in explicit router rules.",
+      "change_justified": true,
+      "fix": "Small concept/phrase routing recognition; integer regex receives normalized Vietnamese text where needed. No change to guards/LLM/retriever.",
+      "after_result": "PASS"
+    },
+    {
+      "id": "phase7-015",
+      "primary_category": "A. routing",
+      "reproduced_in": "phase7_failed_case_reproduction.json",
+      "root_cause": "Missing supported natural Vietnamese intent in explicit router rules.",
+      "change_justified": true,
+      "fix": "Small concept/phrase routing recognition; integer regex receives normalized Vietnamese text where needed. No change to guards/LLM/retriever.",
+      "after_result": "PASS"
+    },
+    {
+      "id": "phase7-016",
+      "primary_category": "A. routing",
+      "reproduced_in": "phase7_failed_case_reproduction.json",
+      "root_cause": "Missing supported natural Vietnamese intent in explicit router rules.",
+      "change_justified": true,
+      "fix": "Small concept/phrase routing recognition; integer regex receives normalized Vietnamese text where needed. No change to guards/LLM/retriever.",
+      "after_result": "PASS"
+    },
+    {
+      "id": "phase7-019",
+      "primary_category": "A. routing",
+      "reproduced_in": "phase7_failed_case_reproduction.json",
+      "root_cause": "Missing supported natural Vietnamese intent in explicit router rules.",
+      "change_justified": true,
+      "fix": "Small concept/phrase routing recognition; integer regex receives normalized Vietnamese text where needed. No change to guards/LLM/retriever.",
+      "after_result": "PASS"
+    },
+    {
+      "id": "phase7-017",
+      "primary_category": "H. expected-label problem",
+      "reproduced_in": "phase7_failed_case_reproduction.json",
+      "root_cause": "5,0/10 is same verified passing threshold as 5,0 điểm, but original label omitted equivalent notation.",
+      "change_justified": false,
+      "fix": "Review Phase 7 labels only, preserve original dataset snapshot/hash and recorded answers; production validators unchanged.",
+      "after_result": "PASS"
+    },
+    {
+      "id": "phase7-018",
+      "primary_category": "H. expected-label problem",
+      "reproduced_in": "phase7_failed_case_reproduction.json",
+      "root_cause": "5,0/10 is same verified passing threshold as 5,0 điểm, but original label omitted equivalent notation.",
+      "change_justified": false,
+      "fix": "Review Phase 7 labels only, preserve original dataset snapshot/hash and recorded answers; production validators unchanged.",
+      "after_result": "PASS"
+    },
+    {
+      "id": "phase7-023",
+      "primary_category": "H. expected-label problem",
+      "reproduced_in": "phase7_failed_case_reproduction.json",
+      "root_cause": "Literal matcher rejected intervening nouns despite answer requiring retake until passing.",
+      "change_justified": false,
+      "fix": "Review Phase 7 labels only, preserve original dataset snapshot/hash and recorded answers; production validators unchanged.",
+      "after_result": "PASS"
+    },
+    {
+      "id": "ans-rag-03",
+      "primary_category": "H. expected-label problem",
+      "reproduced_in": "phase7_historical_failure_reproduction.json",
+      "root_cause": "Correct public answer explicitly states English certificate/output assessment and B2/VSTEP level, but historical literal phrase 'chuẩn đầu ra ngoại ngữ' is not contiguous.",
+      "change_justified": false,
+      "fix": "No historical label or generation/validator change; raw score remains FAIL and manual semantic observation documented.",
+      "after_result": "Literal FAIL, human-reviewed supported answer"
+    },
+    {
+      "id": "ans-rag-17",
+      "primary_category": "G. provider",
+      "reproduced_in": "phase7_historical_failure_reproduction.json",
+      "root_cause": "HTTP 429 rate/quota classification; exact quota window unavailable in safe public API. Later isolated reproduction completed HTTP 200 without configuration change.",
+      "change_justified": false,
+      "fix": "No automatic failover, no quota workaround, no validator change; keep original provider failure and subsequent recovery separate.",
+      "after_result": "PASS on later isolated reproduction"
+    },
+    {
+      "id": "ans-rag-18",
+      "primary_category": "G. provider",
+      "reproduced_in": "phase7_historical_failure_reproduction.json",
+      "root_cause": "HTTP 429 rate/quota classification; exact quota window unavailable in safe public API. Later isolated reproduction completed HTTP 200 without configuration change.",
+      "change_justified": false,
+      "fix": "No automatic failover, no quota workaround, no validator change; keep original provider failure and subsequent recovery separate.",
+      "after_result": "PASS on later isolated reproduction"
+    }
+  ]
+}

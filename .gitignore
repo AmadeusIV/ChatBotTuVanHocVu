@@ -192,6 +192,19 @@ data/evaluation/results/*
 
 !data/evaluation/results/phase5_api_smoke_results.json
 
+# -------------------------
+# Phase 7: auditable E2E / reproductions / regressions
+# -------------------------
+!data/evaluation/results/phase7_e2e_results.json
+!data/evaluation/results/phase7_failed_case_reproduction.json
+!data/evaluation/results/phase7_e2e_after_hardening_results.json
+!data/evaluation/results/phase7_failure_analysis.json
+!data/evaluation/results/phase7_historical_answer_tcp_regression.json
+!data/evaluation/results/phase7_historical_failure_reproduction.json
+!data/evaluation/results/phase7_routing_regression.json
+!data/evaluation/results/phase7_routing_after_hardening_regression.json
+!data/evaluation/results/retrieval_regression_phase7.json
+
 
 # =========================================================
 # 10. KEEP EVALUATION DATASETS
